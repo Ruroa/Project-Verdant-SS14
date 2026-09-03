@@ -21,11 +21,14 @@ using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Throwing;
 using Content.Shared.Verbs;
-using Content.Shared._PV.Kitchen.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
+using Content.Shared.Tools.Systems;
+using Content.Shared.Tools.Components;
+using Robust.Shared.Prototypes;
+using Content.Shared._PV.Kitchen.Components;
 
 namespace Content.Shared.Kitchen;
 
@@ -36,6 +39,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private ISharedAdminLogManager _logger = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
     [Dependency] private MetaDataSystem _metaDataSystem = default!;
@@ -47,6 +51,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedToolSystem _toolSystem = default!;
 
     public override void Initialize()
     {
@@ -98,9 +103,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             if (TryComp<ButcherableComponent>(args.EntityUid, out var tableButcherable) &&
                 tableButcherable.Type == ButcheringType.Knife &&
                 _mobStateSystem.IsDead(args.EntityUid))
-            {
                 return;
-            }
 
             args.Cancel();
             return;
@@ -118,11 +121,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             return;
 
         if (ent.Comp.ButcheringTable)
-        {
-            // Keep the table-specific yield state separate from normal floor butchering.
-            // Every dead mob that uses normal knife butchering receives it when placed here.
             EnsureComp<TableButcherableComponent>(args.Entity);
-        }
         else
         {
             EnsureComp<KitchenSpikeHookedComponent>(args.Entity);
@@ -164,8 +163,10 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupClient(Loc.GetString("butcherable-need-knife",
-            ("target", Identity.Entity(victim.Value, EntityManager))),
+        var quality = _protoManager.Index(ent.Comp.RequiredToolQuality);
+        _popupSystem.PopupClient(Loc.GetString("comp-kitchen-spike-need-tool-quality",
+            ("target", Identity.Entity(victim.Value, EntityManager)),
+            ("quality", Loc.GetString(quality.Name))),
             ent,
             args.User,
             PopupType.Medium);
@@ -182,13 +183,15 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         args.Handled = true;
 
-        if (!TryComp<SharpComponent>(args.Used, out var sharp))
+        if (!TryComp<ToolComponent>(args.Used, out var tool) || !_toolSystem.HasQuality(args.Used, ent.Comp.RequiredToolQuality, tool))
         {
-            _popupSystem.PopupClient(Loc.GetString("butcherable-need-knife",
-                    ("target", Identity.Entity(victim.Value, EntityManager))),
-                    ent,
-                    args.User,
-                    PopupType.Medium);
+            var quality = _protoManager.Index(ent.Comp.RequiredToolQuality);
+            _popupSystem.PopupClient(Loc.GetString("comp-kitchen-spike-need-tool-quality",
+                ("target", Identity.Entity(victim.Value, EntityManager)),
+                ("quality", Loc.GetString(quality.Name))),
+                ent,
+                args.User,
+                PopupType.Medium);
 
             return;
         }
@@ -202,8 +205,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             PopupType.MediumCaution);
 
         var delay = ent.Comp.ButcheringTable
-            ? TimeSpan.FromSeconds(sharp.ButcherDelayModifier * ent.Comp.TableButcherDelay.TotalSeconds)
-            : TimeSpan.FromSeconds(sharp.ButcherDelayModifier * butcherable.ButcherDelay);
+            ? TimeSpan.FromSeconds(ent.Comp.TableButcherDelay.TotalSeconds / tool.SpeedModifier)
+            : TimeSpan.FromSeconds(butcherable.ButcherDelay / tool.SpeedModifier);
 
         if (!ent.Comp.ButcheringTable)
         {
@@ -224,8 +227,6 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             BreakOnDamage = true,
             BreakOnMove = true,
             NeedHand = true,
-            // A table carcass is inside a container and is intentionally not given the spike's
-            // KitchenSpikeHookedComponent accessibility override. Check range against the table instead.
             DistanceTarget = ent.Comp.ButcheringTable ? ent.Owner : null,
         });
     }
@@ -328,10 +329,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         if (args.Handled || args.Cancelled || !args.Target.HasValue || !args.Used.HasValue || !TryComp<ButcherableComponent>(args.Target, out var butcherable))
             return;
 
-        if (ent.Comp.BodyContainer.ContainedEntity != args.Target.Value)
-            return;
-
-        if (ent.Comp.ButcheringTable && !_mobStateSystem.IsDead(args.Target.Value))
+        if (ent.Comp.BodyContainer.ContainedEntity != args.Target.Value ||
+            ent.Comp.ButcheringTable && !_mobStateSystem.IsDead(args.Target.Value))
             return;
 
         var victimIdentity = Identity.Entity(args.Target.Value, EntityManager);
@@ -370,11 +369,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         if (ent.Comp.ButcheringTable && TryComp<TableButcherableComponent>(args.Target, out var tableButcherable))
         {
             tableButcherable.BonusAccumulator += MathF.Max(0f, tableButcherable.YieldMultiplier - 1f);
-
             var bonusCount = (int) MathF.Floor(tableButcherable.BonusAccumulator);
             var remainingFraction = tableButcherable.BonusAccumulator - bonusCount;
-
-            // Round the completed carcass up so even a one-product animal benefits from the table.
             if (finishedButchering && remainingFraction > 0f)
                 bonusCount++;
 
@@ -394,7 +390,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         Dirty(args.Target.Value, butcherable);
 
         // Gib the victim if there is nothing else to butcher.
-        if (finishedButchering)
+        if (butcherable.SpawnedEntities.Count == 0)
         {
             _gibbing.Gib(args.Target.Value);
 
@@ -406,11 +402,9 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         }
         else
         {
-            if (!ent.Comp.ButcheringTable)
-            {
-                EnsureComp<KitchenSpikeVictimComponent>(args.Target.Value);
-                _damageableSystem.ChangeDamage(args.Target.Value, ent.Comp.ButcherDamage, true);
-            }
+            EnsureComp<KitchenSpikeVictimComponent>(args.Target.Value);
+
+            _damageableSystem.ChangeDamage(args.Target.Value, ent.Comp.ButcherDamage, true);
 
             // Log severity for damaging other entities is normally medium.
             _logger.Add(LogType.Action,
@@ -419,13 +413,6 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         }
 
         _audioSystem.PlayPredicted(ent.Comp.ButcherSound, ent, args.User);
-
-        _popupSystem.PopupClient(Loc.GetString("butcherable-knife-butchered-success",
-            ("target", Identity.Entity(args.Target.Value, EntityManager)),
-            ("knife", args.Used.Value)),
-            ent,
-            args.User,
-            PopupType.Medium);
 
         args.Handled = true;
     }
@@ -438,11 +425,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             return;
 
         // Show it at the end of the examine so it looks good.
-        var occupiedMessage = ent.Comp.ButcheringTable
-            ? "comp-butchering-table-occupied"
-            : "comp-kitchen-spike-hooked";
-
-        args.PushMarkup(Loc.GetString(occupiedMessage, ("victim", Identity.Entity(victim.Value, EntityManager))), -1);
+        args.PushMarkup(Loc.GetString("comp-kitchen-spike-hooked", ("victim", Identity.Entity(victim.Value, EntityManager))), -1);
         args.PushMessage(_examineSystem.GetExamineText(victim.Value, args.Examiner, out _), -2); // Starlight-edit
     }
 
@@ -457,9 +440,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         args.Verbs.Add(new Verb()
         {
-            Text = Loc.GetString(ent.Comp.ButcheringTable
-                ? "comp-butchering-table-remove-verb"
-                : "comp-kitchen-spike-unhook-verb"),
+            Text = Loc.GetString("comp-kitchen-spike-unhook-verb"),
             Act = () => TryUnhook(ent, user, victim.Value),
             Impact = LogImpact.Medium,
         });
@@ -503,9 +484,6 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var kitchenSpike))
         {
-            if (kitchenSpike.ButcheringTable)
-                continue;
-
             var contained = kitchenSpike.BodyContainer.ContainedEntity;
 
             if (!contained.HasValue)
@@ -575,9 +553,6 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         {
             BreakOnDamage = user != target,
             BreakOnMove = true,
-            NeedHand = ent.Comp.ButcheringTable,
-            // The contained carcass itself is inaccessible; the user only needs access to the table.
-            DistanceTarget = ent.Comp.ButcheringTable ? ent.Owner : null,
         });
     }
 }
