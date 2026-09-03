@@ -225,6 +225,7 @@
         - !type:HolidayActiveCondition
           holiday: FestiveSeason
     - id: Multitool
+    - id: WashingMachineFlatpack
     # Starlight End
 
 - type: entity
@@ -346,7 +347,8 @@
         presets:
         - Greenshift
         - Sandbox
-    - id: JawsOfLifeMed #Starlight end
+    - id: JawsOfLifeMed #Starlight
+    - id: WashingMachineFlatpack # Starlight end
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
