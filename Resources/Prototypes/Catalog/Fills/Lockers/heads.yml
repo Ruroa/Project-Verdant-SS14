@@ -95,6 +95,7 @@
     - id: ClothingEyesGlassesCommand
     - id: ClothingEyesHudCommand
     - id: EncryptionKeyExpedition #starlight
+    - id: WashingMachineCommandFlatpack
     - id: SpyglassCaptain #Starlight
     - id: CommunicationTablet #Starlight
     - id: CommandTechFabFlatpack # Starlight
@@ -103,13 +104,12 @@
       conditions:
       - !type:PlayerCountCondition
         max: 15
-    - id: PrintedDocumentGreenshiftAlert #SL
-      conditions: #SL
-      - !type:GamemodeCondition #SL
-        presets: #SL
-        - Greenshift #SL
-        - Sandbox #SL
-    #region Starlight
+    - id: PrintedDocumentGreenshiftAlert
+      conditions:
+      - !type:GamemodeCondition
+        presets:
+        - Greenshift
+        - Sandbox
     # - id: PaperEndGreenshift
     #   conditions:
     #   - !type:GamemodeCondition
@@ -348,7 +348,7 @@
         - Greenshift
         - Sandbox
     - id: JawsOfLifeMed #Starlight
-    - id: WashingMachineFlatpack # Starlight end
+    - id: WashingMachineMedicalFlatpack #Starlight end
 
 # Hardsuit table, used for suit storage as well
 - type: entityTable
@@ -486,6 +486,7 @@
     - id: SecurityShuttleConsoleCircuitboard # Starlight start
     - id: BookSecureTerminalManual # Starlight
     - id: ClothingOuterWinterHoS
+    - id: WashingMachineSecurityFlatpack
 #    - id: ClothingHandsGlovesCombat # Starlight, they spawn with them now.
     - id: SecureBriefings
     - id: PrintedDocumentGreenshiftAlert
