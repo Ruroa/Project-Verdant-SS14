@@ -105,6 +105,7 @@
       - id: WireBrush
       - id: MoproachBox #Starlight
     - id: WashingMachineFlatpack # Starlight
+    - id: BucketSmall # Starlight
 
 - type: entity
   id: ClosetLegalFilled
