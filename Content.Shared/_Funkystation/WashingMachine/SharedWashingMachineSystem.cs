@@ -9,11 +9,9 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using System.Linq;
-using Content.Shared._Funkystation.Stains.Components;
 using Content.Shared._Funkystation.Stains.Systems;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
@@ -36,7 +34,6 @@ public abstract partial class SharedWashingMachineSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private DamageableSystem _damageable = null!;
     [Dependency] private ReactiveSystem _reactive = null!;
-    [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SharedStainSystem _stains = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!; // Starlight
 
@@ -66,10 +63,7 @@ public abstract partial class SharedWashingMachineSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnMapInit(Entity<WashingMachineComponent> ent, ref MapInitEvent args)
-    {
-        _appearance.SetData(ent.Owner, WashingMachineVisuals.State, ent.Comp.State);
-    }
+    private void OnMapInit(Entity<WashingMachineComponent> ent, ref MapInitEvent args) => _appearance.SetData(ent.Owner, WashingMachineVisuals.State, ent.Comp.State);
 
     [SubscribeLocalEvent]
     private void OnBreak(Entity<WashingMachineComponent> ent, ref BreakageEventArgs args)
@@ -210,11 +204,8 @@ public abstract partial class SharedWashingMachineSystem : EntitySystem
 
             foreach (var item in items)
             {
-                if (TryComp<StainableComponent>(item, out var stain) && _solution.TryGetSolution(item, stain.SolutionName, out var sol))
-                {
-                    _solution.RemoveAllSolution(sol.Value);
-                    _stains.UpdateVisuals((item, stain));
-                }
+                _stains.CleanStains(item);
+                _stains.CleanEquippedClothing(item);
             }
         }
 
