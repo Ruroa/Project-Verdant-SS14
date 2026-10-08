@@ -11,8 +11,9 @@ using Content.Shared.Tag;
 using Content.Shared.Interaction;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
-using System.Linq;
 using Content.Shared._Starlight.Silicons;
+using Content.Shared._Starlight.Silicons.Borgs;
+using Content.Shared._Starlight.Sound;
 #endregion Starlight
 
 namespace Content.Shared.Silicons.Borgs;
@@ -236,7 +237,9 @@ public abstract partial class SharedBorgSystem
 
             if (item is { } pickUp)
             {
+                EnsureComp<SilentPickupComponent>(pickUp); // Starlight: switching modules should not rattle every tool
                 _hands.DoPickup(chassis, handId, pickUp, hands);
+                RemComp<SilentPickupComponent>(pickUp); // Starlight
 
                 if (!hand.ForceRemovable && hand.Hand.Whitelist == null && hand.Hand.Blacklist == null)
                 {

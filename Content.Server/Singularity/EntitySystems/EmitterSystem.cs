@@ -164,6 +164,7 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = false;
+            UpdateAmbience(uid, component); // Starlight
 
             // Must be set while emitter powered.
             DebugTools.AssertNotNull(component.TimerCancel);
@@ -180,6 +181,7 @@ namespace Content.Server.Singularity.EntitySystems
             }
 
             component.IsPowered = true;
+            UpdateAmbience(uid, component); // Starlight
 
             component.FireShotCounter = 0;
             component.TimerCancel = new CancellationTokenSource();

@@ -203,6 +203,13 @@ public abstract partial class SharedDoorSystem : EntitySystem
     #region Interactions
     protected void OnActivate(EntityUid uid, DoorComponent door, ActivateInWorldEvent args)
     {
+        // Starlight: entities can be spawned before their map is initialized.
+        if (!_mapSystem.IsInitialized(Transform(uid).MapUid))
+        {
+            args.Handled = true;
+            return;
+        }
+
         args.InteractionParticle &= door.ShowInteractionParticles; // Starlight, don't show SECRET doors
 
         // Starlight edit start: Enable entities with prying capabilities on themselves to open doors
