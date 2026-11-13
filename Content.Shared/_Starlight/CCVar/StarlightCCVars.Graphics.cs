@@ -13,6 +13,12 @@ public sealed partial class StarlightCCVars
         CVarDef.Create("opt.show_stains", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
+    /// How many footprints and drag marks are drawn locally.
+    /// </summary>
+    public static readonly CVarDef<int> FootprintVisibility =
+        CVarDef.Create("opt.footprint_visibility", (int) FootprintVisibilityMode.All, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
     /// Controls which interaction particles are displayed.
     /// </summary>
     public static readonly CVarDef<int> InteractionParticlesMode =
@@ -23,6 +29,16 @@ public sealed partial class StarlightCCVars
     /// </summary>
     public static readonly CVarDef<bool> DrunkRenderFix =
         CVarDef.Create("opt.drunk_render_fix", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+}
+
+/// <summary>
+/// Client-side footprint and drag-mark visibility.
+/// </summary>
+public enum FootprintVisibilityMode
+{
+    All = 0,
+    Half = 1,
+    None = 2,
 }
 
 /// <summary>
