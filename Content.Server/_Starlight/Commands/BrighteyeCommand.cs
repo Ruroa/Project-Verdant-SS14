@@ -55,8 +55,14 @@ public sealed class BrighteyeCommand : IConsoleCommand
             return;
         }
 
-        if (_entities.HasComponent<BrighteyeComponent>(character))
+        if (_entities.TryGetComponent(character, out BrighteyeComponent? existingBrighteye))
         {
+            if (!existingBrighteye.AdminGranted)
+            {
+                shell.WriteError("This Shadekin already has Brighteye abilities from their core.");
+                return;
+            }
+
             _entities.RemoveComponent<BrighteyeComponent>(character);
             shell.WriteLine("Brighteye abilities disabled.");
             return;

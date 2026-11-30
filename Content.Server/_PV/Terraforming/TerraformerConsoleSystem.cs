@@ -6,6 +6,7 @@ using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Timing;
 
 namespace Content.Server._PV.Terraforming;
 
@@ -14,6 +15,10 @@ public sealed class TerraformerConsoleSystem : EntitySystem
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+
+    private static readonly TimeSpan UiRefreshInterval = TimeSpan.FromSeconds(1);
+    private readonly Dictionary<EntityUid, TimeSpan> _nextUiRefresh = new();
 
     public override void Initialize()
     {
@@ -21,6 +26,7 @@ public sealed class TerraformerConsoleSystem : EntitySystem
 
         SubscribeLocalEvent<TerraformerConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<TerraformerConsoleComponent, TerraformerConsoleRefreshMessage>(OnRefresh);
+        SubscribeLocalEvent<TerraformerConsoleComponent, ComponentShutdown>(OnConsoleShutdown);
     }
 
     private void OnUiOpened(EntityUid uid, TerraformerConsoleComponent component, BoundUIOpenedEvent args)
@@ -30,7 +36,15 @@ public sealed class TerraformerConsoleSystem : EntitySystem
 
     private void OnRefresh(EntityUid uid, TerraformerConsoleComponent component, TerraformerConsoleRefreshMessage args)
     {
+        if (!_ui.IsUiOpen(uid, TerraformerConsoleUiKey.Key))
+            return;
+
         UpdateUserInterface(uid);
+    }
+
+    private void OnConsoleShutdown(EntityUid uid, TerraformerConsoleComponent component, ComponentShutdown args)
+    {
+        _nextUiRefresh.Remove(uid);
     }
 
     public override void Update(float frameTime)
@@ -50,6 +64,12 @@ public sealed class TerraformerConsoleSystem : EntitySystem
 
     private void UpdateUserInterface(EntityUid consoleUid)
     {
+        var now = _timing.CurTime;
+        if (_nextUiRefresh.TryGetValue(consoleUid, out var nextRefresh) && now < nextRefresh)
+            return;
+
+        _nextUiRefresh[consoleUid] = now + UiRefreshInterval;
+
         if (!TryComp<TransformComponent>(consoleUid, out var consoleXform))
             return;
 

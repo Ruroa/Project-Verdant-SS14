@@ -20,6 +20,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
     private const float MinimumProcessDelay = 5f;
     private const float MaximumProcessDelay = 10f;
     private const float NoValidTileRetryCooldown = 1f;
+    private const int MaximumQueuedSaplings = 20;
 
     private readonly Dictionary<EntityUid, Queue<QueuedSapling>> _saplingQueues = new();
 
@@ -43,9 +44,15 @@ public sealed class TerraformerSaplingSystem : EntitySystem
         // Filter terraformers
         SubscribeLocalEvent<TransformComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
+        SubscribeLocalEvent<TerraformerComponent, ComponentShutdown>(OnTerraformerShutdown);
     }
 
     private void OnTransformShutdown(EntityUid uid, TransformComponent component, ComponentShutdown args)
+    {
+        _saplingQueues.Remove(uid);
+    }
+
+    private void OnTerraformerShutdown(EntityUid uid, TerraformerComponent component, ComponentShutdown args)
     {
         _saplingQueues.Remove(uid);
     }
@@ -60,6 +67,14 @@ public sealed class TerraformerSaplingSystem : EntitySystem
 
         if (!TryComp<TerraformerSaplingComponent>(args.Used, out var sapling))
             return;
+
+        var queuedCount = _saplingQueues.TryGetValue(uid, out var existingQueue) ? existingQueue.Count : 0;
+        if (queuedCount >= MaximumQueuedSaplings)
+        {
+            _popup.PopupEntity("The terraformer sapling queue is full.", uid, args.User);
+            args.Handled = true;
+            return;
+        }
 
         var treePrototype = sapling.TreePrototypes.Count > 0
             ? _random.Pick(sapling.TreePrototypes)
