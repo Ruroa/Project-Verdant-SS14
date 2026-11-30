@@ -22,6 +22,9 @@ public sealed partial class BrighteyeSystem : EntitySystem
 
     private void OnShootAttempt(Entity<BrighteyeComponent> ent, ref ShotAttemptedEvent args)
     {
+        if (ent.Comp.AdminGranted)
+            return;
+
         if (_tag.HasTag(args.Used.Owner, _bowTag))
             return;
 

@@ -80,16 +80,44 @@ public sealed partial class ShadekinSystem
                 }
             }
 
+        if (component.AdminGranted)
+        {
+            component.Energy = component.MaxEnergy;
+            Dirty(uid, component);
+        }
+
         if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-            SetBrighteyes(uid, humanoid);
+        {
+            if (component.AdminGranted)
+            {
+                humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
+                humanoid.EyeGlowing = true;
+                Dirty(uid, humanoid);
+            }
+            else
+            {
+                SetBrighteyes(uid, humanoid);
+            }
+        }
     }
 
     private void ForcedPrototypeDoSpecial(EntityUid uid, BrighteyeComponent component, ForcedPrototypeDoSpecialEvent args)
     {
         if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-            SetBrighteyes(uid, humanoid);
+        {
+            if (component.AdminGranted)
+            {
+                humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
+                humanoid.EyeGlowing = true;
+                Dirty(uid, humanoid);
+            }
+            else
+            {
+                SetBrighteyes(uid, humanoid);
+            }
+        }
 
-        if (TryComp<BodyComponent>(uid, out var body))
+        if (!component.AdminGranted && TryComp<BodyComponent>(uid, out var body))
             foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((uid, body)))
             {
                 core.Comp1.Damaged = false;
@@ -157,7 +185,18 @@ public sealed partial class ShadekinSystem
             }
 
         if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-            SetBlackeyes(uid, humanoid);
+        {
+            if (component.AdminGranted)
+            {
+                humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
+                humanoid.EyeGlowing = false;
+                Dirty(uid, humanoid);
+            }
+            else
+            {
+                SetBlackeyes(uid, humanoid);
+            }
+        }
     }
 
     private void OnRejuvenate(EntityUid uid, BrighteyeComponent component, RejuvenateEvent args)
