@@ -54,4 +54,4 @@
   - type: ActiveRadio
     channels:
     - RadioShow
-  - type: StationRadioReceiver
+  - type: GoobstationStationRadioReceiver

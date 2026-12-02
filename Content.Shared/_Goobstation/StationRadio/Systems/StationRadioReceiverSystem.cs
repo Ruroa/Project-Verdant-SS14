@@ -23,22 +23,22 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<StationRadioReceiverComponent, StationRadioMediaPlayedEvent>(OnMediaPlayed);
-        SubscribeLocalEvent<StationRadioReceiverComponent, StationRadioMediaStoppedEvent>(OnMediaStopped);
-        SubscribeLocalEvent<StationRadioReceiverComponent, ActivateInWorldEvent>(OnRadioToggle);
-        SubscribeLocalEvent<StationRadioReceiverComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, StationRadioMediaPlayedEvent>(OnMediaPlayed);
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, StationRadioMediaStoppedEvent>(OnMediaStopped);
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, ActivateInWorldEvent>(OnRadioToggle);
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, PowerChangedEvent>(OnPowerChanged);
 
-        SubscribeLocalEvent<StationRadioReceiverComponent, MapInitEvent>(OnReceiverMapInit); // Starlight - Add Radio Resume Play
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, MapInitEvent>(OnReceiverMapInit); // Starlight - Add Radio Resume Play
 
         SubscribeLocalEvent<StationRadioServerComponent, PowerChangedEvent>(OnServerPowerChanged); // Starlight - Fix Server Broadcasting Music with no power.
         SubscribeLocalEvent<StationRadioServerComponent, EntityTerminatingEvent>(OnServerTerminating); // Starlight - When Server is destroyed, it should stop broadcasting.
         SubscribeLocalEvent<RadioRigComponent, EntityTerminatingEvent>(OnRigTerminating); // Starlight - When Rig is destroyed, it should stop broadcasting.
 
-        SubscribeLocalEvent<StationRadioReceiverComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs); // Starlight - Alt click to lower volume.
-        SubscribeLocalEvent<StationRadioReceiverComponent, ExaminedEvent>(OnExamined); // Starlight - Shift Click to view what volume the radio is at.
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs); // Starlight - Alt click to lower volume.
+        SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, ExaminedEvent>(OnExamined); // Starlight - Shift Click to view what volume the radio is at.
     }
 
-    private void OnRadioToggle(EntityUid uid, StationRadioReceiverComponent comp, ActivateInWorldEvent args)
+    private void OnRadioToggle(EntityUid uid, GoobstationStationRadioReceiverComponent comp, ActivateInWorldEvent args)
     {
         comp.Active = !comp.Active;
         Dirty(uid, comp);
@@ -46,7 +46,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
             _audio.SetGain(comp.SoundEntity, GetGain(comp, _power.IsPowered(uid)));
     }
 
-    private void OnMediaPlayed(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaPlayedEvent args)
+    private void OnMediaPlayed(EntityUid uid, GoobstationStationRadioReceiverComponent comp, StationRadioMediaPlayedEvent args)
     {
         if (_net.IsClient)
             return;
@@ -63,7 +63,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         _audio.SetGain(comp.SoundEntity, GetGain(comp, _power.IsPowered(uid)));
     }
 
-    private void OnMediaStopped(EntityUid uid, StationRadioReceiverComponent comp, StationRadioMediaStoppedEvent args)
+    private void OnMediaStopped(EntityUid uid, GoobstationStationRadioReceiverComponent comp, StationRadioMediaStoppedEvent args)
     {
         if (_net.IsClient)
             return;
@@ -78,7 +78,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// When a station radio is initialised, check any active Radio server for if there is an
     /// active song playing. If there is, attempt to resume play.
     /// </summary>
-    private void OnReceiverMapInit(EntityUid uid, StationRadioReceiverComponent comp, MapInitEvent args)
+    private void OnReceiverMapInit(EntityUid uid, GoobstationStationRadioReceiverComponent comp, MapInitEvent args)
     {
         if (_net.IsClient)
             return;
@@ -104,7 +104,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 
         if (!args.Powered)
         {
-            var stopQuery = EntityQueryEnumerator<StationRadioReceiverComponent>();
+            var stopQuery = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
             while (stopQuery.MoveNext(out var receiver, out _))
             {
                 if (!TryGetLinkedServer(receiver, out var linkedServer) || linkedServer != uid)
@@ -120,7 +120,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 
         var elapsed = _timing.CurTime - comp.PlaybackStartTime.Value;
 
-        var playQuery = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var playQuery = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (playQuery.MoveNext(out var receiver, out var receiverComp))
         {
             if (receiverComp.SoundEntity.HasValue)
@@ -138,7 +138,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// <summary>
     /// Method for getting the current volume of the station radio.
     /// </summary>
-    private static float GetGain(StationRadioReceiverComponent comp, bool powered)
+    private static float GetGain(GoobstationStationRadioReceiverComponent comp, bool powered)
     {
         if (!comp.Active || !powered)
             return 0f;
@@ -149,7 +149,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// <summary>
     /// Alt Click / Context Menu Verb for turning down the volume of the radio.
     /// </summary>
-    private void OnGetAltVerbs(EntityUid uid, StationRadioReceiverComponent comp, GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetAltVerbs(EntityUid uid, GoobstationStationRadioReceiverComponent comp, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
@@ -205,7 +205,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// <summary>
     /// Stop broadcasting if the Radio Server loses power, despite the Vinyl Player and Rig still being powered.
     /// </summary>
-    private void OnPowerChanged(EntityUid uid, StationRadioReceiverComponent comp, PowerChangedEvent args)
+    private void OnPowerChanged(EntityUid uid, GoobstationStationRadioReceiverComponent comp, PowerChangedEvent args)
     {
         if(comp.SoundEntity == null)
             return;
@@ -230,7 +230,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var query = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (query.MoveNext(out var receiver, out _))
         {
             RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
@@ -240,7 +240,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// <summary>
     /// Display whether or not the station radio is at full or low volume when examined.
     /// </summary>
-    private void OnExamined(EntityUid uid, StationRadioReceiverComponent comp, ref ExaminedEvent args)
+    private void OnExamined(EntityUid uid, GoobstationStationRadioReceiverComponent comp, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString(comp.LowVolume
             ? "station-radio-receiver-examine-low-volume"

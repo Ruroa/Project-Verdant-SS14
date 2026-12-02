@@ -48,7 +48,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         Dirty(server, serverComp);
         // Starlight - End
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var query = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (query.MoveNext(out var receiver, out _))
         {
             RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
@@ -66,7 +66,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         Dirty(server, serverComp);
         // Starlight - End
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var query = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (query.MoveNext(out var receiver, out var _))
         {
             RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
@@ -95,7 +95,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         Dirty(server, serverComp);
         // Starlight - End
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var query = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (query.MoveNext(out var receiver, out var receiverComponent))
         {
             if (!receiverComponent.SoundEntity.HasValue)
@@ -121,7 +121,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         Dirty(server, serverComp);
         // Starlight - End
 
-        var query = EntityQueryEnumerator<StationRadioReceiverComponent>();
+        var query = EntityQueryEnumerator<GoobstationStationRadioReceiverComponent>();
         while (query.MoveNext(out var receiver, out var _))
         {
             RaiseLocalEvent(receiver, new StationRadioMediaStoppedEvent());
