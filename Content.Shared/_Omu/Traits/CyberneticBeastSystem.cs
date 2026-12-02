@@ -6,9 +6,9 @@ using Content.Shared.Inventory;
 namespace Content.Shared._Omu.Traits;
 
 /// <summary>Selects the Pai voice set only while a cybernetic beast is wearing a mantle.</summary>
-public sealed class CyberneticBeastSystem : EntitySystem
+public sealed partial class CyberneticBeastSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {

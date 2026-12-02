@@ -20,6 +20,7 @@ public abstract partial class SharedWeatherSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     [Dependency] private EntityQuery<BlockWeatherComponent> _blockQuery = default!;
+    [Dependency] private EntityQuery<ImplicitRoofComponent> _implicitRoofQuery = default!;
     [Dependency] private EntityQuery<WeatherStatusEffectComponent> _weatherQuery = default!;
 
     public static readonly TimeSpan StartupTime = TimeSpan.FromSeconds(15);

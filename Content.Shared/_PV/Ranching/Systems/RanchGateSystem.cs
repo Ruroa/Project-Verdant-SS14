@@ -12,10 +12,10 @@ namespace Content.Shared._PV.Ranching.Systems;
 /// <summary>
 /// Livestock gate behavior
 /// </summary>
-public sealed class RanchGateSystem : EntitySystem
+public sealed partial class RanchGateSystem : EntitySystem
 {
-    [Dependency] private readonly EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
 
     public override void Initialize()
     {

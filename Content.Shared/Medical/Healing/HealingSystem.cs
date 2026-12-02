@@ -32,6 +32,7 @@ namespace Content.Shared.Medical.Healing;
 
 public sealed partial class HealingSystem : EntitySystem
 {
+    [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -231,8 +232,8 @@ public sealed partial class HealingSystem : EntitySystem
 
         bool HasDamage(EntityUid entity)
         {
-            return TryComp<DamageableComponent>(entity, out var damageable) &&
-                   damageable.Damage.DamageDict.TryGetValue(damageType, out var damage) &&
+            return TryComp<DamageableComponent>(entity, out _) &&
+                   _damageable.GetAllDamage(entity).DamageDict.TryGetValue(damageType, out var damage) &&
                    damage > 0;
         }
     }
@@ -252,15 +253,16 @@ public sealed partial class HealingSystem : EntitySystem
 
         void AddDamage(EntityUid entity)
         {
-            if (!TryComp<DamageableComponent>(entity, out var damageable))
+            if (!TryComp<DamageableComponent>(entity, out _))
                 return;
 
+            var damage = _damageable.GetAllDamage(entity);
             foreach (var (type, amount) in healing.DamageDict)
             {
-                if (amount >= FixedPoint2.Zero || !damageable.Damage.DamageDict.TryGetValue(type, out var damage))
+                if (amount >= FixedPoint2.Zero || !damage.DamageDict.TryGetValue(type, out var currentDamage))
                     continue;
 
-                total += damage;
+                total += currentDamage;
             }
         }
     }

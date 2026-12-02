@@ -15,14 +15,14 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Omu.Clothing.EntitySystems;
 
 /// <summary>Turns the mantle's vision systems on only while worn by a cybernetic beast.</summary>
-public sealed class CyberneticMantleSystem : EntitySystem
+public sealed partial class CyberneticMantleSystem : EntitySystem
 {
-    [Dependency] private readonly ItemToggleSystem _toggle = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly ClothingSystem _clothing = default!;
-    [Dependency] private readonly SharedPointLightSystem _lights = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
+    [Dependency] private SharedPointLightSystem _lights = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
