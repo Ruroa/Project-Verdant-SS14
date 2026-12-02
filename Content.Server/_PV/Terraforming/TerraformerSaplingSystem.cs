@@ -44,7 +44,6 @@ public sealed class TerraformerSaplingSystem : EntitySystem
         // Filter terraformers
         SubscribeLocalEvent<TransformComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
-        SubscribeLocalEvent<TerraformerComponent, ComponentShutdown>(OnTerraformerShutdown);
     }
 
     private void OnTransformShutdown(EntityUid uid, TransformComponent component, ComponentShutdown args)
@@ -52,7 +51,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
         _saplingQueues.Remove(uid);
     }
 
-    private void OnTerraformerShutdown(EntityUid uid, TerraformerComponent component, ComponentShutdown args)
+    internal void ClearQueuedSaplings(EntityUid uid)
     {
         _saplingQueues.Remove(uid);
     }

@@ -23,6 +23,7 @@ public sealed class TerraformerSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
     [Dependency] private readonly ResearchSystem _research = default!;
+    [Dependency] private readonly TerraformerSaplingSystem _saplingSystem = default!;
 
     private const string TerraformerBarrierPrototype = "TerraformerAtmosBarrier";
 
@@ -36,6 +37,7 @@ public sealed class TerraformerSystem : EntitySystem
 
     private void OnTerraformerShutdown(EntityUid uid, TerraformerComponent comp, ComponentShutdown args)
     {
+        _saplingSystem.ClearQueuedSaplings(uid);
         DeleteBarriers(comp);
         ForceAllOtherTerraformersToRefresh(uid);
     }
