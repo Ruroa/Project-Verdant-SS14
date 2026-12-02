@@ -7,7 +7,6 @@ using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared._Starlight.CCVar;
-using Robust.Shared.Configuration;
 
 namespace Content.Client.Drunk;
 
@@ -50,12 +49,6 @@ public sealed partial class DrunkOverlay : Overlay
     private float _visualScale = 0f;
     private float _timeScale = 1f;
     private float _distortionScale = 1f;
-
-    // Starlight Start
-    private bool _drunkRenderFix;
-    private TimeSpan _nextScreenCapture;
-    private Texture? _cachedScreenTexture;
-    // Starlight End
 
     // Starlight Start
     private bool _drunkRenderFix;

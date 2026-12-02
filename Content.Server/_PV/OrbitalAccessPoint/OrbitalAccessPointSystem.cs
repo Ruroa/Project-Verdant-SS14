@@ -3,6 +3,7 @@ using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
 using Content.Shared.Station.Components;
+using Content.Shared.Cargo.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
@@ -10,7 +11,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server._PV.OrbitalAccessPoint;
 
-public sealed class OrbitalAccessPointSystem : EntitySystem
+public sealed partial class OrbitalAccessPointSystem : EntitySystem
 {
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;

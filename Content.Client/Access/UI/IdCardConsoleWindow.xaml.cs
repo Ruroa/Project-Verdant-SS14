@@ -34,8 +34,6 @@ namespace Content.Client.Access.UI
 
         private const int JobIconColumnCount = 10; // Starlight-edit
 
-        private const int JobIconColumnCount = 10; // Starlight-edit
-
         private AccessLevelControl _accessButtons = new();
         private AccessGroupControl _accessGroups = new(); // Starlight-edit: Access Groups
         private readonly List<string> _jobPrototypeIds = new();

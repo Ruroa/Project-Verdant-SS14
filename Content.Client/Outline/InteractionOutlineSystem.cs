@@ -40,9 +40,6 @@ public sealed partial class InteractionOutlineSystem : EntitySystem
     [Dependency] private RemoteControlInterface _remoteControl = default!;
     #endregion
 
-    [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private SpriteSystem _sprite = default!;
-
     /// <summary>
     ///     Whether to currently draw the outline. The outline may be temporarily disabled by other systems
     /// </summary>

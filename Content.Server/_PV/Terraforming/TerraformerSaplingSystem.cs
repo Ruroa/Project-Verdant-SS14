@@ -10,12 +10,12 @@ using Robust.Shared.Random;
 
 namespace Content.Server._PV.Terraforming;
 
-public sealed class TerraformerSaplingSystem : EntitySystem
+public sealed partial class TerraformerSaplingSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     private const float MinimumProcessDelay = 5f;
     private const float MaximumProcessDelay = 10f;

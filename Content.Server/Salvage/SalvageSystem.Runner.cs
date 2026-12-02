@@ -192,9 +192,8 @@ public sealed partial class SalvageSystem
                 }
 
                 ftlTime = MathF.Min(ftlTime, _shuttle.DefaultStartupTime);
-                EntityUid? returnGrid = null;
-
                 // Starlight - start
+                var shuttleQuery = EntityQueryEnumerator<ShuttleComponent, TransformComponent>();
                 while (shuttleQuery.MoveNext(out var shuttleUid, out var shuttle, out var shuttleXform))
                 {
                     if (shuttleXform.MapUid != uid || HasComp<FTLComponent>(shuttleUid))

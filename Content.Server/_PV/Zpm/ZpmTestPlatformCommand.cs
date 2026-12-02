@@ -17,7 +17,7 @@ using Robust.Shared.Maths;
 namespace Content.Server._PV.Zpm;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class ZpmTestPlatformCommand : IConsoleCommand
+public sealed partial class ZpmTestPlatformCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
@@ -104,14 +104,14 @@ public sealed class ZpmTestPlatformCommand : IConsoleCommand
     {
         var tileSystem = _entities.System<TileSystem>();
         var floor = (ContentTileDefinition) _tileDefinitions["FloorSteel"];
-        var random = new Random();
+        var randomSeed = Random.Shared.Next();
         var tiles = new List<(Vector2i, Tile)>((PlatformHalfWidth * 2 + 1) * (PlatformHalfHeight * 2 + 1));
 
         for (var x = -PlatformHalfWidth; x <= PlatformHalfWidth; x++)
         {
             for (var y = -PlatformHalfHeight; y <= PlatformHalfHeight; y++)
             {
-                tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: tileSystem.PickVariant(floor, random))));
+                tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: tileSystem.PickVariant(floor, randomSeed++))));
             }
         }
 

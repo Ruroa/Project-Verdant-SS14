@@ -19,10 +19,10 @@ namespace Content.Server._FarHorizons.LimbDamage;
 
 public sealed partial class LimbDamageSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly BodySystem _body = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private readonly HashSet<EntityUid> _directDamageTargets = new();
     private readonly HashSet<string> _localizedDamageTypes = new(StringComparer.OrdinalIgnoreCase);
@@ -246,7 +246,7 @@ public sealed partial class LimbDamageSystem : EntitySystem
     private FixedPoint2 GetDamage(EntityUid entity, string damageType)
     {
         return TryComp<DamageableComponent>(entity, out var damageable) &&
-               damageable.Damage.DamageDict.TryGetValue(damageType, out var damage)
+               _damageable.GetAllDamage((entity, damageable)).DamageDict.TryGetValue(damageType, out var damage)
             ? damage
             : FixedPoint2.Zero;
     }

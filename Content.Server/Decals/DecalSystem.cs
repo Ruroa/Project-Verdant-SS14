@@ -162,6 +162,7 @@ namespace Content.Server.Decals
 
             var oldChunkCollection = oldComp.ChunkCollection.ChunkCollection;
             var chunkCollection = newComp.ChunkCollection.ChunkCollection;
+            var newXform = Transform(ev.Grid);
             var transferredDecals = new HashSet<uint>();
 
             foreach (var tile in _mapSystem.GetAllTiles(ev.Grid, newGridComp)) // Starlight Edit: Replaces enumerator and MoveNext loop.
@@ -195,17 +196,17 @@ namespace Content.Server.Decals
                     var newCoordinates = _transform.ToCoordinates((ev.Grid, newXform), mapCoordinates);
                     var newChunkIndices = GetChunkIndices(newCoordinates.Position);
                     var newDecalId = newComp.ChunkCollection.NextDecalId++;
-                    newChunk ??= chunkCollection.GetOrNew(chunkIndices); // Starlight Edit: Only create a new chunk if we need to move a decal into it.
+                    var newChunk = chunkCollection.GetOrNew(newChunkIndices); // Starlight Edit: Only create a new chunk if we need to move a decal into it.
 
-                    var newDecal = decal.WithCoordinates(decal.Coordinates - tileOffset); // Starlight: Translate decal coordinates to new grid
+                    var newDecal = decal.WithCoordinates(newCoordinates.Position);
 
                     newChunk.Decals[newDecalId] = newDecal; // Starlight Edit: decal -> newDecal
-                    newComp.DecalIndex[newDecalId] = chunkIndices;
+                    newComp.DecalIndex[newDecalId] = newChunkIndices;
                     toRemove.Add(oldDecalId);
                     transferredDecals.Add(oldDecalId);
                     dirtyNewChunks.Add(newChunkIndices);
                     movedDecals = true; // Starlight
-                    RecordUpsertDelta(ev.Grid, chunkIndices, newDecalId, newDecal); // Starlight Edit: decal -> newDecal
+                    RecordUpsertDelta(ev.Grid, newChunkIndices, newDecalId, newDecal); // Starlight Edit: decal -> newDecal
                 }
 
                 // Starlight Start: Avoid creating and dirtying chunks if nothing happened.

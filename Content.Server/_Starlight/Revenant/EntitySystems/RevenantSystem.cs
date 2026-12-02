@@ -31,7 +31,6 @@ public sealed partial class RevenantSystem
 
     private void InitializeStarlightAbilities()
     {
-        SubscribeLocalEvent<RevenantComponent, RevenantChillActionEvent>(OnChillAction);
         SubscribeLocalEvent<RevenantComponent, RevenantMisfireActionEvent>(OnMisfireAction);
     }
 

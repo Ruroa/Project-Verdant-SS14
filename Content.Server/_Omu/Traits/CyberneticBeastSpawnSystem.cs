@@ -7,9 +7,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Omu.Traits;
 
 /// <summary>Gives cybernetic beasts one internals-capable mantle variant appropriate to their job.</summary>
-public sealed class CyberneticBeastSpawnSystem : EntitySystem
+public sealed partial class CyberneticBeastSpawnSystem : EntitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
 
     private static readonly Dictionary<string, EntProtoId> JobMantles = new()
     {

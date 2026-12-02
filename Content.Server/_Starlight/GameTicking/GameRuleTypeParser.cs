@@ -15,8 +15,6 @@ namespace Content.Server._Starlight.GameTicking;
 public sealed partial class GameRuleTypeParser : TypeParser<GameRuleProtoId>
 {
     [Dependency] private IPrototypeManager _proto = default!;
-    private GameTicker? _ticker;
-
     public override bool TryParse(ParserContext ctx, out GameRuleProtoId result) =>
         EntProtoIdCompTypeParser<GameRuleProtoId, GameRuleComponent>.TryParse(Toolshed, _proto, ctx, out result);
 

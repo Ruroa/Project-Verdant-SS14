@@ -14,7 +14,7 @@ using Robust.Shared.Maths;
 namespace Content.Server._PV.PlanetaryLayer;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class PlanetShuttleTestCommand : IConsoleCommand
+public sealed partial class PlanetShuttleTestCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
@@ -84,13 +84,13 @@ public sealed class PlanetShuttleTestCommand : IConsoleCommand
 
         var tileSystem = _entityManager.System<TileSystem>();
         var floor = (ContentTileDefinition) _tileDefinitions["FloorSteel"];
-        var random = new Random();
+        var randomSeed = Random.Shared.Next();
         var tiles = new List<(Vector2i, Tile)>(49);
         for (var x = -3; x <= 3; x++)
         {
             for (var y = -3; y <= 3; y++)
             {
-                var variant = tileSystem.PickVariant(floor, random);
+                var variant = tileSystem.PickVariant(floor, randomSeed++);
                 tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: variant)));
             }
         }

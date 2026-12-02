@@ -413,7 +413,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             parts.AddRange(_bodySystem.GetAllBodyPart(rootPart.Entity, rootPart.BodyPart));
             foreach (var part in parts)
             {
-                if (!TryComp<DamageableComponent>(part, out var partDamageable) || partDamageable.TotalDamage <= 0)
+                if (!TryComp<DamageableComponent>(part, out var partDamageable) ||
+                    _damageableSystem.GetTotalDamage((part, partDamageable)) <= 0)
                     continue;
 
                 var partName = part.Comp.Symmetry switch
@@ -422,8 +423,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                     BodyPartSymmetry.Right => "Right ",
                     _ => string.Empty,
                 } + part.Comp.PartType;
-                limbDamage.Add((partName, partDamageable.TotalDamage));
-                foreach (var (damageType, amount) in partDamageable.Damage.DamageDict)
+                limbDamage.Add((partName, _damageableSystem.GetTotalDamage((part, partDamageable))));
+                foreach (var (damageType, amount) in _damageableSystem.GetAllDamage((part, partDamageable)).DamageDict)
                 {
                     if (amount > 0)
                         limbDamageByType.Add((partName, damageType, amount));

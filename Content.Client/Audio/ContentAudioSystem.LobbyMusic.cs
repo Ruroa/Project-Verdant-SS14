@@ -105,12 +105,6 @@ public sealed partial class ContentAudioSystem
         EndLobbyMusic();
     }
 
-    #region Starlight
-
-    private void OnRoundEndCancelMessage(RoundEndCancelMessageEvent ev) => EndLobbyMusic();
-
-    #endregion
-
     private void LobbyMusicVolumeCVarChanged(float volume)
     {
         if (_lobbySoundtrackInfo != null)

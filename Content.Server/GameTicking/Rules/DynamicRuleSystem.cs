@@ -222,48 +222,6 @@ public sealed partial class DynamicRuleSystem : GameRuleSystem<DynamicRuleCompon
         return executedRules;
     }
 
-    #region Starlight
-    /// <summary>
-    /// Builds the cooldown snapshot used by all Dynamic rolls in the current round.
-    /// This runs once when Dynamic first selects rules, advancing persistent cooldowns
-    /// while keeping those rules unavailable for the entire current Dynamic round.
-    /// </summary>
-    private void InitializeRoundCooldowns()
-    {
-        if (_roundCooldownsInitialized)
-            return;
-
-        _roundCooldownsInitialized = true;
-        _roundCooldowns.Clear();
-
-        foreach (var (rule, remaining) in _ruleCooldowns.ToArray())
-        {
-            if (remaining <= 0)
-            {
-                _ruleCooldowns.Remove(rule);
-                continue;
-            }
-
-            _roundCooldowns.Add(rule);
-
-            if (remaining <= 1)
-                _ruleCooldowns.Remove(rule);
-            else
-                _ruleCooldowns[rule] = remaining - 1;
-        }
-    }
-
-    /// <summary>
-    /// Clears the cooldown snapshot for the round that just ended and marks it for rebuilding.
-    /// Persistent cooldowns are preserved and applied when the next Dynamic round begins.
-    /// </summary>
-    private void OnRoundRestartCleanup(RoundRestartCleanupEvent _)
-    {
-        _roundCooldownsInitialized = false;
-        _roundCooldowns.Clear();
-    }
-    #endregion
-
     #region Command Methods
 
     public List<EntityUid> GetDynamicRules()

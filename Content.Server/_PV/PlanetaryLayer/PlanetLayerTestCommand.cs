@@ -10,7 +10,7 @@ using Robust.Shared.Map.Components;
 namespace Content.Server._PV.PlanetaryLayer;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class PlanetLayerTestCommand : IConsoleCommand
+public sealed partial class PlanetLayerTestCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
@@ -46,7 +46,7 @@ public sealed class PlanetLayerTestCommand : IConsoleCommand
         var grass = (ContentTileDefinition)_tileDefinitions["FloorPlanetGrass"];
         var desert = (ContentTileDefinition)_tileDefinitions["FloorDesert"];
         var steel = (ContentTileDefinition)_tileDefinitions["FloorSteel"];
-        var random = new Random();
+        var randomSeed = Random.Shared.Next();
         var terrain = new List<(Vector2i, Tile)>(49 * 49);
 
         for (var x = -24; x <= 24; x++)
@@ -54,7 +54,7 @@ public sealed class PlanetLayerTestCommand : IConsoleCommand
             for (var y = -24; y <= 24; y++)
             {
                 var tileDefinition = x < -12 || y < -17 ? desert : grass;
-                var variant = tileSystem.PickVariant(tileDefinition, random);
+                var variant = tileSystem.PickVariant(tileDefinition, randomSeed++);
                 terrain.Add((new Vector2i(x, y), new Tile(tileDefinition.TileId, variant: variant)));
             }
         }
@@ -70,7 +70,7 @@ public sealed class PlanetLayerTestCommand : IConsoleCommand
                 if (!mapSystem.TryGetTileRef(gridUid, grid, indices, out var tileRef))
                     continue;
 
-                tileSystem.ReplaceTile(tileRef, steel, gridUid, grid, tileSystem.PickVariant(steel, random));
+                tileSystem.ReplaceTile(tileRef, steel, gridUid, grid, tileSystem.PickVariant(steel, randomSeed++));
             }
         }
 

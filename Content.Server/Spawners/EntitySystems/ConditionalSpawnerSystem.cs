@@ -1,13 +1,18 @@
+using System.Numerics;
 using Content.Server.GameTicking;
 using Content.Server.Light.EntitySystems;
 using Content.Server.Spawners.Components;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Light.Components;
+using Content.Server.Light.EntitySystems;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Timing;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Map;
 
 // TODO: This whole system is a mess. A lot of this should be marked obsolete.
 // TODO: It should probably use interfaces with entity tables *if* more than one component is needed.
@@ -21,6 +26,8 @@ namespace Content.Server.Spawners.EntitySystems
         [Dependency] private GameTicker _ticker = default!;
         [Dependency] private EntityTableSystem _entityTable = default!;
         [Dependency] private TransformSystem _xform = default!;
+        [Dependency] private RoofSystem _roof = default!;
+        [Dependency] private SharedMapSystem _map = default!;
 
         public override void Initialize()
         {

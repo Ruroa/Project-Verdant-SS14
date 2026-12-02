@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
@@ -382,7 +383,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                 foreach (var candidate in candidates)
                 {
                     if (!TryComp<MapGridComponent>(candidate, out var candidateGrid) ||
-                        !TryComp<TransformComponent>(candidate, out var candidateXform) ||
+                        !TryComp(candidate, out TransformComponent? candidateXform) ||
                         candidateXform.MapID != mapId)
                     {
                         continue;
@@ -1174,9 +1175,9 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         }
 
-        var excludedTiles = _mapSystem.GetLocalTilesIntersecting(mapUid, planetGrid, worldBounds, false)
-            .Select(tile => tile.GridIndices)
-            .ToHashSet();
+        var excludedTiles = new HashSet<Vector2i>();
+        foreach (var tile in _mapSystem.GetLocalTilesIntersecting(mapUid, planetGrid, worldBounds, false))
+            excludedTiles.Add(tile.GridIndices);
 
         if (excludedTiles.Count == 0)
             return;
@@ -1218,16 +1219,22 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
         // Snapshot the station grids before editing tiles. SetTile can create or
         // remove chunks, invalidating the map grid enumerator.
-        var stationGrids = _mapSystem.GetAllGrids(mapId)
-            .Where(grid => grid.Owner != mapUid)
-            .ToList();
+        var stationGrids = new List<Entity<MapGridComponent>>();
+        foreach (var grid in _mapSystem.GetAllGrids(mapId))
+        {
+            if (grid.Owner != mapUid)
+                stationGrids.Add(grid);
+        }
         var clearance = new List<(EntityUid Grid, MapGridComponent Component, Vector2i Index, Vector2i PlanetIndex)>();
 
         foreach (var grid in stationGrids)
         {
-            var markers = _mapSystem.GetAllTiles(grid.Owner, grid.Comp)
-                .Where(tile => tile.Tile.TypeId == markerTile)
-                .ToList();
+            var markers = new List<TileRef>();
+            foreach (var tile in _mapSystem.GetAllTiles(grid.Owner, grid.Comp))
+            {
+                if (tile.Tile.TypeId == markerTile)
+                    markers.Add(tile);
+            }
 
             foreach (var marker in markers)
             {
@@ -1295,7 +1302,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             "PVPlanetOreBananium",
         };
 
-        EnsurePlanetarySurface(mapUid, _proto.Index<BiomeTemplatePrototype>("PVVerdantPlanet"), seed,
+        ProtoId<BiomeTemplatePrototype> templateId = "PVVerdantPlanet";
+        EnsurePlanetarySurface(mapUid, _proto.Index(templateId), seed,
             Color.FromHex("#D8B059"), markers);
     }
 

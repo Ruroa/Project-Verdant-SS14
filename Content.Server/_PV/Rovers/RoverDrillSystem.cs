@@ -16,7 +16,7 @@ using System.Numerics;
 
 namespace Content.Server._PV.Rovers;
 
-public sealed class RoverDrillSystem : EntitySystem
+public sealed partial class RoverDrillSystem : EntitySystem
 {
     private const float DrillReach = 1.5f;
 

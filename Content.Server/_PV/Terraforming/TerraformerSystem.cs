@@ -14,16 +14,16 @@ using Robust.Shared.Random;
 
 namespace Content.Server._PV.Terraforming;
 
-public sealed class TerraformerSystem : EntitySystem
+public sealed partial class TerraformerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SharedStackSystem _stack = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly ResearchSystem _research = default!;
-    [Dependency] private readonly TerraformerSaplingSystem _saplingSystem = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinition = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private ResearchSystem _research = default!;
+    [Dependency] private TerraformerSaplingSystem _saplingSystem = default!;
 
     private const string TerraformerBarrierPrototype = "TerraformerAtmosBarrier";
 

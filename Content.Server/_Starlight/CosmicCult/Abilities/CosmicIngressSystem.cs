@@ -107,8 +107,6 @@ public sealed partial class CosmicIngressSystem : EntitySystem
         if (!TryComp<DoorComponent>(target, out _))
             return;
 
-        var coordinates = Transform(target).Coordinates;
-
         _audio.PlayPvs(comp.IngressSfx, ent);
         Spawn(comp.CultVfx, coordinates);
 

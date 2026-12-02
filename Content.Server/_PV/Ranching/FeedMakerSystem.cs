@@ -1,7 +1,6 @@
 using Content.Server.Power.EntitySystems;
 using Content.Shared._PV.Ranching;
 using Content.Shared.Botany.Items.Components;
-using Content.Shared.Botany.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Interaction;
@@ -10,13 +9,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._PV.Ranching;
 
-public sealed class FeedMakerSystem : EntitySystem
+public sealed partial class FeedMakerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
-    [Dependency] private readonly BotanySystem _botany = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
 
     public override void Initialize() => SubscribeLocalEvent<FeedMakerComponent, InteractUsingEvent>(OnInteractUsing);
 
@@ -26,17 +24,15 @@ public sealed class FeedMakerSystem : EntitySystem
             return;
 
         var color = Color.White;
-        if (_solutions.TryGetSolution(args.Used, produce.SolutionName, out _, out var solution))
+        if (_solutions.TryGetSolution(args.Used, produce.TargetSolution, out _, out var solution))
             color = solution.GetColor(_prototypes);
 
         // Produce color
-        if (produce.SeedId == "banana")
+        if (produce.PlantProtoId is { Id: "banana" })
             color = Color.FromHex("#E8D34F");
 
         // Crop name
         var produceName = Name(args.Used);
-        if (_botany.TryGetSeed(produce, out var seed) && !string.IsNullOrWhiteSpace(seed.Name))
-            produceName = Loc.GetString(seed.Name);
 
         var feedName = Loc.GetString("animal-feed-produced-name", ("produce", produceName));
 
