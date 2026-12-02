@@ -94,6 +94,15 @@
       board: [ DoorElectronicsHydroponics ]
 
 - type: entity
+  parent: AirlockHydroponics
+  id: AirlockRanchingLocked
+  suffix: Ranching, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsRanching ]
+
+- type: entity
   parent: AirlockExternal
   id: AirlockExternalLocked
   suffix: External, Locked
@@ -308,7 +317,7 @@
 - type: entity
   parent: AirlockCentralCommand
   id: AirlockCentralCommandLocked
-  suffix: Central Command, Locked
+  suffix: VSC, Locked
   components:
   - type: ContainerFill
     containers:
@@ -603,6 +612,15 @@
       board: [ DoorElectronicsHydroponics ]
 
 - type: entity
+  parent: AirlockHydroponicsGlass
+  id: AirlockRanchingGlassLocked
+  suffix: Ranching, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsRanching ]
+
+- type: entity
   parent: AirlockServiceGlassLocked
   id: AirlockChapelGlassLocked
   suffix: Shrine, Locked # Starlight: Chapel -> Shrine
@@ -724,7 +742,7 @@
 - type: entity
   parent: AirlockCentralCommandGlass
   id: AirlockCentralCommandGlassLocked
-  suffix: Central Command, Locked
+  suffix: VSC, Locked
   components:
   - type: ContainerFill
     containers:
@@ -961,6 +979,14 @@
 - type: entity
   parent: AirlockHydroponicsLocked
   id: AirlockMaintHydroLocked
+  components:
+  - type: Sprite
+    sprite: Structures/Doors/Airlocks/Standard/maint.rsi
+
+- type: entity
+  parent: AirlockRanchingLocked
+  id: AirlockMaintRanchingLocked
+  suffix: Ranching, Locked
   components:
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Standard/maint.rsi
@@ -1245,7 +1271,7 @@
   # Starlight start
   - type: RandomGridFill
     pathWeights:
-      "/Maps/Shuttles/escape_pod_small.yml": 40
+      "/Maps/_Starlight/Shuttles/EscapePods/escape_pod_small.yml": 40
       "/Maps/_Starlight/Shuttles/EscapePods/escape_pod_cheap.yml": 2
       "/Maps/_Starlight/Shuttles/EscapePods/escape_pod_toilet.yml": 1
       "/Maps/_Starlight/Shuttles/EscapePods/escape_pod_library.yml": 2
@@ -1265,7 +1291,7 @@
 - type: entity
   parent: HighSecDoor
   id: HighSecCentralCommandLocked
-  suffix: Central Command, Locked
+  suffix: VSC, Locked
   components:
   - type: ContainerFill
     containers:

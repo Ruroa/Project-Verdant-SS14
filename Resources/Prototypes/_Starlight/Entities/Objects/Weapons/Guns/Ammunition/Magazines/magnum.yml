@@ -1,12 +1,13 @@
 - type: entity
   id: BaseMagazineMagnum
-  name: pistol magazine (.45 magnum)
+  name: pistol magazine (.45 ACP)
   parent: [ BaseSecuritySalvageContraband, BaseMagazinePistol ]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazineMagnum
+      - PVMagazine45ACPTag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -16,13 +17,14 @@
 
 - type: entity
   id: BaseMagazineMagnumSubMachineGun
-  name: SMG magazine (.45 magnum)
+  name: SMG magazine (.45 ACP)
   parent: [BaseItem, BaseSecuritySalvageContraband]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazineMagnumSubMachineGun
+      - PVMagazine45ACPTag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -43,13 +45,13 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: MagazineVisuals
     magState: mag
-    steps: 2
+    steps: 1
     zeroVisible: false
   - type: Appearance
 
 - type: entity
   id: MagazineMagnumEmpty
-  name: pistol magazine (.45 magnum any)
+  name: pistol magazine (.45 ACP any)
   suffix: empty
   parent: BaseMagazineMagnum
   description: 7-round single stack pistol magazine.
@@ -71,15 +73,15 @@
 
 - type: entity
   id: MagazineMagnum
-  name: pistol magazine (.45 magnum)
+  name: pistol magazine (.45 ACP)
   parent: BaseMagazineMagnum
   description: 7-round single stack pistol magazine. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV45ACPBall
   - type: Sprite
     layers:
-    - state: red
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -96,15 +98,15 @@
 
 - type: entity
   id: MagazineMagnumPractice
-  name: pistol magazine (.45 magnum practice)
+  name: pistol magazine (.45 ACP practice)
   parent: BaseMagazineMagnum
   description: 7-round single stack pistol magazine. Intended to hold non-harmful chalk ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumPractice
+    proto: CartridgePV45ACPPractice
   - type: Sprite
     layers:
-    - state: practice
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -121,15 +123,15 @@
 
 - type: entity
   id: MagazineMagnumUranium
-  name: pistol magazine (.45 magnum uranium)
+  name: pistol magazine (.45 ACP uranium)
   parent: BaseMagazineMagnum
   description: 7-round single stack pistol magazine. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumUranium
+    proto: CartridgePV45ACPUranium
   - type: Sprite
     layers:
-    - state: uranium
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -146,15 +148,15 @@
 
 - type: entity
   id: MagazineMagnumAP
-  name: pistol magazine (.45 magnum armor-piercing)
+  name: pistol magazine (.45 ACP armor-piercing)
   parent: BaseMagazineMagnum
   description: 7-round single stack pistol magazine. Intended to hold rare armor-piercing ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumAP
+    proto: CartridgePV45ACPAP
   - type: Sprite
     layers:
-    - state: piercing
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -171,7 +173,7 @@
 
 - type: entity
   id: MagazineMagnumSubMachineGunEmpty
-  name: SMG magazine (.45 magnum any)
+  name: SMG magazine (.45 ACP any)
   suffix: empty
   parent: BaseMagazineMagnumSubMachineGun
   components:
@@ -185,117 +187,91 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      right:
-      - state: inhand-right-mag
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumSubMachineGun
-  name: SMG magazine (.45 magnum)
+  name: SMG magazine (.45 ACP)
   parent: BaseMagazineMagnumSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV45ACPBall
   - type: Sprite
     layers:
-    - state: red
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#575EF5"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#575EF5"
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumSubMachineGunPractice
-  name: SMG magazine (.45 magnum practice)
+  name: SMG magazine (.45 ACP practice)
   parent: BaseMagazineMagnumSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumPractice
+    proto: CartridgePV45ACPPractice
   - type: Sprite
     layers:
-    - state: practice
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#F08B4B"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#F08B4B"
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumSubMachineGunUranium
-  name: SMG magazine (.45 magnum uranium)
+  name: SMG magazine (.45 ACP uranium)
   parent: BaseMagazineMagnumSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumUranium
+    proto: CartridgePV45ACPUranium
   - type: Sprite
     layers:
-    - state: uranium
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#40F57A"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#40F57A"
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumSubMachineGunPiercing
-  name: SMG magazine (.45 magnum armour-piercing)
+  name: SMG magazine (.45 ACP armour-piercing)
   parent: BaseMagazineMagnumSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumAP
+    proto: CartridgePV45ACPAP
   - type: Sprite
     layers:
-    - state: piercing
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#72E374"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#72E374"
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumRubber
-  name: pistol magazine (.45 magnum rubber)
+  name: pistol magazine (.45 ACP rubber)
   parent: BaseMagazineMagnum
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumRubber
+    proto: CartridgePV45ACPRubber
   - type: Sprite
     layers:
-    - state: rubber
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -312,36 +288,34 @@
 
 - type: entity
   id: MagazineMagnumSubMachineGunRubber
-  name: "Vector magazine (.45 magnum rubber)"
+  name: "Vector magazine (.45 ACP rubber)"
   parent: BaseMagazineMagnumSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumRubber
+    proto: CartridgePV45ACPRubber
   - type: Sprite
     layers:
-    - state: rubber
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     inhandVisuals:
-      left:
-      - state: inhand-left-mag
-      - state: inhand-left-stripe
-        color: "#40F57A"
-      right:
-      - state: inhand-right-mag
-      - state: inhand-right-stripe
-        color: "#40F57A"
+      left: []
+      right: []
 
 - type: entity
   id: MagazineMagnumRifleSP
-  name: rifle magazine (.45 magnum)
+  name: rifle magazine (7.62x51mm NATO)
   parent: BaseMagazineMagnumSubMachineGun
   components:
+  - type: Tag
+    tags: [ MagazineL10DMR, PVMagazine762x51Tag ]
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV762x51SP
     capacity: 20
+    whitelist:
+      tags: [ Cartridge48Rifle ]
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum_rifle_mag.rsi
     layers:
@@ -360,13 +334,14 @@
     mayTransfer: true
     whitelist:
       tags:
-        - CartridgeMagnum
+        - Cartridge48Rifle
     capacity: 10
   - type: Tag
     tags:
       - MagazineL10DMR
+      - PVMagazine762x51Tag
   - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Magazine/Rifle/dmr_mag.rsi
+    sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum_rifle_mag.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -375,14 +350,14 @@
 
 - type: entity
   id: MagazineDMRSP
-  name: "DMR magazine (.45 magnum SP)"
+  name: "DMR magazine (7.62x51mm NATO SP)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV762x51SP
   - type: Sprite
     layers:
-    - state: sp
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -399,14 +374,14 @@
 
 - type: entity
   id: MagazineDMRHP
-  name: "DMR magazine (.45 magnum HP)"
+  name: "DMR magazine (7.62x51mm NATO HP)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumHP
+    proto: CartridgePV762x51HP
   - type: Sprite
     layers:
-    - state: red
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -423,14 +398,14 @@
 
 - type: entity
   id: MagazineDMRFMJ
-  name: "DMR magazine (.45 magnum FMJ)"
+  name: "DMR magazine (7.62x51mm NATO FMJ)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumFMJ
+    proto: CartridgePV762x51FMJ
   - type: Sprite
     layers:
-    - state: fmj
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -447,14 +422,14 @@
 
 - type: entity
   id: MagazineDMRAP
-  name: "DMR magazine (.45 magnum AP)"
+  name: "DMR magazine (7.62x51mm NATO AP)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumAP
+    proto: CartridgePV762x51AP
   - type: Sprite
     layers:
-    - state: ap
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -471,7 +446,7 @@
 
 - type: entity
   id: MagazineDMREmpty
-  name: "DMR magazine (.45 magnum any)"
+  name: "DMR magazine (7.62x51mm NATO any)"
   suffix: empty
   parent: MagazineDMRSP
   components:
@@ -492,14 +467,14 @@
 
 - type: entity
   id: MagazineDMRIncendiary
-  name: "DMR magazine (.45 magnum incendiary)"
+  name: "DMR magazine (7.62x51mm NATO incendiary)"
   parent: MagazineDMRSP
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumIncendiary
+    proto: CartridgePV762x51Incendiary
   - type: Sprite
     layers:
-    - state: incendiary
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -516,14 +491,14 @@
 
 - type: entity
   id: MagazineDMRPractice
-  name: "DMR magazine (.45 magnum practice)"
+  name: "DMR magazine (7.62x51mm NATO practice)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumPractice
+    proto: CartridgePV762x51Practice
   - type: Sprite
     layers:
-    - state: practice
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -540,14 +515,14 @@
 
 - type: entity
   id: MagazineDMRUranium
-  name: "DMR magazine (.45 magnum uranium)"
+  name: "DMR magazine (7.62x51mm NATO uranium)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumUranium
+    proto: CartridgePV762x51Uranium
   - type: Sprite
     layers:
-    - state: uranium
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -564,14 +539,14 @@
 
 - type: entity
   id: MagazineDMRRubber
-  name: "DMR magazine (.45 magnum rubber)"
+  name: "DMR magazine (7.62x51mm NATO rubber)"
   parent: BaseMagazineRifleDMR
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumRubber
+    proto: CartridgePV762x51Rubber
   - type: Sprite
     layers:
-    - state: rubber
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]

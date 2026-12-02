@@ -1,10 +1,10 @@
 - type: entity
   id: SpeedLoaderMagnumRubber
-  name: "speed loader (.45 magnum rubber)"
+  name: "speed loader (.45 ACP rubber)"
   parent: [ BaseSpeedLoaderMagnum, BaseSecurityContraband ]
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumRubber
+    proto: CartridgePV45ACPRubber
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi
     layers:
@@ -57,7 +57,7 @@
 
 - type: entity
   id: SpeedLoaderMagnumLeverImprovised
-  name: "speed loader (.30 /.45 magnum)"
+  name: "speed loader (.30 rifle / .45 magnum)"
   parent: [BaseSpeedLoaderShotgun, BaseMinorContraband]
   components:
   - type: BallisticAmmoProvider
@@ -94,10 +94,10 @@
 - type: entity
   parent: BaseSpeedLoaderMagnum
   id: SpeedLoaderMagnumSP
-  name: "speed loader (.45 magnum SP)"
+  name: "speed loader (.45 ACP SP)"
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV45ACPBall
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi
     layers:
@@ -111,11 +111,11 @@
 
 - type: entity
   id: SpeedLoaderMagnumHP
-  name: "speed loader (.45 magnum HP)"
+  name: "speed loader (.45 ACP HP)"
   parent: BaseSpeedLoaderMagnum
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumHP
+    proto: CartridgePV45ACPHP
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi
     layers:
@@ -129,11 +129,11 @@
 
 - type: entity
   id: SpeedLoaderMagnumFMJ
-  name: "speed loader (.45 magnum FMJ)"
+  name: "speed loader (.45 ACP FMJ)"
   parent: BaseSpeedLoaderMagnum
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumFMJ
+    proto: CartridgePV45ACPFMJ
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/SpeedLoaders/Magnum/magnum_speed_loader.rsi
     layers:

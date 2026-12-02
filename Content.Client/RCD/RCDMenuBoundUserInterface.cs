@@ -20,6 +20,8 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
         = new Dictionary<string, (string Tooltip, SpriteSpecifier Sprite)>
         {
             ["WallsAndFlooring"] = ("rcd-component-walls-and-flooring", new SpriteSpecifier.Texture(new ResPath("/Textures/_Starlight/Interface/Radial/RCD/walls_and_flooring.png"))),
+            ["PlanetaryConstruction"] = ("rcd-component-planetary-construction", new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RCD/metal_tile.png"))),
+            ["Roofing"] = ("rcd-component-roofing", new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RCD/plating.png"))),
             ["WindowsAndGrilles"] = ("rcd-component-windows-and-grilles", new SpriteSpecifier.Texture(new ResPath("/Textures/_Starlight/Interface/Radial/RCD/windows_and_grilles.png"))),
             ["Airlocks"] = ("rcd-component-airlocks", new SpriteSpecifier.Texture(new ResPath("/Textures/_Starlight/Interface/Radial/RCD/airlocks.png"))),
             ["Electrical"] = ("rcd-component-electrical", new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/Radial/RCD/multicoil.png"))),
@@ -101,6 +103,16 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
             list.Add(actionOption);
         }
 
+        var currentRootIgnore = EntMan.GetComponent<RCDComponent>(Owner).IgnorePlanetRootGrid;
+        topLevelActions.Add(new RadialMenuActionOption<bool>(HandleGridTargetToggle, !currentRootIgnore)
+        {
+            IconSpecifier = RadialMenuIconSpecifier.With(new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/settings.svg.192dpi.png"))),
+            ToolTip = Loc.GetString(currentRootIgnore
+                ? "rcd-ignore-planet-root-grid-enabled"
+                : "rcd-ignore-planet-root-grid-disabled"),
+            BackgroundColor = currentRootIgnore ? Color.Green : Color.Gray
+        });
+
         var models = new RadialMenuOptionBase[buttonsByCategory.Count + topLevelActions.Count];
         var i = 0;
         foreach (var (key, list) in buttonsByCategory)
@@ -123,6 +135,11 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
         return models;
     }
 
+    private void HandleGridTargetToggle(bool ignorePlanetRootGrid)
+    {
+        SendMessage(new RCDGridTargetMessage(ignorePlanetRootGrid));
+    }
+
     private void HandleMenuOptionClick(RCDPrototype proto)
     {
         // A predicted message cannot be used here as the RCD UI is closed immediately
@@ -133,7 +150,12 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
         if (_playerManager.LocalSession?.AttachedEntity == null)
             return;
 
-        var msg = Loc.GetString("rcd-component-change-mode", ("mode", Loc.GetString(proto.SetName)));
+        // Starlight-start
+        // Equivalent to EntitySystem.Name(uid), which is unavailable here as this is not a system.
+        var device = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+        // Starlight-end
+
+        var msg = Loc.GetString("rcd-component-change-mode", ("device", device), ("mode", Loc.GetString(proto.SetName))); // Starlight-edit: name the actual device
 
         if (proto.Mode is RcdMode.ConstructTile or RcdMode.ConstructObject)
         {
@@ -145,7 +167,7 @@ public sealed partial class RCDMenuBoundUserInterface : BoundUserInterface
                 name = entProto.Name;
             }
 
-            msg = Loc.GetString("rcd-component-change-build-mode", ("name", name));
+            msg = Loc.GetString("rcd-component-change-build-mode", ("device", device), ("name", name)); // Starlight-edit: name the actual device
         }
 
         // Popup message

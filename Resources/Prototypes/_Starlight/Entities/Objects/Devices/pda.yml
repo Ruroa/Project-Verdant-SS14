@@ -225,7 +225,7 @@
 - type: entity
   parent: CentcomPDA
   id: CentCommOperatorPDA
-  suffix: CentComm Operator
+  suffix: VSC Operator
   components:
   - type: Pda
     id: CentcomIDCardOperator
@@ -301,6 +301,28 @@
   - type: Icon
     sprite: _Starlight/Objects/Devices/pda.rsi
     state: pda-veteranblueshield
+
+- type: entity
+  parent: BasePDA
+  id: AssistantManagerPDA
+  name: assistant manager PDA
+  description: The least poor among the poor.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Devices/pda.rsi
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-assistantmanager
+  - type: Pda
+    id: AssistantManagerIDCard
+  - type: PdaBorderColor
+    borderColor: "#789876"
+    accentVColor: "#447987"
+  - type: Icon
+    sprite: _Starlight/Objects/Devices/pda.rsi
+    state: pda-assistantmanager
 
 - type: entity
   parent: BasePDA
@@ -615,7 +637,7 @@
   parent: BasePDA
   categories: [ DoNotMap ]
   id: CentCommGreenShieldPDA
-  name: greenshield PDA
+  name: ASO PDA
   description: Comes with all the bells and whistles for all those times you do more than walk slowly next to someone who thinks they are way too important.
   components:
     - type: Sprite
@@ -928,7 +950,7 @@
 - type: entity
   parent: BasePDA
   id: CentCommServiceWorkerPDA
-  name: CentComm service worker PDA
+  name: VSC service worker PDA
   description: The crappy version they give to the people who make their food, mop their floors, and serve their drinks.
   components:
   - type: Pda
@@ -960,7 +982,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommChefPDA
-  name: CentComm chef PDA
+  name: VSC chef PDA
   description: It's slick with the oil of the fat steak you're supposed to be cooking.
   components:
   - type: Pda
@@ -969,7 +991,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommBartenderPDA
-  name: CentComm bartender PDA
+  name: VSC bartender PDA
   description: The trappings of a glorified cocktail waiter.
   components:
   - type: Pda
@@ -978,7 +1000,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommJanitorPDA
-  name: CentComm janitor PDA
+  name: VSC janitor PDA
   description: Why are you reading this instead of mopping floors?
   components:
   - type: Pda

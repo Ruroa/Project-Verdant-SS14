@@ -4,6 +4,7 @@ using Content.Server._Starlight.Radio.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
+using Content.Server.Station.Systems;
 using Content.Server.VoiceMask;
 using Content.Shared;
 using Content.Shared._Starlight.Language;
@@ -37,7 +38,8 @@ using Robust.Shared.Utility;
 using Content.Shared._Starlight.Radio;
 using Content.Shared._Starlight.Language.Components;
 using Content.Shared.Ghost;
-using Content.Server._Starlight.TextToSpeech; //Starlight
+using Content.Server._Starlight.TextToSpeech;
+using Content.Shared._Starlight.Clothing;
 
 namespace Content.Server.Radio.EntitySystems;
 
@@ -56,6 +58,7 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private RadioChimeSystem _chime = default!; //🌟Starlight🌟
     [Dependency] private LanguageSystem _language = default!; // Starlight
+    [Dependency] private StationSystem _station = default!;
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -117,9 +120,10 @@ public sealed partial class RadioSystem : EntitySystem
         EntityUid radioSource,
         LanguagePrototype? language = null, // Starlight
         bool suppressTTS = false, // Starlight
-        bool escapeMarkup = true)
+        bool escapeMarkup = true,
+        HeadsetLoudModeComponent? loudComp = null) // Starlight
     {
-        SendRadioMessage(messageSource, message, _prototype.Index(channel), radioSource, escapeMarkup: escapeMarkup, language: language, suppressTTS: suppressTTS); // Starlight
+        SendRadioMessage(messageSource, message, _prototype.Index(channel), radioSource, escapeMarkup: escapeMarkup, language: language, suppressTTS: suppressTTS, loudComp: loudComp); // Starlight
     }
 
     /// <summary>
@@ -134,7 +138,8 @@ public sealed partial class RadioSystem : EntitySystem
         EntityUid radioSource,
         LanguagePrototype? language = null, // Starlight
         bool suppressTTS = false, // Starlight
-        bool escapeMarkup = true)
+        bool escapeMarkup = true,
+        HeadsetLoudModeComponent? loudComp = null) // Starlight
     {
         // Starlight - start
         if (channel.AutoTranslate is not null)
@@ -182,18 +187,18 @@ public sealed partial class RadioSystem : EntitySystem
 
         _chime.TryGetSenderHeadsetChime(messageSource, out var chime);
 
-        var wrappedMessage = WrapRadioMessage(messageSource, channel, selectedName, content, language, false);
+        var wrappedMessage = WrapRadioMessage(messageSource, channel, selectedName, content, language, false, loudComp); // Starlight
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
 
         var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, NetEntity.Invalid, null); // Starlight
 
         var obfuscated = _language.ObfuscateSpeech(content, language);
-        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, selectedName, obfuscated, language, true);
+        var obfuscatedWrapped = WrapRadioMessage(messageSource, channel, selectedName, obfuscated, language, true, loudComp);
         var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, NetEntity.Invalid, null) { Chime = chime, };
         var ev = new RadioReceiveEvent(messageSource, channel, msg, notUdsMsg, language, radioSource, []);
 
-        var ghostwrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, false);
+        var ghostwrappedMessage = WrapRadioMessage(messageSource, channel, name, content, language, false, loudComp);
         var ghostmsg = new ChatMessage(ChatChannel.Radio, content, ghostwrappedMessage, NetEntity.Invalid, null);
         var ghostev = new RadioReceiveEvent(messageSource, channel, ghostmsg, notUdsMsg, language, radioSource, []);
         // Starlight - End
@@ -204,7 +209,7 @@ public sealed partial class RadioSystem : EntitySystem
         var canSend = !sendAttemptEv.Cancelled;
 
         var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
+        var hasActiveServer = HasActiveServer(radioSource, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
         // Starlight - Start - Languages - Radio
@@ -245,7 +250,8 @@ public sealed partial class RadioSystem : EntitySystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive &&
+                !BelongsToSameStation(radioSource, receiver))
                 continue;
 
             // don't need telecom server for long range channels or handheld radios and intercoms
@@ -300,7 +306,8 @@ public sealed partial class RadioSystem : EntitySystem
         CustomRadioChannelData channel,
         EntityUid radioSource,
         LanguagePrototype? language = null,
-        bool escapeMarkup = true)
+        bool escapeMarkup = true,
+        HeadsetLoudModeComponent? loudComp = null)
     {
         if (language == null)
             language = _language.GetLanguage(messageSource);
@@ -335,12 +342,12 @@ public sealed partial class RadioSystem : EntitySystem
 
         _chime.TryGetSenderHeadsetChime(messageSource, out var chime);
 
-        var wrappedMessage = WrapCustomRadioMessage(messageSource, channel, name, content, language, false);
+        var wrappedMessage = WrapCustomRadioMessage(messageSource, channel, name, content, language, false, loudComp);
 
         var msg = new ChatMessage(ChatChannel.Radio, content, wrappedMessage, NetEntity.Invalid, null);
 
         var obfuscated = _language.ObfuscateSpeech(content, language);
-        var obfuscatedWrapped = WrapCustomRadioMessage(messageSource, channel, name, obfuscated, language, true);
+        var obfuscatedWrapped = WrapCustomRadioMessage(messageSource, channel, name, obfuscated, language, true, loudComp);
         var notUdsMsg = new ChatMessage(ChatChannel.Radio, obfuscated, obfuscatedWrapped, NetEntity.Invalid, null) { Chime = chime, };
         var ev = new RadioReceiveEvent(messageSource, null, msg, notUdsMsg, language, radioSource, []);
 
@@ -350,7 +357,7 @@ public sealed partial class RadioSystem : EntitySystem
         var canSend = !sendAttemptEv.Cancelled;
 
         var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.Id);
+        var hasActiveServer = HasActiveServer(radioSource, channel.Id);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
@@ -364,7 +371,8 @@ public sealed partial class RadioSystem : EntitySystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive &&
+                !BelongsToSameStation(radioSource, receiver))
                 continue;
 
             var needServer = !channel.LongRange && !sourceServerExempt;
@@ -428,6 +436,14 @@ public sealed partial class RadioSystem : EntitySystem
             jobName = Loc.GetString(chassis?.LocalizedJobTitle ?? "job-name-borg"); // Starlight edit
         }
 
+        // Starlight START
+        if (TryComp<JobIconOverrideComponent>(messageSource, out var overrideComp))
+        {
+            iconId = overrideComp.JobIconOverride;
+            jobName = overrideComp.LocalizedJobTitle;
+        }
+        // Starlight END
+
         if (HasComp<StationAiHeldComponent>(messageSource) || (TryComp<StationAIShuntComponent>(messageSource, out var aiShunt) && aiShunt.Return.HasValue))
         {
             iconId = "JobIconStationAi";
@@ -446,8 +462,8 @@ public sealed partial class RadioSystem : EntitySystem
         string name,
         string message,
         LanguagePrototype language,
-        bool obfuscated
-        )
+        bool obfuscated,
+        HeadsetLoudModeComponent? loudComp = null) // Starlight
     {
         // TODO: code duplication with ChatSystem.WrapMessage
         var speech = _chat.GetSpeechVerb(source, message);
@@ -473,11 +489,15 @@ public sealed partial class RadioSystem : EntitySystem
         if ((language.Speech.ObfuscationFont ?? false) && !obfuscated)
             fonttype = speech.FontId;
 
+        bool isYelling = false;
+        if (speech.ID == "DefaultExclamationStrong")
+            isYelling = true;
+
         return Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
                 ("color", channel.Color),
                 ("languageColor", languageColor),
                 ("fontType", fonttype),
-                ("fontSize", language.Speech.FontSize ?? speech.FontSize),
+                ("fontSize", loudComp is not null ? loudComp.FontSize + speech.FontSize : isYelling ? speech.FontSize : language.Speech.FontSize ?? speech.FontSize), // starlight edit: loud mode
                 ("verb", Loc.GetString(verbId)),
                 ("channel", $"\\[{channel.LocalizedName}\\]"),
                 ("name", namestring),
@@ -490,7 +510,8 @@ public sealed partial class RadioSystem : EntitySystem
         string name,
         string message,
         LanguagePrototype language,
-        bool obfuscated
+        bool obfuscated,
+        HeadsetLoudModeComponent? loudComp = null
     )
     {
         // TODO: code duplication with ChatSystem.WrapMessage
@@ -510,11 +531,15 @@ public sealed partial class RadioSystem : EntitySystem
         if ((language.Speech.ObfuscationFont ?? false) && !obfuscated)
             fonttype = speech.FontId;
 
+        bool isYelling = false;
+        if (speech.ID == "DefaultExclamationStrong")
+            isYelling = true;
+
         return Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("languageColor", languageColor),
             ("fontType", fonttype),
-            ("fontSize", language.Speech.FontSize ?? speech.FontSize),
+            ("fontSize", loudComp is not null ? loudComp.FontSize + speech.FontSize : isYelling ? speech.FontSize : language.Speech.FontSize ?? speech.FontSize),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("channel", $"\\[{channel.LocalizedName}\\]"),
             ("name", namestring),
@@ -523,12 +548,13 @@ public sealed partial class RadioSystem : EntitySystem
     // Starlight - End
 
     /// <inheritdoc cref="TelecomServerComponent"/>
-    private bool HasActiveServer(MapId mapId, string channelId)
+    private bool HasActiveServer(EntityUid radioSource, string channelId)
     {
-        var servers = EntityQuery<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
-        foreach (var (_, keys, power, transform) in servers)
+        var sourceMapId = Transform(radioSource).MapID;
+        var servers = EntityQueryEnumerator<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
+        while (servers.MoveNext(out var server, out _, out var keys, out var power, out var transform))
         {
-            if (transform.MapID == mapId &&
+            if ((transform.MapID == sourceMapId || BelongsToSameStation(radioSource, server)) &&
                 power.Powered &&
                 (keys.Channels.Contains(channelId) || keys.CustomChannels.Any(channel => channel.Id == channelId))) //Starlight edit
             {
@@ -536,6 +562,16 @@ public sealed partial class RadioSystem : EntitySystem
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// Station-owned grids can live on separate maps (for example, the orbital access point).
+    /// Treat those grids as one radio network while leaving unrelated maps isolated.
+    /// </summary>
+    private bool BelongsToSameStation(EntityUid first, EntityUid second)
+    {
+        var firstStation = _station.GetOwningStation(first);
+        return firstStation != null && firstStation == _station.GetOwningStation(second);
     }
 
     #region Starlight

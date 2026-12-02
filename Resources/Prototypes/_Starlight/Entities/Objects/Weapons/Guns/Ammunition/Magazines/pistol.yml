@@ -1,12 +1,13 @@
 - type: entity
   id: BaseMagazinePistol
-  name: pistol magazine (.35 auto)
+  name: pistol magazine (9x19mm)
   parent: [ BaseItem, BaseSecurityContraband ]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazinePistol
+      - PVMagazine9x19Tag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -39,7 +40,7 @@
 - type: entity
   id: BaseMagazinePistolGolden
   parent: BaseMagazinePistol
-  name: golden pistol magazine (.35 auto)
+  name: golden pistol magazine (9x19mm)
   abstract: true
   components:
   - type: Sprite
@@ -52,13 +53,14 @@
 
 - type: entity
   id: BaseMagazinePistolHighCapacity
-  name: extended pistol magazine (.35 auto)
+  name: extended pistol magazine (9x19mm)
   parent: [ BaseItem, BaseSecurityContraband ]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazinePistolHighCapacitySP
+      - PVMagazine9x19Tag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -91,7 +93,7 @@
 - type: entity
   id: BaseMagazinePistolHighCapacityGolden
   parent: BaseMagazinePistolHighCapacity
-  name: golden extended pistol magazine (.35 auto)
+  name: golden extended pistol magazine (9x19mm)
   abstract: true
   components:
   - type: Sprite
@@ -104,13 +106,14 @@
 
 - type: entity
   id: BaseMagazinePistolSubMachineGun  # Yeah it's weird but it's pistol caliber
-  name: SMG magazine (.35 auto)
+  name: SMG magazine (9x19mm)
   parent: [ BaseItem, BaseSecurityContraband ]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazinePistolSubMachineGunSP
+      - PVMagazine9x19Tag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -142,7 +145,7 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunTopMounted
-  name: WT550 magazine (.35 auto top-mounted)
+  name: WT550 magazine (9x19mm top-mounted)
   parent: [ BaseItem, BaseSecurityContraband ]
   description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition.
   components:
@@ -151,7 +154,7 @@
       - MagazinePistolSubMachineGunTopMounted
   - type: BallisticAmmoProvider
     mayTransfer: true
-    proto: CartridgePistolSP # Starlight
+    proto: CartridgePV9x19Ball # Starlight
     whitelist:
       tags:
       - CartridgePistol
@@ -174,25 +177,25 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunTopMountedFMJ
-  name: WT550 magazine (.35 FMJ auto top-mounted)
+  name: WT550 magazine (9x19mm FMJ top-mounted)
   parent: [ MagazinePistolSubMachineGunTopMounted ]
   description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition. This one is loaded with FMJ.
   components:
     - type: BallisticAmmoProvider
-      proto: CartridgePistolFMJ # Starlight
+      proto: CartridgePV9x19FMJ # Starlight
 
 - type: entity
   id: MagazinePistolSubMachineGunTopMountedHP
-  name: WT550 magazine (.35 HP auto top-mounted)
+  name: WT550 magazine (9x19mm HP top-mounted)
   parent: [ MagazinePistolSubMachineGunTopMounted ]
   description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition. This one is loaded with HP.
   components:
     - type: BallisticAmmoProvider
-      proto: CartridgePistolHP # Starlight
+      proto: CartridgePV9x19HP # Starlight
 
 - type: entity
   id: MagazinePistolSubMachineGunTopMountedEmpty
-  name: WT550 magazine (.35 auto top-mounted any)
+  name: WT550 magazine (9x19mm top-mounted any)
   parent: MagazinePistolSubMachineGunTopMounted
   description: Unconventional 30-round top feeding magazine for the WT550 SMG.
   components:
@@ -203,7 +206,7 @@
 
 - type: entity
   id: MagazinePistolEmpty
-  name: pistol magazine (.35 auto any)
+  name: pistol magazine (9x19mm any)
   suffix: empty
   parent: MagazinePistolSP
   components:
@@ -224,7 +227,7 @@
 
 - type: entity
   id: MagazinePistolEmptyGolden
-  name: golden pistol magazine (.35 auto any)
+  name: golden pistol magazine (9x19mm any)
   suffix: empty
   parent: MagazinePistolSPGolden
   components:
@@ -245,12 +248,12 @@
 
 - type: entity
   id: MagazinePistolSP
-  name: pistol magazine (.35 auto SP)
+  name: pistol magazine (9x19mm SP)
   parent: BaseMagazinePistol
   description: 10-round single-stack magazine for pistols. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
   - type: Sprite
     layers:
     - state: sp
@@ -270,12 +273,12 @@
 
 - type: entity
   id: MagazinePistolSPGolden
-  name: golden pistol magazine (.35 auto SP)
+  name: golden pistol magazine (9x19mm SP)
   parent: BaseMagazinePistolGolden
   description: 10-round single-stack magazine for pistols. Comes in a golden magazine.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
   - type: Sprite
     layers:
     - state: sp
@@ -295,11 +298,11 @@
 
 - type: entity
   id: MagazinePistolHP
-  name: pistol magazine (.35 auto HP)
+  name: pistol magazine (9x19mm HP)
   parent: BaseMagazinePistol
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolHP
+    proto: CartridgePV9x19HP
   - type: Sprite
     layers:
     - state: red
@@ -319,11 +322,11 @@
 
 - type: entity
   id: MagazinePistolFMJ
-  name: pistol magazine (.35 auto FMJ)
+  name: pistol magazine (9x19mm FMJ)
   parent: BaseMagazinePistol
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolFMJ
+    proto: CartridgePV9x19FMJ
   - type: Sprite
     layers:
     - state: fmj
@@ -343,11 +346,11 @@
 
 - type: entity
   id: MagazinePistolAP
-  name: pistol magazine (.35 auto AP)
+  name: pistol magazine (9x19mm AP)
   parent: BaseMagazinePistol
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolAP
+    proto: CartridgePV9x19AP
   - type: Sprite
     layers:
     - state: ap
@@ -367,11 +370,11 @@
 
 - type: entity
   id: MagazinePistolIncendiary
-  name: pistol magazine (.35 auto incendiary)
+  name: pistol magazine (9x19mm incendiary)
   parent: MagazinePistolSP
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolIncendiary
+    proto: CartridgePV9x19Incendiary
   - type: Sprite
     layers:
     - state: incendiary
@@ -391,12 +394,12 @@
 
 - type: entity
   id: MagazinePistolPractice
-  name: pistol magazine (.35 auto practice)
+  name: pistol magazine (9x19mm practice)
   parent: BaseMagazinePistol
   description: 10-round single-stack magazine for pistols. Intended to hold non-harmful chalk ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolPractice
+    proto: CartridgePV9x19Practice
   - type: Sprite
     layers:
     - state: practice
@@ -416,12 +419,12 @@
 
 - type: entity
   id: MagazinePistolUranium
-  name: pistol magazine (.35 auto uranium)
+  name: pistol magazine (9x19mm uranium)
   parent: BaseMagazinePistol
   description: 10-round single-stack magazine for pistols. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolUranium
+    proto: CartridgePV9x19Uranium
   - type: Sprite
     layers:
     - state: uranium
@@ -441,11 +444,11 @@
 
 - type: entity
   id: MagazinePistolRubber
-  name: pistol magazine (.35 auto rubber)
+  name: pistol magazine (9x19mm rubber)
   parent: BaseMagazinePistol
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolRubber
+    proto: CartridgePV9x19Rubber
   - type: Sprite
     layers:
     - state: rubber
@@ -465,7 +468,7 @@
 
 - type: entity
   id: MagazinePistolImprovised
-  name: "improvised pistol magazine (.35)"
+  name: "improvised pistol magazine (.35 auto)"
   parent: [ BaseItem, BaseMinorContraband ]
   components:
   - type: Tag
@@ -510,7 +513,7 @@
 
 - type: entity
   id: MagazinePistolHighCapacityEmpty
-  name: extended pistol magazine (.35 auto any)
+  name: extended pistol magazine (9x19mm any)
   suffix: empty
   parent: BaseMagazinePistolHighCapacity
   components:
@@ -531,7 +534,7 @@
 
 - type: entity
   id: MagazinePistolHighCapacityEmptyGolden
-  name: golden extended pistol magazine (.35 auto any)
+  name: golden extended pistol magazine (9x19mm any)
   suffix: empty
   parent: BaseMagazinePistolHighCapacityGolden
   components:
@@ -552,11 +555,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacitySP
-  name: extended pistol magazine (.35 auto SP)
+  name: extended pistol magazine (9x19mm SP)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
   - type: Sprite
     layers:
     - state: sp
@@ -577,10 +580,10 @@
 - type: entity
   id: MagazinePistolHighCapacitySPGolden
   parent: BaseMagazinePistolHighCapacityGolden
-  name: golden extended pistol magazine (.35 auto SP)
+  name: golden extended pistol magazine (9x19mm SP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
   - type: Sprite
     layers:
     - state: sp
@@ -600,11 +603,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityHP
-  name: extended pistol magazine (.35 auto HP)
+  name: extended pistol magazine (9x19mm HP)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolHP
+    proto: CartridgePV9x19HP
   - type: Sprite
     layers:
     - state: red
@@ -624,11 +627,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityFMJ
-  name: extended pistol magazine (.35 auto FMJ)
+  name: extended pistol magazine (9x19mm FMJ)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolFMJ
+    proto: CartridgePV9x19FMJ
   - type: Sprite
     layers:
     - state: fmj
@@ -648,11 +651,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityAP
-  name: extended pistol magazine (.35 auto AP)
+  name: extended pistol magazine (9x19mm AP)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolAP
+    proto: CartridgePV9x19AP
   - type: Sprite
     layers:
     - state: ap
@@ -672,11 +675,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityPractice
-  name: extended pistol magazine (.35 auto practice)
+  name: extended pistol magazine (9x19mm practice)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolPractice
+    proto: CartridgePV9x19Practice
   - type: Sprite
     layers:
     - state: practice
@@ -696,11 +699,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityRubber
-  name: extended pistol magazine (.35 auto rubber)
+  name: extended pistol magazine (9x19mm rubber)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolRubber
+    proto: CartridgePV9x19Rubber
   - type: Sprite
     layers:
     - state: rubber
@@ -720,11 +723,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityIncendiary
-  name: extended pistol magazine (.35 auto incendiary)
+  name: extended pistol magazine (9x19mm incendiary)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolIncendiary
+    proto: CartridgePV9x19Incendiary
   - type: Sprite
     layers:
     - state: incendiary
@@ -744,11 +747,11 @@
 
 - type: entity
   id: MagazinePistolHighCapacityUranium
-  name: extended pistol magazine (.35 auto uranium)
+  name: extended pistol magazine (9x19mm uranium)
   parent: BaseMagazinePistolHighCapacity
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolUranium
+    proto: CartridgePV9x19Uranium
   - type: Sprite
     layers:
     - state: uranium
@@ -770,7 +773,7 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunEmpty
-  name: SMG magazine (.35 auto any)
+  name: SMG magazine (9x19mm any)
   suffix: empty
   parent: BaseMagazinePistolSubMachineGun
   components:
@@ -792,13 +795,13 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunSP
-  name: SMG magazine (.35 auto SP)
+  name: SMG magazine (9x19mm SP)
   parent: BaseMagazinePistolSubMachineGun
   description: 30-round double-stack magazine for submachine guns. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
     capacity: 30
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
     whitelist:
       tags:
         - CartridgePistol
@@ -823,13 +826,13 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunHP
-  name: SMG magazine (.35 auto HP)
+  name: SMG magazine (9x19mm HP)
   parent: BaseMagazinePistolSubMachineGun
   description: 30-round double-stack magazine for submachine guns.
   components:
   - type: BallisticAmmoProvider
     capacity: 30
-    proto: CartridgePistolHP
+    proto: CartridgePV9x19HP
     whitelist:
       tags:
         - CartridgePistol
@@ -854,12 +857,12 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunFMJ
-  name: SMG magazine (.35 auto FMJ)
+  name: SMG magazine (9x19mm FMJ)
   parent: BaseMagazinePistolSubMachineGun
   components:
   - type: BallisticAmmoProvider
     capacity: 30
-    proto: CartridgePistolFMJ
+    proto: CartridgePV9x19FMJ
     whitelist:
       tags:
         - CartridgePistol
@@ -884,12 +887,12 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunAP
-  name: SMG magazine (.35 auto AP)
+  name: SMG magazine (9x19mm AP)
   parent: BaseMagazinePistolSubMachineGun
   components:
   - type: BallisticAmmoProvider
     capacity: 30
-    proto: CartridgePistolAP
+    proto: CartridgePV9x19AP
     whitelist:
       tags:
         - CartridgePistol
@@ -914,12 +917,12 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunPractice
-  name: SMG magazine (.35 auto practice)
+  name: SMG magazine (9x19mm practice)
   parent: BaseMagazinePistolSubMachineGun
   description: 30-round double-stack magazine for submachine guns. Intended to hold non-harmful chalk ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolPractice
+    proto: CartridgePV9x19Practice
   - type: Sprite
     layers:
     - state: practice
@@ -939,12 +942,12 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunUranium
-  name: SMG magazine (.35 auto uranium)
+  name: SMG magazine (9x19mm uranium)
   parent: BaseMagazinePistolSubMachineGun
   description: 30-round double-stack magazine for submachine guns. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolUranium
+    proto: CartridgePV9x19Uranium
   - type: Sprite
     layers:
     - state: uranium
@@ -964,12 +967,12 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunIncendiary
-  name: SMG magazine (.35 auto incendiary)
+  name: SMG magazine (9x19mm incendiary)
   parent: BaseMagazinePistolSubMachineGun
   description: 30-round double-stack magazine for submachine guns. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolIncendiary
+    proto: CartridgePV9x19Incendiary
   - type: Sprite
     layers:
     - state: incendiary
@@ -991,11 +994,11 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunRubber
-  name: SMG magazine (.35 auto rubber)
+  name: SMG magazine (9x19mm rubber)
   parent: BaseMagazinePistolSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolRubber
+    proto: CartridgePV9x19Rubber
   - type: Sprite
     layers:
     - state: rubber
@@ -1015,11 +1018,11 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunUzi
-  name: Uzi magazine (.35 auto)
+  name: Uzi magazine (9x19mm)
   parent: BaseMagazinePistolSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
     capacity: 32
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Magazine/SMGs/uzi.rsi
@@ -1077,7 +1080,7 @@
   parent: BaseMagazinePistolSubMachineGun
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
     capacity: 35
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Magazine/SMGs/ppsh.rsi
@@ -1250,4 +1253,3 @@
       - state: inhand-right-mag
       - state: inhand-right-stripe
         color: "#72E374"
-

@@ -29,3 +29,46 @@
     sprite: _PV/Objects/Fun/Plushies/Randall_Hunt_plushie.rsi
     slots:
     - HEAD
+
+- type: entity
+  parent: BasePlushie
+  id: PVCinderPlushie
+  name: Cinder Plushie
+  description: An adorable stuffed toy resembling Cinder. Soft, feathery, and prone to indignant squawking.
+  components:
+  - type: Sprite
+    sprite: _PV/Objects/Fun/Plushies/cinderplushie.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _PV/Objects/Fun/Plushies/cinderplushie.rsi
+  - type: Clothing
+    quickEquip: false
+    sprite: _PV/Objects/Fun/Plushies/cinderplushie.rsi
+    slots:
+    - HEAD
+  - type: EmitSoundOnUse
+    sound: &CinderProtoVulpSound
+      collection: ProtoVulpHowl
+      params:
+        volume: -5
+  - type: EmitSoundOnLand
+    sound: *CinderProtoVulpSound
+  - type: EmitSoundOnActivate
+    sound: *CinderProtoVulpSound
+  - type: EmitSoundOnTrigger
+    sound: *CinderProtoVulpSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      collection: ProtoVulpScreams
+      params:
+        volume: -5
+  - type: MeleeWeapon
+    attackRate: 1
+    wideAnimationRotation: 180
+    soundHit: *CinderProtoVulpSound
+    damage:
+      types:
+        Blunt: 0
+    hidden: true

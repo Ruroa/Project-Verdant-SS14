@@ -28,9 +28,10 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
                 args.Data.HitEntity.Value,
                 dmg,
                 ignoreResistances: ent.Comp.IgnoreResistances,
-                origin: args.Data.Gun,
+                // Shooter origin
+                origin: args.Data.Shooter ?? args.Data.Gun,
                 armorPenetration: ent.Comp.ArmorPenetration,
-                canHeal: true // Need this true to be able to deal extra damage on weakness.
+                canHeal: false
             );
         // Starlight end
 

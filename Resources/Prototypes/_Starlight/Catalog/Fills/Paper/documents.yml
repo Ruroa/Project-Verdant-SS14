@@ -4,9 +4,12 @@
   parent: PaperNTCC
   id: PrintedDocument
   abstract: true
-  description: Bureaucratic unit. A document printed on a printer.
+  description: An official VTS-VSC document printed by a document printer.
   components:
     - type: Paper
+    - type: PaperVisuals
+      # Printed forms provide their organization logos through paper markup.
+      headerImagePath: null
 
 # Reports
 
@@ -208,7 +211,7 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentRequestCallCentCommMembers
-  name: Request to Call CentComm Members
+  name: Request to Call VSC Members
   categories: [ HideSpawnMenu ]
   components:
     - type: Paper
@@ -479,7 +482,7 @@
 - type: entity
   parent: PrintedDocument
   id: PrintedDocumentCentCommCommunication
-  name: CentComm Communication
+  name: VSC Communication
   categories: [ HideSpawnMenu ]
   components:
     - type: Paper
@@ -495,3 +498,14 @@
   components:
     - type: Paper
       content: doc-text-printer-station-location
+
+#endymion event lore stuff
+
+- type: entity
+  parent: PrintedDocument
+  id: PrintedDocumentEndymionMemorial
+  name: Endymion Memorial Unveiled
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Paper
+      content: doc-text-printer-endymion-memorial

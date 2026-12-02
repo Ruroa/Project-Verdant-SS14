@@ -1,46 +1,46 @@
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleBigRubber
-  name: ammunition box (.20 rifle rubber)
+  name: ammunition box (5.56x45mm rubber)
   components:
   - type: BallisticAmmoProvider
     capacity: 200
-    proto: CartridgeRiflePractice
+    proto: CartridgePV556Rubber
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi
     layers:
-    - state: base-b
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - state: magb-1
+    - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: practice-b
   - type: MagazineVisuals
-    magState: magb
-    steps: 2
+    magState: mag
+    steps: 3
     zeroVisible: false
   - type: Appearance
 
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleRubber
-  name: ammunition box (.20 rifle rubber)
+  name: ammunition box (5.56x45mm rubber)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleRubber
+    proto: CartridgePV556Rubber
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: rubber
 
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleFMJ
-  name: ammunition box (.20 rifle FMJ)
+  name: ammunition box (5.56x45mm FMJ)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleFMJ
+    proto: CartridgePV556FMJ
   - type: Sprite
     layers:
     - state: base
@@ -52,10 +52,10 @@
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleAP
-  name: ammunition box (.20 rifle AP)
+  name: ammunition box (5.56x45mm AP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleAP
+    proto: CartridgePV556AP
   - type: Sprite
     layers:
     - state: base

@@ -5,6 +5,9 @@
   id: BaseMobDiona
   abstract: true
   components:
+  # Diona are too slow to sprint.
+  - type: Sprinter
+    canSprint: false
   # Starlight-start: Languages
   - type: LanguageKnowledge
     speaks:
@@ -30,7 +33,7 @@
   - type: Thirst
     baseDecayRate: 0.0083
   - type: Icon
-    sprite: Mobs/Species/Diona/parts.rsi
+    sprite: _Starlight/Mobs/Species/Diona/parts.rsi
     state: full
   - type: Body
     prototype: Diona

@@ -7,6 +7,7 @@
     - eventdiet
   name: eventlight-title
   description: eventlight-description
+  minPlayers: 5
   showInVote: false
   rules:
     - SpaceTrafficControlEventScheduler
@@ -37,6 +38,7 @@
   alias:
     - shitstation
     - trashstation
+    - shittersafari2
   name: shitstation-title
   description: shitstation-description
   showInVote: true
@@ -80,6 +82,7 @@
   name: changeling-gamemode-title
   description: changeling-gamemode-description
   showInVote: false
+  minPlayers: 25
   rules:
     - SLChangeling
     - SLChangelingLess
@@ -149,9 +152,11 @@
     - ShitStationEventScheduler
     - Vampire
     - SiliconLiberation
-    - Brighteye
+    # Legacy-disabled: Brighteye remains defined but is excluded from automatic presets.
+    #- SubBrighteye
     - ThiefGamerule
-    - Devil
+    # Legacy-disabled: Devil remains defined but is excluded from automatic presets.
+    #- Devil
     - CosmicCult
 
 - type: gamePreset
@@ -187,12 +192,14 @@
     - SLChangeling
     - Vampire
     - SiliconLiberation
-    - Brighteye
+    # Legacy-disabled: Brighteye remains defined but is excluded from automatic presets.
+    #- SubBrighteye
     - ThiefGamerule
     - LoneOpsSpawn
     - RailroadingTerminator
     - RailroadingMinor
-    - Devil
+    # Legacy-disabled: Devil remains defined but is excluded from automatic presets.
+    #- Devil
     - CosmicCult
 
 - type: gamePreset
@@ -224,7 +231,7 @@
   name: dynamic-title
   showInVote: false # admin-only for now until we fix some bugs
   description: dynamic-description
-  minPlayers: 15
+  minPlayers: 40
   voteCooldown: 0 # This one actually can roll back to back.
   rules:
   - SLDynamicRuleLP

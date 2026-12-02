@@ -1,0 +1,9 @@
+# Project Verdant
+- type: stack
+  parent: BaseTileStack
+  id: FloorCarpetTeal
+  name: stack-teal-carpet-tile
+  icon:
+    sprite: /Textures/Objects/Tiles/tile.rsi
+    state: carpet-teal
+  spawn: FloorCarpetItemTeal

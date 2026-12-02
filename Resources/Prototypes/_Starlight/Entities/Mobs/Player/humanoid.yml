@@ -13,24 +13,13 @@
     - Shadekin
     - Felionoid
     - Thaven
-    - ProtoArachnid # Can't let them spawn as ghost roles, at least, not until we can figure out how to force equip armor on them.
-    - ProtoDiona
-    - ProtoReptilian
-    - ProtoResomi
-    - ProtoVox
-    - ProtoVulp
-    - ProtoAvali
-    - ProtoFelionoid
-    - ProtoKin
-    - ProtoThaven
-    - ProtoCyclorite
-    - ProtoDwarf
-    - ProtoMoth
-    - ProtoSlimePerson
-    - ProtoLagomorph
-    - ProtoElf
-    - Protogen
-    - ProtoHuman
+    - NeoDiona
+    - NeoResomi
+    - NeoVox
+    - NeoAvali
+    - NeoFelionoid
+    - NeoKin
+    - NeoThaven
   components:
     - type: AutoImplant
       implants:
@@ -787,24 +776,23 @@
     - SlimePerson
     - Lagomorph
     - Elf
-    - ProtoArachnid
-    - ProtoDiona
-    - ProtoReptilian
-    - ProtoResomi
-    - ProtoVox
-    - ProtoVulp
-    - ProtoAvali
-    - ProtoFelionoid
-    - ProtoKin
-    - ProtoThaven
-    - ProtoCyclorite
-    - ProtoDwarf
-    - ProtoMoth
-    - ProtoSlimePerson
-    - ProtoLagomorph
-    - ProtoElf
-    - Protogen
-    - ProtoHuman # Re-enable if we figure out how to force equip armor on them.
+    - NeoArachnid
+    - NeoDiona
+    - NeoReptilian
+    - NeoResomi
+    - NeoVox
+    - NeoVulpkanin
+    - NeoAvali
+    - NeoFelionoid
+    - NeoKin
+    - NeoThaven
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoMoth
+    - NeoSlimePerson
+    - NeoLagomorph
+    - NeoElf
+    - Neocyte
   components:
     - type: GhostRole
       name: ghost-role-information-tsf-marine-name
@@ -902,10 +890,10 @@
         - FreedomImplant
 
 # CentComm
-## Greenshield Officer
+## Aegis Security Officer
 
 - type: entity
-  name: Greenshield Officer
+  name: Aegis Security Officer
   suffix: Basic
   id: RandomHumanoidCCGreenshieldSpawnerBasic
   components:
@@ -916,7 +904,7 @@
       settings: CCGreenshieldBasic
 
 - type: entity
-  name: Greenshield Officer
+  name: Aegis Security Officer
   suffix: EVA
   id: RandomHumanoidCCGreenshieldSpawnerEVA
   components:
@@ -930,24 +918,6 @@
   id: CCGreenshieldBasic
   speciesBlacklist:
     - Vox
-    - ProtoArachnid # Can't let them spawn as ghost roles, at least, not until we can figure out how to force equip armor on them.
-    - ProtoDiona
-    - ProtoReptilian
-    - ProtoResomi
-    - ProtoVox
-    - ProtoVulp
-    - ProtoAvali
-    - ProtoFelionoid
-    - ProtoKin
-    - ProtoThaven
-    - ProtoCyclorite
-    - ProtoDwarf
-    - ProtoMoth
-    - ProtoSlimePerson
-    - ProtoLagomorph
-    - ProtoElf
-    - Protogen
-    - ProtoHuman
   parent: EventHumanoidCentcomm
   randomizeName: false
   components:
@@ -1016,7 +986,7 @@
 
 - type: entity
   id: RandomHumanoidCCServiceWorker
-  name: CentComm service worker ghost role
+  name: VSC service worker ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1034,15 +1004,12 @@
     - type: Loadout
       prototypes: [ CCServiceWorkerGear ]
       roleLoadout: [ RoleSurvivalStandard ]
-    - type: AutoImplant
-      implants:
-      - MindShieldImplant
     - type: AntagImmune
     - type: NoObjectiveTarget
 
 - type: entity
   id: RandomHumanoidCCChef
-  name: CentComm chef ghost role
+  name: VSC chef ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1060,15 +1027,12 @@
     - type: Loadout
       prototypes: [ CCChefGear ]
       roleLoadout: [ RoleSurvivalStandard ]
-    - type: AutoImplant
-      implants:
-      - MindShieldImplant
     - type: AntagImmune
     - type: NoObjectiveTarget
 
 - type: entity
   id: RandomHumanoidCCBartender
-  name: CentComm bartender ghost role
+  name: VSC bartender ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1086,15 +1050,12 @@
     - type: Loadout
       prototypes: [ CCBartenderGear ]
       roleLoadout: [ RoleSurvivalStandard ]
-    - type: AutoImplant
-      implants:
-      - MindShieldImplant
     - type: AntagImmune
     - type: NoObjectiveTarget
 
 - type: entity
   id: RandomHumanoidCCJanitor
-  name: CentComm janitor ghost role
+  name: VSC janitor ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1112,9 +1073,5 @@
     - type: Loadout
       prototypes: [ CCJanitorGear ]
       roleLoadout: [ RoleSurvivalStandard ]
-    - type: AutoImplant
-      implants:
-      - MindShieldImplant
     - type: AntagImmune
     - type: NoObjectiveTarget
-

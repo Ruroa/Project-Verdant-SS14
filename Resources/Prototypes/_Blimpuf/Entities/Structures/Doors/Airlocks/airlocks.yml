@@ -1,0 +1,17 @@
+- type: entity
+  parent: PlastitaniumAirlockIndestructible
+  id: PlastitaniumAirlockCentralCommandIndestructible
+  suffix: VSC, Indestructible
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCentralCommand ]
+
+- type: entity
+  parent: PlastitaniumAirlock
+  id: PlastitaniumAirlockCentralCommand
+  suffix: VSC
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCentralCommand ]

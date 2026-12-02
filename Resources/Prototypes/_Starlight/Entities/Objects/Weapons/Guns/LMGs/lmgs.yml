@@ -2,7 +2,7 @@
   name: M492 Smart LMG
   id: WeaponLightMachineGunM492
   parent: [BaseWeaponLightMachineGun, BaseSecurityContraband]
-  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses .30 ammo.
+  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses 5.56x45mm ammunition.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/M492.rsi
@@ -33,11 +33,11 @@
     slots:
       gun_chamber:
         name: Chamber
-        startingItem: CartridgeLightRifleSP
+        startingItem: CartridgePV556Ball
         priority: 1
         whitelist:
           tags:
-            - CartridgeLightRifle
+            - CartridgeRifle
       gun_magazine:
         name: Magazine
         startingItem: LightRifleHeavyMagazineSP
@@ -60,7 +60,7 @@
   name: DP-28 LMG
   id: WeaponLightMachineGunDP28
   parent: [BaseWeaponLightMachineGun, BaseSovietContraband]
-  description: From RA-TA-TA-TA with love. Uses .30 ammo.
+  description: From RA-TA-TA-TA with love. Uses 7.62x39mm ammunition.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/DP28.rsi
@@ -92,7 +92,7 @@
             - MagazineLightRiflePan
       gun_chamber:
         name: Chamber
-        startingItem: CartridgeLightRifleSP
+        startingItem: CartridgePV762x39Ball
         priority: 1
         whitelist:
           tags:

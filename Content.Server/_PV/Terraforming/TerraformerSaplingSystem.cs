@@ -20,6 +20,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
     private const float MinimumProcessDelay = 5f;
     private const float MaximumProcessDelay = 10f;
     private const float NoValidTileRetryCooldown = 1f;
+    private const int MaximumQueuedSaplings = 20;
 
     private readonly Dictionary<EntityUid, Queue<QueuedSapling>> _saplingQueues = new();
 
@@ -40,13 +41,17 @@ public sealed class TerraformerSaplingSystem : EntitySystem
     {
         base.Initialize();
 
-        // The main TerraformerSystem already subscribes to TerraformerComponent events.
-        // Subscribe through TransformComponent and filter for terraformers to avoid duplicate subscriptions.
+        // Filter terraformers
         SubscribeLocalEvent<TransformComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<TransformComponent, ComponentShutdown>(OnTransformShutdown);
     }
 
     private void OnTransformShutdown(EntityUid uid, TransformComponent component, ComponentShutdown args)
+    {
+        _saplingQueues.Remove(uid);
+    }
+
+    internal void ClearQueuedSaplings(EntityUid uid)
     {
         _saplingQueues.Remove(uid);
     }
@@ -61,6 +66,14 @@ public sealed class TerraformerSaplingSystem : EntitySystem
 
         if (!TryComp<TerraformerSaplingComponent>(args.Used, out var sapling))
             return;
+
+        var queuedCount = _saplingQueues.TryGetValue(uid, out var existingQueue) ? existingQueue.Count : 0;
+        if (queuedCount >= MaximumQueuedSaplings)
+        {
+            _popup.PopupEntity("The terraformer sapling queue is full.", uid, args.User);
+            args.Handled = true;
+            return;
+        }
 
         var treePrototype = sapling.TreePrototypes.Count > 0
             ? _random.Pick(sapling.TreePrototypes)
@@ -79,12 +92,11 @@ public sealed class TerraformerSaplingSystem : EntitySystem
             _saplingQueues[uid] = queue;
         }
 
-        // Each sapling gets its own 5-10 second processing delay. Only the front item is processed,
-        // so loading several saplings never causes them to grow all at once.
+        // Growth delay
         var processDelay = _random.NextFloat(MinimumProcessDelay, MaximumProcessDelay);
         queue.Enqueue(new QueuedSapling(treePrototype, processDelay));
 
-        // The physical sapling is now stored logically in the Terraformer's queue.
+        // Queued sapling
         QueueDel(args.Used);
         args.Handled = true;
 
@@ -102,8 +114,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
             if (!_saplingQueues.TryGetValue(uid, out var queue) || queue.Count == 0)
                 continue;
 
-            // Saplings only process while the Terraformer is active and powered.
-            // Pausing power also pauses the current sapling's processing delay.
+            // Active power check
             if (!terraformer.Active || !IsPowered(uid))
                 continue;
 
@@ -127,8 +138,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
 
             current.RetryAccumulator = 0f;
 
-            // Do not dequeue the sapling when there is no valid grass tile.
-            // It remains at the front of the queue and retries until a spot opens up.
+            // Retry without grass
             if (!TrySpawnSaplingTree(terraformer, xform, current.TreePrototype))
                 continue;
 
@@ -161,7 +171,7 @@ public sealed class TerraformerSaplingSystem : EntitySystem
             if (!terraformer.TreeSpawnTiles.Contains(tileDefinition.ID))
                 continue;
 
-            if (!IsTileFreeForTree(grid, tile.GridIndices))
+            if (!IsTileFreeForTree(gridUid, grid, tile.GridIndices))
                 continue;
 
             validTiles.Add(tile);
@@ -177,17 +187,14 @@ public sealed class TerraformerSaplingSystem : EntitySystem
         return true;
     }
 
-    private bool IsTileFreeForTree(MapGridComponent grid, Vector2i tileIndices)
+    private bool IsTileFreeForTree(EntityUid gridUid, MapGridComponent grid, Vector2i tileIndices)
     {
-        foreach (var anchored in grid.GetAnchoredEntities(tileIndices))
+        foreach (var anchored in _map.GetAnchoredEntities(gridUid, grid, tileIndices))
         {
             if (Deleted(anchored))
                 continue;
 
-            // Sub-floor cables, pipes, atmosphere-fix markers and similar anchored utility entities
-            // should not make an otherwise valid grass tile unusable. Only real colliding occupants
-            // block tree placement. Existing trees and normal structures are collidable, so this also
-            // prevents trees from spawning on top of each other or inside walls/machines.
+            // Check tile occupants
             if (!TryComp<PhysicsComponent>(anchored, out var physics))
                 continue;
 

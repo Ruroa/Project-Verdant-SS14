@@ -350,7 +350,7 @@ public sealed partial class StationSystem : SharedStationSystem
             foreach (var job in comp.AvailableJobs) jobs.SetupAvailableJobs.Add(job.Key, [job.Value, job.Value]);
             // from what I can tell the MappingDataNode doesn't actually need to have anything in it and from the looks of things seems to be primarily for setting up the entry in the first place.
             // no idea why it's needed in the constructor but oh well
-            registry.Add("StationJobs", new EntityPrototype.ComponentRegistryEntry(jobs, new MappingDataNode()));
+            registry.Add("StationJobs", new EntityPrototype.ComponentRegistryEntry(jobs));
         }
 
         if (comp.EmergencyShuttleOverridePath is not null && comp.UseEmergencyShuttle) // no need to do this if its disabled anyway
@@ -359,7 +359,7 @@ public sealed partial class StationSystem : SharedStationSystem
             {
                 EmergencyShuttlePath = new ResPath(comp.EmergencyShuttleOverridePath)
             };
-            registry.Add("StationEmergencyShuttle", new EntityPrototype.ComponentRegistryEntry(shuttle, new MappingDataNode()));
+            registry.Add("StationEmergencyShuttle", new EntityPrototype.ComponentRegistryEntry(shuttle));
         }
 
         var station = CreateCustomStation(stationProtoIds, MapCoordinates.Nullspace, registry, comp);
@@ -367,6 +367,7 @@ public sealed partial class StationSystem : SharedStationSystem
         RenameStation(station, MetaData(gridId).EntityName, false);
         var name = MetaData(station).EntityName;
         AddGridToStation(station, gridId, null, data, name);
+        CenterPlanetaryStationOnOrigin(station, data);
         var ev = new StationPostInitEvent((station, data));
         RaiseLocalEvent(station, ref ev, true);
         if (!comp.AllowEvents)
@@ -434,10 +435,34 @@ public sealed partial class StationSystem : SharedStationSystem
             AddMainGridToStation(station, grid, null, data, name); // Starlight-edit
         }
 
+        CenterPlanetaryStationOnOrigin(station, data);
         var ev = new StationPostInitEvent((station, data));
         RaiseLocalEvent(station, ref ev, true);
 
         return station;
+    }
+
+    private void CenterPlanetaryStationOnOrigin(EntityUid station, StationDataComponent data)
+    {
+        if (!HasComp<StationBiomeComponent>(station) ||
+            GetLargestGrid(station) is not { } mainGrid)
+            return;
+
+        var mainCoordinates = _transform.ToMapCoordinates(new EntityCoordinates(mainGrid, Vector2.Zero));
+        var offset = -mainCoordinates.Position;
+        if (offset.LengthSquared() <= 0.0001f)
+            return;
+
+        foreach (var grid in data.Grids)
+        {
+            if (!TryComp<MapGridComponent>(grid, out _) ||
+                !TryComp<TransformComponent>(grid, out var gridXform) ||
+                gridXform.MapID != mainCoordinates.MapId)
+                continue;
+
+            var coordinates = _transform.ToMapCoordinates(new EntityCoordinates(grid, Vector2.Zero));
+            _transform.SetMapCoordinates(grid, new MapCoordinates(coordinates.Position + offset, coordinates.MapId));
+        }
     }
 
     /// <summary>

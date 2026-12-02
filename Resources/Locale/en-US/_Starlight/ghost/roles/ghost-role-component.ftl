@@ -22,21 +22,20 @@ ghost-role-information-derelict-borgi-name = Derelict Borgi
 ghost-role-information-derelict-borgi-desc = You are a regular borgi that got lost in space. After years of exposure to ion storms you find yourself near a space station.
 
 ghost-role-information-horrific-tie-name = Horrific Necktie
-ghost-role-information-horrific-tie-description = You are a horrific necktie from Disco Elysium.
-ghost-role-information-horrific-tie-rules = [bold][color=cyan]ADMIN WARNING: Do not take this role if you don't know what Disco Elysium is and how to roleplay as necktie from it.[/color][/bold]
+ghost-role-information-horrific-tie-description = You are a horrific necktie, play into your wearer's hedonistic and carefree desires, a self-centered devil on their neck!
 
 ghost-role-information-space-courier-trunk-name = Space Courier Trunk pAI
 ghost-role-information-space-courier-trunk-description = You are the personal AI included inside of a space courier's trunk.
 ghost-role-information-space-courier-trunk-rules = Ensure your owner makes all of their deliveries! Give yourself a name, too.
 
 ghost-role-information-cc-aligned-rules = You are [color={role-type-cc-aligned-alternate-color}][bold]{role-type-cc-aligned-name}[/bold][/color].
-                                             You are to serve the interests of Central Command, even if they differ from NanoTrasen or the stations'. Remember, you do [color=red]NOT[/color] serve the crew.
+                                             You are to serve the interests of Verdant Sector Control, even if they differ from NanoTrasen or the stations'. Remember, you do [color=red]NOT[/color] serve the crew.
                                              You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
                                              You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
                                              You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
 
 ghost-role-information-corporate-aligned-rules = You are [color={role-type-corporate-aligned-alternate-color}][bold]{role-type-corporate-aligned-name}[/bold][/color].
-                                             You are to serve the interests of NanoTrasen and Central Command, even if they differ from the stations'. Remember, you do [color=red]NOT[/color] serve the crew.
+                                             You are to serve the interests of NanoTrasen and Verdant Sector Control, even if they differ from the stations'. Remember, you do [color=red]NOT[/color] serve the crew.
                                              You don't remember any of your previous life, and you don't remember anything you learned as a ghost.
                                              You are allowed to remember knowledge about the game in general, such as how to cook, how to use objects, etc.
                                              You are absolutely [color=red]NOT[/color] allowed to remember, say, the name, appearance, etc. of your previous character.
@@ -131,3 +130,9 @@ ghost-role-information-kiki-description = An honorable member of the kobold soci
 
 ghost-role-information-stirstir-name = Stir Stir
 ghost-role-information-stirstir-description = A disreputable monkey who should not be trusted. A real cell stuffer.
+
+ghost-role-information-syndicate-mothroach-reinforcement-name = Syndicate Mobroach
+ghost-role-information-syndicate-mothroach-reinforcement-description = Someone needs reinforcements. You, a trained mobroach, will help them.
+ghost-role-information-icesculpture-name = Ice sculpture
+ghost-role-information-icesculpture-description = A sculpture of ice given sentience by magic, obey your master!
+ghost-role-information-icesculpture-rules = Ensure your summoner survives, defend them at all cost. You were made for this.

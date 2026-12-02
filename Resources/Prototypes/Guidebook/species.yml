@@ -21,7 +21,7 @@
   - Thaven #Starlight
   - Vox
   - Vulpkanin
-  - Protogen # Starlight
+  - Neocyte # Starlight
   - IPC #FH
 
 - type: guideEntry
@@ -68,3 +68,5 @@
   id: Vulpkanin
   name: species-name-vulpkanin
   text: "/ServerInfo/Guidebook/Mobs/Vulpkanin.xml"
+  children:
+  - CyberneticBeast

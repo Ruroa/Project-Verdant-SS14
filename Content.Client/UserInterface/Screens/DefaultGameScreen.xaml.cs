@@ -22,6 +22,10 @@ public sealed partial class DefaultGameScreen : InGameScreen
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
         SetAnchorAndMarginPreset(Chat, LayoutPreset.TopRight, margin: 10);
         SetAnchorAndMarginPreset(Alerts, LayoutPreset.TopRight, margin: 10);
+        // Target selector stays in the bottom-right; injury status is part of AlertsUI.
+        LimbTargetting.Visible = true;
+        SetAnchorAndMarginPreset(LimbTargetting, LayoutPreset.BottomRight, margin: 10);
+        LimbTargetting.Visible = false;
 
         Chat.OnResized += ChatOnResized;
         Chat.OnChatResizeFinish += ChatOnResizeFinish;

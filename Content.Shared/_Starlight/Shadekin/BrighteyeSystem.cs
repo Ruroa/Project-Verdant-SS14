@@ -10,6 +10,7 @@ public sealed partial class BrighteyeSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private TagSystem _tag = default!;
+
     private static readonly ProtoId<TagPrototype> _bowTag = "Bow";
 
     public override void Initialize()
@@ -21,6 +22,9 @@ public sealed partial class BrighteyeSystem : EntitySystem
 
     private void OnShootAttempt(Entity<BrighteyeComponent> ent, ref ShotAttemptedEvent args)
     {
+        if (ent.Comp.AdminGranted)
+            return;
+
         if (_tag.HasTag(args.Used.Owner, _bowTag))
             return;
 

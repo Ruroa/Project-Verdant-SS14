@@ -1,12 +1,20 @@
-using System.Numerics;
 using Content.Server.GameTicking;
+using Content.Server.Light.EntitySystems;
 using Content.Server.Spawners.Components;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
+using Content.Shared.Light.Components;
 using JetBrains.Annotations;
+using Robust.Server.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Timing;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
+// TODO: This whole system is a mess. A lot of this should be marked obsolete.
+// TODO: It should probably use interfaces with entity tables *if* more than one component is needed.
+// TODO: Remove the TransformSystem Dependency when engine SpawnAtPosition EntityCoordinates override is fixed.
 namespace Content.Server.Spawners.EntitySystems
 {
     [UsedImplicitly]
@@ -15,6 +23,9 @@ namespace Content.Server.Spawners.EntitySystems
         [Dependency] private IRobustRandom _robustRandom = default!;
         [Dependency] private GameTicker _ticker = default!;
         [Dependency] private EntityTableSystem _entityTable = default!;
+        [Dependency] private TransformSystem _xform = default!;
+        [Dependency] private RoofSystem _roof = default!;
+        [Dependency] private SharedMapSystem _map = default!;
 
         public override void Initialize()
         {
@@ -40,6 +51,23 @@ namespace Content.Server.Spawners.EntitySystems
 
         private void OnEntityTableSpawnMapInit(Entity<EntityTableSpawnerComponent> ent, ref MapInitEvent args)
         {
+            if (ent.Comp.RequireRoof)
+            {
+                // PV roof markers apply their tile flags on the next timer tick.
+                Timer.Spawn(100, () =>
+                {
+                    if (TerminatingOrDeleted(ent) || !Exists(ent))
+                        return;
+
+                    if (IsRoofed(ent.Owner))
+                        Spawn(ent);
+
+                    if (ent.Comp.DeleteSpawnerAfterSpawn)
+                        QueueDel(ent);
+                });
+                return;
+            }
+
             Spawn(ent);
             if (ent.Comp.DeleteSpawnerAfterSpawn && !TerminatingOrDeleted(ent) && Exists(ent))
                 QueueDel(ent);
@@ -77,6 +105,20 @@ namespace Content.Server.Spawners.EntitySystems
             }
         }
 
+        private bool IsRoofed(EntityUid uid)
+        {
+            var xform = Transform(uid);
+            if (xform.GridUid is not { } gridUid ||
+                !TryComp<MapGridComponent>(gridUid, out var grid) ||
+                !TryComp<RoofComponent>(gridUid, out var roof))
+            {
+                return false;
+            }
+
+            var tile = _map.LocalToTile(gridUid, grid, xform.Coordinates);
+            return _roof.IsRooved((gridUid, grid, roof), tile);
+        }
+
         private void Spawn(EntityUid uid, ConditionalSpawnerComponent component)
         {
             if (component.Chance != 1.0f && !_robustRandom.Prob(component.Chance))
@@ -88,37 +130,64 @@ namespace Content.Server.Spawners.EntitySystems
                 return;
             }
 
-            if (!Deleted(uid))
-                Spawn(_robustRandom.Pick(component.Prototypes), Transform(uid).Coordinates);
+            if (Deleted(uid))
+                return;
+
+            var xform = Transform(uid);
+            var coords = _xform.GetMapCoordinates(uid, xform);
+            var rotation = _xform.GetWorldRotation(xform);
+
+            Spawn(_robustRandom.Pick(component.Prototypes), coords, rotation: rotation);
         }
 
         private void Spawn(EntityUid uid, RandomSpawnerComponent component)
         {
-            if (component.RarePrototypes.Count > 0 && (component.RareChance == 1.0f || _robustRandom.Prob(component.RareChance)))
-            {
-                Spawn(_robustRandom.Pick(component.RarePrototypes), Transform(uid).Coordinates);
-                return;
-            }
-
-            if (component.Chance != 1.0f && !_robustRandom.Prob(component.Chance))
-                return;
-
-            if (component.Prototypes.Count == 0)
-            {
-                Log.Warning($"Prototype list in RandomSpawnerComponent is empty! Entity: {ToPrettyString(uid)}");
-                return;
-            }
-
             if (Deleted(uid))
                 return;
 
+            if (GetPrototype((uid, component)) is not { } proto)
+                return;
+
             var offset = component.Offset;
-            var xOffset = _robustRandom.NextFloat(-offset, offset);
-            var yOffset = _robustRandom.NextFloat(-offset, offset);
+            var vOffset = _robustRandom.NextVector2Box(-offset, offset);
 
-            var coordinates = Transform(uid).Coordinates.Offset(new Vector2(xOffset, yOffset));
+            var xform = Transform(uid);
+            var coords = _xform.GetMapCoordinates(uid, xform).Offset(vOffset);
+            var rotation = _xform.GetWorldRotation(xform);
 
-            Spawn(_robustRandom.Pick(component.Prototypes), coordinates);
+            Spawn(proto, coords, rotation: rotation);
+        }
+
+        private EntProtoId? GetPrototype(Entity<RandomSpawnerComponent> spawner)
+        {
+            if (GetPrototypes(spawner) is not { } list)
+                return null;
+
+            return _robustRandom.Pick(list);
+        }
+
+        private List<EntProtoId>? GetPrototypes(Entity<RandomSpawnerComponent> spawner)
+        {
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
+            if (spawner.Comp.RarePrototypes.Count > 0 &&
+                (spawner.Comp.RareChance == 1.0f || _robustRandom.Prob(spawner.Comp.RareChance)))
+            {
+                return spawner.Comp.RarePrototypes;
+            }
+
+            if (spawner.Comp.Prototypes.Count == 0)
+            {
+                Log.Warning($"Prototype list in RandomSpawnerComponent is empty! Entity: {ToPrettyString(spawner)}");
+                return null;
+            }
+
+            // ReSharper disable once CompareOfFloatsByEqualityOperator
+            if (spawner.Comp.Chance == 1.0f || _robustRandom.Prob(spawner.Comp.Chance))
+            {
+                return spawner.Comp.Prototypes;
+            }
+
+            return null;
         }
 
         private void Spawn(Entity<EntityTableSpawnerComponent> ent)
@@ -126,16 +195,18 @@ namespace Content.Server.Spawners.EntitySystems
             if (TerminatingOrDeleted(ent) || !Exists(ent))
                 return;
 
-            var coords = Transform(ent).Coordinates;
+            var xform = Transform(ent);
+            var coords = _xform.GetMapCoordinates(ent, xform);
+            var rotation = _xform.GetWorldRotation(xform);
+            var offset = ent.Comp.Offset;
 
             var spawns = _entityTable.GetSpawns(ent.Comp.Table);
             foreach (var proto in spawns)
             {
-                var xOffset = _robustRandom.NextFloat(-ent.Comp.Offset, ent.Comp.Offset);
-                var yOffset = _robustRandom.NextFloat(-ent.Comp.Offset, ent.Comp.Offset);
-                var trueCoords = coords.Offset(new Vector2(xOffset, yOffset));
+                var vOffset = _robustRandom.NextVector2(-offset, offset);
+                var trueCoords = coords.Offset(vOffset);
 
-                SpawnAtPosition(proto, trueCoords);
+                Spawn(proto, trueCoords, rotation: rotation);
             }
         }
     }

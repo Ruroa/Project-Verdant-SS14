@@ -9,18 +9,11 @@
     sprite: _PV/Clothing/Head/Hardsuits/aegis_helmet.rsi
     layers:
     - state: icon
-    - state: icon-flash
+    - state: icon
       visible: false
-      shader: unshaded
       map: [ "light" ]
   - type: HandheldLight
     addPrefix: false
-  - type: ToggleableVisuals
-    spriteLayer: light
-    clothingVisuals:
-      head:
-      - state: equipped-HELMET-unshaded
-        shader: unshaded
   - type: Clothing
     sprite: _PV/Clothing/Head/Hardsuits/aegis_helmet.rsi
     clothingVisuals:

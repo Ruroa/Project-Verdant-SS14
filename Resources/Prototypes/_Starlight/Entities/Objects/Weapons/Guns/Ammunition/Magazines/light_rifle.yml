@@ -1,10 +1,10 @@
 - type: entity
   id: MagazineLightRifleRubber
-  name: "magazine (.30 rifle rubber)"
+  name: "magazine (7.62x39mm rubber)"
   parent: BaseMagazineLightRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleRubber
+    proto: CartridgePV762x39Rubber
   - type: Sprite
     layers:
     - state: rubber
@@ -14,12 +14,12 @@
 
 - type: entity
   id: MagazineLightRifleHP
-  name: "magazine (.30 rifle HP)"
+  name: "magazine (7.62x39mm HP)"
   parent: BaseMagazineLightRifle
   description: Curved 30-round double stack magazine for combat rifles. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleHP
+    proto: CartridgePV762x39HP
   - type: Sprite
     layers:
     - state: base
@@ -35,11 +35,11 @@
 
 - type: entity
   id: MagazineLightRifleFMJ
-  name: "magazine (.30 rifle FMJ)"
+  name: "magazine (7.62x39mm FMJ)"
   parent: BaseMagazineLightRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleFMJ
+    proto: CartridgePV762x39FMJ
   - type: Sprite
     layers:
     - state: fmj
@@ -49,11 +49,11 @@
 
 - type: entity
   id: MagazineLightRifleAP
-  name: "magazine (.30 rifle AP)"
+  name: "magazine (7.62x39mm AP)"
   parent: BaseMagazineLightRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleAP
+    proto: CartridgePV762x39AP
   - type: Sprite
     layers:
     - state: ap
@@ -69,28 +69,28 @@
 
 - type: entity
   id: MagazineLightRifleMaxim
-  name: "pan magazine (.30 rifle)"
+  name: "pan magazine (7.62x39mm)"
   parent: BaseMagazineLightRifle
   components:
   - type: Tag
     tags:
       - MagazineLightRiflePan
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleSP
+    proto: CartridgePV762x39Ball
     capacity: 47
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Magazine/LightRifle/maxim.rsi
 
 - type: entity
   id: MagazineLightRiflePkBox
-  name: "PK munitions box (.30 rifle)"
+  name: "PK munitions box (7.62x39mm)"
   parent: BaseMagazineLightRifle
   components:
   - type: Tag
     tags:
       - MagazineLightRifleBox
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleSP
+    proto: CartridgePV762x39Ball
     capacity: 80
   - type: Sprite
     layers:

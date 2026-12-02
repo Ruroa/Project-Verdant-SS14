@@ -2,11 +2,12 @@
   id: Horos
   mapName: 'Horos Station'
   mapPath: /Maps/_PV/Stations/Horos.yml
-  minPlayers: 50
+  randomRotation: false
+  minPlayers: 0
   maxPlayers: 180
   stations:
     Horos:
-      stationProto: StandardNanotrasenStation
+      stationProto: PVPlanetaryStation
       components:
         - type: StationNameSetup
           mapNameTemplate: '{0} Horos Station {1}'
@@ -14,7 +15,22 @@
             !type:NanotrasenNameGenerator
             prefixCreator: 'HR'
         - type: StationEmergencyShuttle
-          emergencyShuttlePath: /Maps/_Starlight/Shuttles/emergency_manor.yml
+          emergencyShuttlePath: /Maps/_Starlight/Shuttles/Evac/emergency_manor.yml
+        - type: StationBiome
+          biome: PVVerdantPlanet
+          mapLightColor: "#D8B059"
+          oreMarkers:
+            - OreIron
+            - OreQuartz
+            - OreCoal
+            - OreSalt
+            - OreGold
+            - OreSilver
+            - PVPlanetOrePlasma
+            - OreUranium
+            - OreDiamond
+            - OreArtifactFragment
+            - PVPlanetOreBananium
         - type: StationJobs
           availableJobs:
             #service

@@ -162,8 +162,6 @@
         prob: 1.8
     - id: ClothingNeckCloakMoth #bzzz Moth-pocalypse
       prob: 0.15
-    - id: PlushieMorgana #starlight
-    - id: PlushieKiller #starlight
     - id: JawsOfLifeMed #Starlight
 
 
@@ -222,7 +220,6 @@
     - id: Screwdriver
     - id: Multitool
       prob: 0.5
-
 - type: entity
   parent: [GunSafeBaseSecuritySL, BaseSecurityContraband] #SL parenting
   id: GunSafeDisabler
@@ -418,27 +415,17 @@
       amount: 4
 
 - type: entity
-  parent: [GunSafeBaseArmorySL, BaseSecurityContraband] #SL parenting
+  parent: [PVGunSafeLaserGrid, BaseSecurityContraband]
   id: GunSafeLaserCarbine
-  name: laser safe
+  name: laser rifle safe
   components:
-  #Starlight Start
-  - type: EntityStorageVisuals
-    stateDoorClosed: laser_gunsafe_doors
-  #Starlight End
   - type: EntityTableContainerFill
     containers:
-      entity_storage: !type:NestedSelector
+      storagebase: !type:NestedSelector
         tableId: FillGunSafeLaserCarbine
-
 - type: entityTable
   id: FillGunSafeLaserCarbine
   table: !type:AllSelector
     children:
-    - id: BoxFiringPinLaser # Starlight, firing pins
     - id: WeaponLaserCarbine
-      amount: 3
-    - id: WeaponLr30
-      amount: 1
-    - id: MagazineBatteryLr30
-      amount: 2
+      amount: 10

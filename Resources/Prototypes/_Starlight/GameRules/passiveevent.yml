@@ -55,42 +55,43 @@
 
 - type: entity
   parent: BaseGameRule
-  id: RadStorm
+  id: RadioactiveRain
   components:
     - type: StationEvent
       weight: 2
       startAnnouncementColor: Red
-      startAnnouncement: station-event-radstorm-start-announcement
+      startAnnouncement: station-event-radioactive-rain-start-announcement
       startAudio:
         path: /Audio/Misc/notice1.ogg
-      endAnnouncement: station-event-radstorm-end-announcement
+      endAnnouncement: station-event-radioactive-rain-end-announcement
       endAudio:
         path: /Audio/Announcements/announce.ogg
       duration: 150
+      maxDuration: 240
       maxOccurrences: 1
     - type: WeatherRule
-      weather: WeatherRadStorm
+      weather: WeatherRadioactiveRain
       delay: 30
 
 - type: entity
   parent: BaseGameRule
-  id: SolarFlare
+  id: Thunderstorm
   components:
     - type: StationEvent
-      weight: 8
+      weight: 4
       startAnnouncementColor: Red
-      startAnnouncement: station-event-solarflare-start-announcement
+      startAnnouncement: station-event-thunderstorm-start-announcement
       startAudio:
         path: /Audio/Misc/notice1.ogg
-      endAnnouncement: station-event-solarflare-end-announcement
+      endAnnouncement: station-event-thunderstorm-end-announcement
       endAudio:
         path: /Audio/Announcements/announce.ogg
-      duration: 90
-      maxDuration: 150
-      reoccurrenceDelay: 30
+      duration: 180
+      maxDuration: 300
+      reoccurrenceDelay: 20
       maxOccurrences: 2
     - type: WeatherRule
-      weather: WeatherSolarFlare
+      weather: WeatherThunderstorm
       delay: 30
 
 - type: entity
@@ -156,7 +157,7 @@
   - type: StationEvent
     occursDuringRoundEnd: false
     globalAnnouncement: false
-    weight: 50
+    weight: 20
     startAnnouncement: station-event-nightshift-start-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
@@ -173,3 +174,19 @@
     permittedAlertLevels:
       - green
       - blue
+
+- type: entity
+  parent: BaseGameRule
+  id: FullMoonHowl
+  components:
+    - type: StationEvent
+      globalAnnouncement: false
+      weight: 3
+      duration: 1
+      maxDuration: 1
+      maxOccurrences: 1
+    - type: FullMoonHowlRule
+      eligibleInventorySpecies:
+        - vulpkanin
+        - dog
+        - puppy

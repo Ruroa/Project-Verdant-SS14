@@ -77,6 +77,10 @@
   - MagazineBoxLightRifleAP
   - MagazineDMRAP
   - MagazinePistolSubMachineGunAP
+  - PVAmmoBox57AP
+  - PVAmmoBox57Energized
+  - PVAmmoBox762x51AP
+  - PVAmmoBox762x54RAP
   radioChannels:
   - Security
 
@@ -164,23 +168,6 @@
   - Gygax
   radioChannels:
   - Security
-
-- type: technology
-  id: CyberEyeThermalVision
-  name: research-technology-thermalvision-eyes
-  icon:
-    sprite: _Starlight/Objects/Specific/Medical/implants.rsi
-    state: eyes_thermal
-  discipline: Arsenal
-  tier: 3
-  cost: 9320
-  recipeUnlocks:
-    - CyberEyeThermal
-  technologyPrerequisites:
-    - CyberEyeNightVision
-  radioChannels:
-  - Security
-  - Medical
 
  # Tier 4
 

@@ -4,6 +4,7 @@ using Content.Client.Administration.Managers;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Decals;
 using Content.Client.Gameplay;
+using Content.Client.Maps;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.Verbs;
@@ -42,21 +43,21 @@ public sealed partial class MappingState : GameplayStateBase
     [Dependency] private IEntityNetworkManager _entityNetwork = default!;
     [Dependency] private IInputManager _input = default!;
     [Dependency] private ILogManager _log = default!;
-    [Dependency] private IMapManager _mapMan = default!;
     [Dependency] private MappingManager _mapping = default!;
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceCache _resources = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private PlanetaryGridTargetSystem _gridTargeting = default!;
 
     private EntityMenuUIController _entityMenuController = default!;
 
     private DecalPlacementSystem _decal = default!;
+    private SharedMapSystem _map = default!;
     private SpriteSystem _sprite = default!;
     private TransformSystem _transform = default!;
     private VerbSystem _verbs = default!;
-
     private readonly ISawmill _sawmill;
     private readonly GameplayStateLoadController _loadController;
     private bool _setup;
@@ -68,6 +69,7 @@ public sealed partial class MappingState : GameplayStateBase
     private Control? _scrollTo;
     private bool _updatePlacement;
     private bool _updateEraseDecal;
+    private string? _mappingPlacementOption;
 
     private MappingScreen Screen => (MappingScreen) UserInterfaceManager.ActiveScreen!;
     private MainViewport Viewport => UserInterfaceManager.ActiveScreen!.GetWidget<MainViewport>()!;
@@ -111,6 +113,9 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.Delete.OnPressed += OnDeletePressed;
         Screen.EntityReplaceButton.OnToggled += OnEntityReplacePressed;
         Screen.EntityPlacementMode.OnItemSelected += OnEntityPlacementSelected;
+        Screen.IgnorePlanetRootGrid.Pressed = _gridTargeting.IgnoreMapRootGrid;
+        Screen.IgnorePlanetRootGrid.OnToggled += OnIgnorePlanetRootGridToggled;
+        _gridTargeting.IgnoreMapRootGridChanged += OnGridTargetModeChanged;
         Screen.EraseEntityButton.OnToggled += OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled += OnEraseDecalPressed;
         _placement.PlacementChanged += OnPlacementChanged;
@@ -170,6 +175,8 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.Delete.OnPressed -= OnDeletePressed;
         Screen.EntityReplaceButton.OnToggled -= OnEntityReplacePressed;
         Screen.EntityPlacementMode.OnItemSelected -= OnEntityPlacementSelected;
+        Screen.IgnorePlanetRootGrid.OnToggled -= OnIgnorePlanetRootGridToggled;
+        _gridTargeting.IgnoreMapRootGridChanged -= OnGridTargetModeChanged;
         Screen.EraseEntityButton.OnToggled -= OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled -= OnEraseDecalPressed;
         _placement.PlacementChanged -= OnPlacementChanged;
@@ -204,6 +211,7 @@ public sealed partial class MappingState : GameplayStateBase
         _entityMenuController = UserInterfaceManager.GetUIController<EntityMenuUIController>();
 
         _decal = _entityManager.System<DecalPlacementSystem>();
+        _map = _entityManager.System<SharedMapSystem>();
         _sprite = _entityManager.System<SpriteSystem>();
         _transform = _entityManager.System<TransformSystem>();
         _verbs = _entityManager.System<VerbSystem>();
@@ -553,10 +561,11 @@ public sealed partial class MappingState : GameplayStateBase
             case EntityPrototype entity:
             {
                 var placementId = Screen.EntityPlacementMode.SelectedId;
+                _mappingPlacementOption = placementId > 0 ? EntitySpawnWindow.InitOpts[placementId] : entity.PlacementMode;
 
                 var placement = new PlacementInformation
                 {
-                    PlacementOption = placementId > 0 ? EntitySpawnWindow.InitOpts[placementId] : entity.PlacementMode,
+                    PlacementOption = _gridTargeting.IgnoreMapRootGrid ? nameof(AlignPVStationGrid) : _mappingPlacementOption!,
                     EntityType = entity.ID,
                     IsTile = false
                 };
@@ -567,6 +576,7 @@ public sealed partial class MappingState : GameplayStateBase
                 break;
             }
             case DecalPrototype decal:
+                _mappingPlacementOption = null;
                 _placement.Clear();
 
                 _decal.SetActive(true);
@@ -575,9 +585,10 @@ public sealed partial class MappingState : GameplayStateBase
                 break;
             case ContentTileDefinition tile:
             {
+                _mappingPlacementOption = "AlignTileAny";
                 var placement = new PlacementInformation
                 {
-                    PlacementOption = "AlignTileAny",
+                    PlacementOption = _gridTargeting.IgnoreMapRootGrid ? nameof(AlignPVStationGrid) : _mappingPlacementOption!,
                     TileType = tile.TileId,
                     IsTile = true
                 };
@@ -651,11 +662,13 @@ public sealed partial class MappingState : GameplayStateBase
     {
         Screen.EntityPlacementMode.SelectId(args.Id);
 
+        _mappingPlacementOption = EntitySpawnWindow.InitOpts[args.Id];
+
         if (_placement.CurrentMode != null)
         {
             var placement = new PlacementInformation
             {
-                PlacementOption = EntitySpawnWindow.InitOpts[args.Id],
+                PlacementOption = _gridTargeting.IgnoreMapRootGrid ? nameof(AlignPVStationGrid) : _mappingPlacementOption,
                 EntityType = _placement.CurrentPermission!.EntityType,
                 TileType = _placement.CurrentPermission.TileType,
                 Range = 2,
@@ -664,6 +677,26 @@ public sealed partial class MappingState : GameplayStateBase
 
             _placement.BeginPlacing(placement);
         }
+    }
+
+    private void OnIgnorePlanetRootGridToggled(ButtonToggledEventArgs args)
+    {
+        _gridTargeting.SetIgnoreMapRootGrid(args.Pressed);
+    }
+
+    private void OnGridTargetModeChanged(bool enabled)
+    {
+        Screen.IgnorePlanetRootGrid.Pressed = enabled;
+        if (_placement.CurrentPermission is not { } current)
+            return;
+
+        _placement.BeginPlacing(new PlacementInformation
+        {
+            PlacementOption = enabled ? nameof(AlignPVStationGrid) : _mappingPlacementOption ?? current.PlacementOption,
+            EntityType = current.EntityType,
+            TileType = current.TileType,
+            IsTile = current.IsTile,
+        });
     }
 
     private void OnEraseEntityPressed(ButtonEventArgs args)
@@ -789,10 +822,12 @@ public sealed partial class MappingState : GameplayStateBase
         // TODO: Separate mode for decals.
         if (!uid.IsValid())
         {
-            var mapPos = _transform.ToMapCoordinates(coords);
+            TileRef tileRef;
+            var foundTile = _gridTargeting.IgnoreMapRootGrid
+                ? _gridTargeting.TryGetStationGridTile(coords, out _, out tileRef)
+                : TryGetTileAt(coords, out tileRef);
 
-            if (_mapMan.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
-                _entityManager.System<SharedMapSystem>().TryGetTileRef(gridUid, grid, coords, out var tileRef) &&
+            if (foundTile &&
                 _allPrototypesDict.TryGetValue(_entityManager.System<TurfSystem>().GetContentTileDefinition(tileRef), out button))
             {
                 OnSelected(button);
@@ -820,6 +855,17 @@ public sealed partial class MappingState : GameplayStateBase
         }
 
         return true;
+    }
+
+    private bool TryGetTileAt(EntityCoordinates coordinates, out TileRef tile)
+    {
+        var mapPos = _transform.ToMapCoordinates(coordinates);
+        if (_map.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
+            _entityManager.System<SharedMapSystem>().TryGetTileRef(gridUid, grid, coordinates, out tile))
+            return true;
+
+        tile = default;
+        return false;
     }
 
     private bool HandleEditorCancelPlace(ICommonSession? session, EntityCoordinates coords, EntityUid uid)

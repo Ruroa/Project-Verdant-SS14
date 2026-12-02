@@ -2,7 +2,7 @@
   abstract: true
   parent: [ BaseCartridge, BaseSecurityContraband ]
   id: BaseCartridgeHeavyRifle
-  name: cartridge (.10 rifle)
+  name: cartridge (7.62x51mm NATO)
   components:
   - type: Tag
     tags:
@@ -14,6 +14,8 @@
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
+    - state: tip
+      map: ["enum.AmmoVisualLayers.Tip"]
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice
@@ -22,7 +24,7 @@
 - type: entity
   parent: BaseCartridgeHeavyRifle
   id: CartridgeMinigun
-  name: cartridge (.10 rifle)
+  name: cartridge (7.62x51mm NATO)
   components:
   - type: CartridgeAmmo
     proto: BulletMinigunTrace

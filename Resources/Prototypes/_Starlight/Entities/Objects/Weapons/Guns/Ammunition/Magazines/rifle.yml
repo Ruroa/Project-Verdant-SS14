@@ -1,13 +1,14 @@
 # Empty mags
 - type: entity
   id: BaseMagazineRifle
-  name: "magazine (.20 rifle)"
+  name: "magazine (5.56x45mm)"
   parent: [ BaseItem, BaseSecurityContraband ]
   abstract: true
   components:
   - type: Tag
     tags:
       - MagazineRifle
+      - PVMagazine556Tag
   - type: Item
     size: Small
   - type: BallisticAmmoProvider
@@ -35,11 +36,11 @@
 # Magazines
 - type: entity
   id: MagazineRifleSP
-  name: "magazine (.20 rifle SP)"
+  name: "magazine (5.56x45mm SP)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleSP
+    proto: CartridgePV556Ball
   - type: Sprite
     layers:
     - state: sp
@@ -59,11 +60,11 @@
 
 - type: entity
   id: MagazineRifleHP
-  name: "magazine (.20 rifle HP)"
+  name: "magazine (5.56x45mm HP)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleHP
+    proto: CartridgePV556HP
   - type: Sprite
     layers:
     - state: red
@@ -83,11 +84,11 @@
 
 - type: entity
   id: MagazineRifleFMJ
-  name: "magazine (.20 rifle FMJ)"
+  name: "magazine (5.56x45mm FMJ)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleFMJ
+    proto: CartridgePV556FMJ
   - type: Sprite
     layers:
     - state: fmj
@@ -107,11 +108,11 @@
 
 - type: entity
   id: MagazineRifleAP
-  name: "magazine (.20 rifle AP)"
+  name: "magazine (5.56x45mm AP)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleAP
+    proto: CartridgePV556AP
   - type: Sprite
     layers:
     - state: ap
@@ -131,7 +132,7 @@
 
 - type: entity
   id: MagazineRifleEmpty
-  name: "magazine (.20 rifle any)"
+  name: "magazine (5.56x45mm any)"
   suffix: empty
   parent: MagazineRifleSP
   components:
@@ -152,11 +153,11 @@
 
 - type: entity
   id: MagazineRifleIncendiary
-  name: "magazine (.20 rifle incendiary)"
+  name: "magazine (5.56x45mm incendiary)"
   parent: MagazineRifleSP
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleIncendiary
+    proto: CartridgePV556Incendiary
   - type: Sprite
     layers:
     - state: incendiary
@@ -176,11 +177,11 @@
 
 - type: entity
   id: MagazineRiflePractice
-  name: "magazine (.20 rifle practice)"
+  name: "magazine (5.56x45mm practice)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRiflePractice
+    proto: CartridgePV556Practice
   - type: Sprite
     layers:
     - state: practice
@@ -200,11 +201,11 @@
 
 - type: entity
   id: MagazineRifleUranium
-  name: "magazine (.20 rifle uranium)"
+  name: "magazine (5.56x45mm uranium)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleUranium
+    proto: CartridgePV556Uranium
   - type: Sprite
     layers:
     - state: uranium
@@ -224,11 +225,11 @@
 
 - type: entity
   id: MagazineRifleRubber
-  name: "magazine (.20 rifle rubber)"
+  name: "magazine (5.56x45mm rubber)"
   parent: BaseMagazineRifle
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleRubber
+    proto: CartridgePV556Rubber
   - type: Sprite
     layers:
     - state: rubber
@@ -267,11 +268,11 @@
 
 - type: entity
   id: MagazineRifleM52SP
-  name: "magazine (.20 rifle SP)"
+  name: "magazine (5.56x45mm SP)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleSP
+    proto: CartridgePV556Ball
   - type: Sprite
     layers:
     - state: sp
@@ -291,11 +292,11 @@
 
 - type: entity
   id: MagazineRifleM52HP
-  name: "magazine (.20 rifle HP)"
+  name: "magazine (5.56x45mm HP)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleHP
+    proto: CartridgePV556HP
   - type: Sprite
     layers:
     - state: red
@@ -315,11 +316,11 @@
 
 - type: entity
   id: MagazineRifleM52FMJ
-  name: "magazine (.20 rifle FMJ)"
+  name: "magazine (5.56x45mm FMJ)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleFMJ
+    proto: CartridgePV556FMJ
   - type: Sprite
     layers:
     - state: fmj
@@ -339,11 +340,11 @@
 
 - type: entity
   id: MagazineRifleM52AP
-  name: "magazine (.20 rifle AP)"
+  name: "magazine (5.56x45mm AP)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleAP
+    proto: CartridgePV556AP
   - type: Sprite
     layers:
     - state: ap
@@ -363,7 +364,7 @@
 
 - type: entity
   id: MagazineRifleM52Empty
-  name: "magazine (.20 rifle any)"
+  name: "magazine (5.56x45mm any)"
   suffix: empty
   parent: BaseMagazineRifleM52
   components:
@@ -382,11 +383,11 @@
 
 - type: entity
   id: MagazineRifleM52Incendiary
-  name: "magazine (.20 rifle incendiary)"
+  name: "magazine (5.56x45mm incendiary)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleIncendiary
+    proto: CartridgePV556Incendiary
   - type: Sprite
     layers:
     - state: incendiary
@@ -404,11 +405,11 @@
 
 - type: entity
   id: MagazineRifleM52Practice
-  name: "magazine (.20 rifle practice)"
+  name: "magazine (5.56x45mm practice)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRiflePractice
+    proto: CartridgePV556Practice
   - type: Sprite
     layers:
     - state: practice
@@ -428,11 +429,11 @@
 
 - type: entity
   id: MagazineRifleM52Uranium
-  name: "magazine (.20 rifle uranium)"
+  name: "magazine (5.56x45mm uranium)"
   parent: BaseMagazineRifleM52
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleUranium
+    proto: CartridgePV556Uranium
   - type: Sprite
     layers:
     - state: uranium

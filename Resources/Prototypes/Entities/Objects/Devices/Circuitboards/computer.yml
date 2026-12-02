@@ -34,7 +34,7 @@
             Quantity: 15
     - type: Tag
       tags:
-      - RamChip #Protogen joke, makes them able to eat them.
+      - RamChip # FH + Starlight
 # FH - End
 
 - type: entity
@@ -345,7 +345,7 @@
   - type: Tag
     tags:
     - SurveillanceCameraMonitorCircuitboard
-    - RamChip # FH
+    - RamChip # FH + Starlight
   #Starlight start
   - type: Construction
     deconstructionTarget: null
@@ -386,7 +386,7 @@
     - type: Tag
       tags:
         - ComputerTelevisionCircuitboard
-        - RamChip # FH
+        - RamChip # FH + Starlight
 
 - type: entity
   parent: BaseComputerCircuitboard
@@ -505,8 +505,8 @@
 - type: entity
   parent: [ BaseComputerCircuitboard, BaseCentcommContraband ]
   id: CentcommCommsComputerCircuitboard
-  name: central command communications computer board
-  description: A computer printed circuit board for a central command communications console.
+  name: VSC communications computer board
+  description: A computer printed circuit board for a Verdant Sector Control communications console.
   components:
   - type: Sprite
     state: cpu_centcomm

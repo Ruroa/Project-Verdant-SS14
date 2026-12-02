@@ -30,6 +30,35 @@
   rotation: Camera
   fx: EffectRCDDeconstruct4
 
+# Roofing
+- type: rcd
+  id: BuildRoof
+  name: rcd-component-build-roof
+  category: Roofing
+  sprite: /Textures/Interface/Radial/RCD/plating.png
+  mode: ConstructObject
+  prototype: PVRoof
+  cost: 1
+  delay: 1
+  rules:
+    - MustBeUnroofed
+  rotation: Fixed
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: RemoveRoof
+  name: rcd-component-remove-roof
+  category: Roofing
+  sprite: /Textures/Interface/Radial/RCD/deconstruct.png
+  mode: ConstructObject
+  prototype: PVNoRoof
+  cost: 1
+  delay: 1
+  rules:
+    - MustBeRoofed
+  rotation: Fixed
+  fx: EffectRCDDeconstruct2
+
 # Flooring
 - type: rcd
   id: Plating
@@ -37,7 +66,7 @@
   category: WallsAndFlooring
   sprite: /Textures/Interface/Radial/RCD/plating.png
   mode: ConstructTile
-  prototype: Plating
+  prototype: PlatingRCD
   cost: 1
   delay: 1
   collisionMask: InteractImpassable
@@ -58,6 +87,48 @@
   rules:
     - CanBuildOnEmptyTile
   fx: EffectRCDConstruct1
+
+- type: rcd
+  id: PlanetaryFloorSteel
+  name: rcd-component-planetary-floor-steel
+  category: PlanetaryConstruction
+  sprite: /Textures/Interface/Radial/RCD/metal_tile.png
+  mode: ConstructTile
+  prototype: FloorSteel
+  cost: 1
+  delay: 1
+  collisionMask: InteractImpassable
+  rules:
+    - CanBuildOnEmptyTile
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: PlanetaryPlating
+  name: rcd-component-planetary-plating
+  category: PlanetaryConstruction
+  sprite: /Textures/Interface/Radial/RCD/plating.png
+  mode: ConstructTile
+  prototype: PlatingRCD
+  cost: 1
+  delay: 1
+  collisionMask: InteractImpassable
+  rules:
+    - CanBuildOnEmptyTile
+  fx: EffectRCDConstruct1
+
+- type: rcd
+  id: PlanetaryWall
+  category: PlanetaryConstruction
+  sprite: /Textures/_Starlight/Interface/Radial/RCD/solid_wall.png
+  mode: ConstructObject
+  prototype: WallSolid
+  cost: 4
+  delay: 2
+  collisionMask: FullTileMask
+  rules:
+    - CanBuildOnEmptyTile
+  rotation: Fixed
+  fx: EffectRCDConstruct2
 
 - type: rcd
   id: Catwalk
@@ -128,6 +199,7 @@
     - IsWindow
   rotation: User
   fx: EffectRCDConstruct1
+  allowMultiDirection: true
 
 - type: rcd
   id: ReinforcedWindow
@@ -157,6 +229,7 @@
     - IsWindow
   rotation: User
   fx: EffectRCDConstruct2
+  allowMultiDirection: true
 
 # Airlocks
 - type: rcd
@@ -214,6 +287,7 @@
   collisionBounds: "-0.23,-0.49,0.23,-0.36"
   rotation: User
   fx: EffectRCDConstruct1
+  allowMultiDirection: true
 
 - type: rcd
   id: BulbLight
@@ -227,6 +301,7 @@
   collisionBounds: "-0.23,-0.49,0.23,-0.36"
   rotation: User
   fx: EffectRCDConstruct1
+  allowMultiDirection: true
 
 # Electrical
 - type: rcd
