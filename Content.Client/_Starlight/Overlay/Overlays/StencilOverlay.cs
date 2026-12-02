@@ -13,6 +13,6 @@ public sealed partial class StencilOverlay
         Matrix3x2 invMatrix)
     {
         if (_weather.DrawWeather && _statusEffects.TryEffectsWithComp(mapUid, out _weatherSet))
-            DrawWeather(args, res, _weatherSet, invMatrix);
+            DrawWeather(args, _weatherSet);
     }
 }

@@ -831,8 +831,7 @@ public sealed partial class MappingState : GameplayStateBase
                 ? _gridTargeting.TryGetStationGridTile(coords, out _, out tileRef)
                 : TryGetTileAt(coords, out tileRef);
 
-            if (_map.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
-                _entityManager.System<SharedMapSystem>().TryGetTileRef(gridUid, grid, coords, out var tileRef) &&
+            if (foundTile &&
                 _allPrototypesDict.TryGetValue(_entityManager.System<TurfSystem>().GetContentTileDefinition(tileRef), out button))
             {
                 OnSelected(button);

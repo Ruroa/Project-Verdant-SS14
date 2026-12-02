@@ -150,9 +150,12 @@ namespace Content.Client.Chat.UI
 
     public sealed class TextSpeechBubble : SpeechBubble
     {
+        private readonly bool _outline;
+
         public TextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool outline = false)
-            : base(message, senderEntity, speechStyleClass, fontColor, outline)
+            : base(message, senderEntity, speechStyleClass, fontColor)
         {
+            _outline = outline;
         }
 
         protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null)
@@ -160,8 +163,8 @@ namespace Content.Client.Chat.UI
             var label = new RichTextLabel
             {
                 MaxWidth = SpeechMaxWidth,
-                OutlineThicknessOverride = TextOutline ? 1f : null,
-                OutlineColorOverride = TextOutline ? Color.Black : null,
+                OutlineThicknessOverride = _outline ? 1f : null,
+                OutlineColorOverride = _outline ? Color.Black : null,
             };
 
             label.SetMessage(FormatSpeech(message.WrappedMessage, fontColor));

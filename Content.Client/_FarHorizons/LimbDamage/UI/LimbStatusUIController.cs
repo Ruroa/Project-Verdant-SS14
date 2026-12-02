@@ -5,6 +5,7 @@ using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
@@ -15,13 +16,13 @@ using Robust.Shared.Prototypes;
 namespace Content.Client._FarHorizons.LimbDamage.UI;
 
 [UsedImplicitly]
-public sealed class LimbStatusUIController : UIController
+public sealed partial class LimbStatusUIController : UIController
 {
     private const float RefreshInterval = 0.25f;
 
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     private SpriteSystem? _sprites;
     private float _refreshTimer;
@@ -101,7 +102,8 @@ public sealed class LimbStatusUIController : UIController
                 return;
 
             damage.TryGetValue(target, out var currentDamage);
-            damage[target] = currentDamage + (float) damageable.Damage.GetTotal();
+            damage[target] = currentDamage + _entities.System<DamageableSystem>()
+                .GetTotalDamage((entity, damageable)).Float();
         }
     }
 

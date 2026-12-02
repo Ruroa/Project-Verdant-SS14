@@ -4,9 +4,9 @@ using Robust.Shared.GameStates;
 
 namespace Content.Client._PV.Ranching;
 
-public sealed class AnimalFeedVisualizerSystem : EntitySystem
+public sealed partial class AnimalFeedVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {

@@ -4,9 +4,9 @@ using Robust.Client.Player;
 
 namespace Content.Client._FarHorizons.LimbDamage.UI;
 
-public sealed class LimbTargettingSystem : EntitySystem
+public sealed partial class LimbTargettingSystem : EntitySystem
 {
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     public event Action<LimbTarget>? TargetChanged;
     public event Action<EntityUid>? LocalBodyInitialized;
