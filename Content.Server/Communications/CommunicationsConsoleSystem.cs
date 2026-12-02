@@ -115,17 +115,6 @@ namespace Content.Server.Communications
             //Starlight end
         }
 
-        // Starlight Start: Secure Command Terminal
-        private void OnOpenSecureTerminalMessage(EntityUid uid, CommunicationsConsoleComponent comp,
-            CommunicationsConsoleOpenSecureTerminalMessage msg)
-        {
-            if (msg.Actor is not { Valid: true } actor) return;
-            if (!CanUse(actor, uid)) return;
-            if (!TryComp<SecureCommandTerminalConsoleComponent>(uid, out var terminal) || !terminal.Enabled) return;
-            _uiSystem.TryOpenUi(uid, SecureCommandTerminalUiKey.Key, actor);
-        }
-        // Starlight End
-
         /// <summary>
         /// Update the UI of every comms console.
         /// </summary>

@@ -66,7 +66,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     // Starlight-end
 
     [Dependency] private ChatSystem _chat = default!; // Starlight-edit
-    [Dependency] private BodySystem _bodySystem = default!;
 
     public override void Initialize()
     {

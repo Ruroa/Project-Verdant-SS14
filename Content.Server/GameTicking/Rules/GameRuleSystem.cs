@@ -20,9 +20,6 @@ public abstract partial class GameRuleSystem<T> : EntitySystem where T : ICompon
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
     [Dependency] private readonly MapSystem _map = default!;
 
-    [Dependency] protected readonly EntityQuery<GameRuleComponent> GameRuleQuery = default!;
-    [Dependency] protected readonly EntityQuery<T> RuleQuery = default!;
-
     [Dependency] protected EntityQuery<GameRuleComponent> GameRuleQuery = default!;
     [Dependency] protected EntityQuery<T> RuleQuery = default!;
 

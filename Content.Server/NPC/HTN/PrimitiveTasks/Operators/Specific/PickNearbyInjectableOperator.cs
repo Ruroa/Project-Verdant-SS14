@@ -26,12 +26,6 @@ public sealed partial class PickNearbyInjectableOperator : HTNOperator
     private EntityQuery<MobStateComponent> _mobState = default!;
     private EntityQuery<EmaggedComponent> _emaggedQuery = default!;
 
-    private EntityQuery<DamageableComponent> _damageQuery = default!;
-    private EntityQuery<InjectableSolutionComponent> _injectQuery = default!;
-    private EntityQuery<NPCRecentlyInjectedComponent> _recentlyInjected = default!;
-    private EntityQuery<MobStateComponent> _mobState = default!;
-    private EntityQuery<EmaggedComponent> _emaggedQuery = default!;
-
     [DataField("rangeKey")] public string RangeKey = NPCBlackboard.MedibotInjectRange;
 
     /// <summary>

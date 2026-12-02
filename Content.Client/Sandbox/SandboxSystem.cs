@@ -122,7 +122,6 @@ namespace Content.Client.Sandbox
 
             if (!_mapSystem.TryFindGridAt(_transform.ToMapCoordinates(coords), out var gridUid, out var grid) || !_mapSystem.TryGetTileRef(gridUid, grid, coords, out var tileRef))
                 return false;
-            }
 
             if (_placement.Eraser)
                 _placement.ToggleEraser();

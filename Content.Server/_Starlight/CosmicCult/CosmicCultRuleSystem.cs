@@ -23,6 +23,7 @@ using Content.Shared._Starlight.CosmicCult.Prototypes;
 using Content.Shared._Starlight.CosmicCult;
 using Content.Shared._Starlight.CosmicCult.Roles;
 using Content.Shared.Alert;
+using Prometheus;
 using Content.Shared.Audio;
 using Content.Shared.Coordinates;
 using Content.Shared.Database;

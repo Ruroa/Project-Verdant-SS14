@@ -1,7 +1,7 @@
-using Content.Server.Botany.Components;
-using Content.Server.Botany.Systems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._PV.Ranching;
+using Content.Shared.Botany.Items.Components;
+using Content.Shared.Botany.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Interaction;

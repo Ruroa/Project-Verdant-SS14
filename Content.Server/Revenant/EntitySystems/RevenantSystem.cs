@@ -45,7 +45,6 @@ public sealed partial class RevenantSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private VisibilitySystem _visibility = default!;
     [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private AtmosphereSystem _atmosphere = default!;
     public override void Initialize()
     {
         base.Initialize();

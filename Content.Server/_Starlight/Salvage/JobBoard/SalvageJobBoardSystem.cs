@@ -12,7 +12,6 @@ namespace Content.Server.Salvage.JobBoard;
 
 public sealed partial class SalvageJobBoardSystem : EntitySystem
 {
-    [Dependency] private StackSystem _stack = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     private static readonly ProtoId<StackPrototype> TicketStackPrototype = "SalvageTicket";
     private static readonly ProtoId<RadioChannelPrototype> UnlockChannel = "Expedition";
