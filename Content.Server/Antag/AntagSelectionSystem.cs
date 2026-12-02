@@ -379,8 +379,6 @@ public sealed partial class AntagSelectionSystem : GameRuleSystem<AntagSelection
             #endregion
         }
     }
-    #endregion
-
     private List<AntagCount> GetAntags(Entity<AntagSelectionComponent> gameRule,
         int playerCount)
     {
