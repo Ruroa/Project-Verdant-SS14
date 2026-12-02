@@ -1,5 +1,6 @@
 using Content.Shared.Cargo;
 using Content.Client.Cargo.UI;
+using Content.Shared._Starlight.Cargo.Components;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Events;
@@ -9,7 +10,6 @@ using Robust.Client.GameObjects;
 using Robust.Client.Player;
 using Robust.Shared.Utility;
 using Robust.Shared.Prototypes;
-using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.Cargo.BUI
 {
@@ -109,7 +109,7 @@ namespace Content.Client.Cargo.BUI
             {
                 SendMessage(new CargoConsoleToggleLimitMessage());
             };
-
+            _menu.OnPrintBarcode += account => SendMessage(new CargoConsolePrintBarcodeMessage(account)); // Starlight-edit
             _menu.OpenCentered();
         }
 
@@ -122,6 +122,7 @@ namespace Content.Client.Cargo.BUI
             _menu.PopulateCategories();
             _menu.PopulateOrders(orders);
             _menu.PopulateAccountActions();
+            _menu.PopulateBarcodeAccounts(); //Starlight
         }
 
         protected override void UpdateState(BoundUserInterfaceState state)

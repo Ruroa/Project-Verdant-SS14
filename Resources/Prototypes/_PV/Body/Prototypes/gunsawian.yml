@@ -1,46 +1,47 @@
 - type: body
-  id: Gunsawian
-  name: gunsawian
+  id: NeoVulpkanin
+  name: neo-vulpkanin
   root: torso
   slots:
     head:
-      part: HeadVulpkanin
+      part: HeadNeoVulpkanin
       connections:
       - torso
       organs:
-        brain: OrganHumanBrain
-        eyes: OrganGunsawianEyes
-        tongue: OrganHumanTongue
+        brain: OrganNeocyteBrain
+        eyes: OrganNeocyteEyes
+        tongue: OrganNeoVulpkaninTongue
         eye_implant: null
+        nose_implant: null # 🌟Starlight🌟
         brain_implant: null
     torso:
-      part: TorsoVulpkanin
+      part: TorsoNeoVulpkanin
       connections:
       - right arm
       - left arm
       - right leg
       - left leg
       organs:
-        heart: OrganGunsawianHeart
-        lungs: OrganHumanLungs
-        stomach: OrganVulpkaninStomach
-        liver: OrganAnimalLiver
-        kidneys: OrganHumanKidneys
+        heart: OrganNeocyteHeart
+        lungs: OrganNeocyteLungs
+        stomach: OrganNeocyteStomach # Dear god.. they can eat CHOCOLATE.
+        liver: OrganNeocyteLiver
+        kidneys: OrganNeocyteKidneys
         cavity: null
     right arm:
-      part: RightArmVulpkanin
+      part: RightArmNeoVulpkanin
       connections:
       - right hand
     left arm:
-      part: LeftArmVulpkanin
+      part: LeftArmNeoVulpkanin
       connections:
       - left hand
     right hand:
-      part: RightHandVulpkanin
+      part: RightHandNeoVulpkanin
       organs:
         hand_implant: null
     left hand:
-      part: LeftHandVulpkanin
+      part: LeftHandNeoVulpkanin
       organs:
         hand_implant: null
     right leg:

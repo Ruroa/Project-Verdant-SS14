@@ -9,15 +9,10 @@
       tags:
       - RamChip
     isSpecialDigestibleExclusive: false
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrganFoodMeat
+    - SolutionOrganStomach50
 
 - type: entity
   id: OrganNeoAvaliHeart
@@ -29,6 +24,18 @@
     maxReagents: 2
     metabolizerTypes: [Avali, Neocyte]
     stages: [ Bloodstream ]
+
+- type: entity
+  id: OrganNeoAvaliLungs
+  parent: OrganNeocyteLungs
+  name: avali cybernetic lungs
+  suffix: Neo-Avali
+  description: Filters oxygen from an atmosphere, which is then sent into the bloodstream to be used as an electron carrier. Entirely cybernetic in nature, working in tandem with the visor's filtration system.
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Resomi, Neocyte ]
+    stages: [ Respiration ]
+
 - type: entity
   id: OrganNeoAvaliLiver
   parent: OrganNeocyteLiver
@@ -40,3 +47,14 @@
     maxReagents: 1
     metabolizerTypes: [Avali]
     stages: [ Metabolites ]
+
+- type: entity
+  id: OrganNeoAvaliTongue
+  parent: OrganNeocyteTongueForked
+  suffix: Neo-Avali
+  components:
+  - type: OrganTongue
+    sounds:
+      Male: NeoAvaliMSounds
+      Female: NeoAvaliFSounds
+      Unsexed: NeoAvaliMSounds

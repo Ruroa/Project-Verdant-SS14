@@ -100,6 +100,16 @@
 
 - type: entity
   parent: BaseSign
+  id: SignDrone
+  name: drone sign
+  description: A sign indicating the drone area.
+  components:
+    - type: Sprite
+      sprite: _Starlight/Structures/Wallmounts/signs.rsi
+      state: drone
+
+- type: entity
+  parent: BaseSign
   id: SignHeat
   name: heating sign
   description: A sign indicating the presence of heating equipment.
@@ -247,6 +257,36 @@
   - type: Sprite
     sprite: _Starlight/Structures/Wallmounts/signs.rsi
     state: locker_service
+
+- type: entity
+  parent: BaseSign
+  id: SignClothing
+  name: clothing room sign
+  description: A sign indicating where the clothing vendors are.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Wallmounts/signs.rsi
+    state: clothing
+
+- type: entity
+  parent: BaseSign
+  id: SignGarage
+  name: garage room sign
+  description: A sign indicating where vehicles are being stored.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Wallmounts/signs.rsi
+    state: garage
+
+- type: entity
+  parent: BaseSign
+  id: SignTransitTube
+  name: transit tube room sign
+  description: A sign indicating where the transit tube station is located.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Wallmounts/signs.rsi
+    state: transit_tube
 
 # Xenoborg
 

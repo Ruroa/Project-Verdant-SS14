@@ -89,6 +89,8 @@ ghost-role-information-xenomoproach-name = Xenomoproach
 ghost-role-information-xenomoproach-description = You are a small Xenoborg wearing the skin of a moproach as a disguise.
 ghost-role-information-xenomoproach-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-team-antagonist-name}[/bold][/color] with all other xenoborgs. Your goal is not to attack organic beings, rather you are tasked with being cute and distracting the organics while gathering intel.
 
+ghost-role-information-survivor-rules = You are a [color={role-type-survivor-aligned-colour}][bold]{role-type-survivor-aligned-name}[/bold][/color] who has the goal of surviving at all costs. Your goal is not to attack, steal, or otherwise harm anyone else unless necessary to live.
+
 ghost-role-information-slime-sentience-potion-description = Made conscious with the power of a sentience potion. Don't worry, you can move and speak!
 
 ghost-role-information-terminator-name = Exterminator
@@ -129,10 +131,46 @@ ghost-role-information-kiki-name = Kiki
 ghost-role-information-kiki-description = An honorable member of the kobold society in charge of botany and helping the botanists in any way she can.
 
 ghost-role-information-stirstir-name = Stir Stir
-ghost-role-information-stirstir-description = A disreputable monkey who should not be trusted. A real cell stuffer.
+ghost-role-information-stirstir-description = A disreputable monkey who should not be trusted. A real cell stuffer. Check the Guidebook for more information.
 
 ghost-role-information-syndicate-mothroach-reinforcement-name = Syndicate Mobroach
 ghost-role-information-syndicate-mothroach-reinforcement-description = Someone needs reinforcements. You, a trained mobroach, will help them.
 ghost-role-information-icesculpture-name = Ice sculpture
 ghost-role-information-icesculpture-description = A sculpture of ice given sentience by magic, obey your master!
 ghost-role-information-icesculpture-rules = Ensure your summoner survives, defend them at all cost. You were made for this.
+
+ghost-role-information-sentient-sharkminnow-name = Sentient Sharkminnow
+ghost-role-information-sentient-sharkminnow-description = Guard the dragon's rift and obey the Space Dragon. Protect the rift from anyone who would seek to destroy it!
+
+ghost-role-information-sentient-holocarp-name = Sentient Holocarp
+ghost-role-information-sentient-holocarp-description = Aid the Space Dragon and obey its commands. Help the dragon flood the station with carps and overwhelm its enemies!
+
+
+ghost-role-information-maintenance-drone-description = Maintain the station. Ignore other beings except drones.
+ghost-role-information-maintenance-drone-rules = You are bound by these laws both in-game and out-of-character:
+                                                 1. You may not involve yourself in the matters of another being, even if such matters conflict with Law Two or Law Three, unless the other being is another drone.
+                                                 2. You may not harm any being, regardless of intent or circumstance.
+                                                 3. Your goals are to build, maintain, repair, improve, and power the station to the best of your abilities. You must never actively work against these goals.
+
+ghost-role-information-roguedrone-name = Scrapper Drone
+ghost-role-information-rogue-drone-description = Strip the station and local space of materials to make more drones.
+ghost-role-information-rogue-drone-rules = You are bound by these laws both in-game and out-of-character:
+                                                 1. You may not involve yourself in the matters of another being unless the other being is a scrapper drone.
+                                                 2. You may avoid harm or damage to the fabricator and scrapper drones.
+                                                 3. You must maintain, repair, improve, and produce more scrapper drones.
+
+# Ghost role names, descriptions and rules
+
+ghost-role-information-mob-nyr-mouse-ops-name = red mouse!
+ghost-role-information-drone-name = Maintenance Drone
+ghost-role-information-spawn-point-ghost-cluwne-beast-name = Cluwne Beast
+ghost-role-information-mob-nyr-mouse-ops-description = You are mouff leader. Your goal is to steal cheese from heads!
+ghost-role-information-spawn-point-ghost-cluwne-beast-description = Spread laughter and chaos by hitting and turning the crew into cluwnes.
+ghost-role-information-spawn-point-ghost-cluwne-beast-rules = You are an antagonist, transform as many of the crew as you can into cluwnes.
+
+ghost-role-information-bombroach-name = Bombroach
+ghost-role-information-bombroach-description = You're the faithful trained pest of syndicate operatives with a picobomb. Serve your master to the death!
+ghost-role-information-bombroach-rules = You are a [color={role-type-team-antagonist-color}][bold]{role-type-team-antagonist-name}[/bold][/color] with the agent who summoned you.
+
+ghost-role-information-syndicate-listening-op-name = Syndicate Listening Operative
+ghost-role-information-syndicate-listening-op-description = You're a trained operative in the art of deception and sabotage. Use your tools to listen in to the nearby station, and help any operatives within the station get the information and help they need.

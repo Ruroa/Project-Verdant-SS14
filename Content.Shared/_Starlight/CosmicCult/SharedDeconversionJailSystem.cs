@@ -27,6 +27,7 @@ public abstract partial class SharedDeconversionJailSystem : EntitySystem
     [Dependency] protected IRobustRandom Random = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] protected SharedPopupSystem PopUp = default!;
+    [Dependency] protected SharedCosmicCultSystem CosmicCult = default!;
 
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private SharedAnomalySystem _anomaly = default!;
@@ -101,13 +102,13 @@ public abstract partial class SharedDeconversionJailSystem : EntitySystem
     }
 
     private void OnConstruction(Entity<DeconversionOublietteComponent> ent, ref ConstructionInteractDoAfterEvent args) =>
-        _storage.OpenStorage(ent); // EJECT PLAYER BEFORE THEY GET DELETED
+        _storage.OpenStorage(ent.Owner); // EJECT PLAYER BEFORE THEY GET DELETED
 
     private void OnEntityInserted(Entity<DeconversionOublietteComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
         if (_netManager.IsClient) // don't predict this function.
             return;
-        if (ent.Comp.OublietteState == OublietteStates.Cooldown || !_power.IsPowered(ent.Owner) || !HasComp<HumanoidAppearanceComponent>(args.Entity))
+        if (ent.Comp.OublietteState == OublietteStates.Cooldown || !_power.IsPowered(ent.Owner) || (!HasComp<HumanoidAppearanceComponent>(args.Entity) && !CosmicCult.IsConvertible(args.Entity)))
             return;
 
         ent.Comp.CanInteract = false;
@@ -190,7 +191,7 @@ public abstract partial class SharedDeconversionJailSystem : EntitySystem
         ent.Comp.CooldownTime = Timing.CurTime + ent.Comp.CooldownWait;
 
         Dirty(ent);
-        _storage.OpenStorage(ent);
+        _storage.OpenStorage(ent.Owner);
         _ambientAudio.SetAmbience(ent, false);
         _appearance.SetData(ent, OublietteVisuals.Contents, OublietteStates.Cooldown);
 

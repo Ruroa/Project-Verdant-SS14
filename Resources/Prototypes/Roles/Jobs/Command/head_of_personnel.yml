@@ -9,7 +9,6 @@
   icon: "JobIconHeadOfPersonnel"
   supervisors: job-supervisors-captain
   access:
-  - Cadet # Starlight
   - Command
   - HeadOfPersonnel
   - Bar
@@ -29,20 +28,20 @@
   - Engineering
   - Research
   - Detective
-  - Salvage
   - Security
   - Brig
   - Lawyer
   - Cargo
   - Atmospherics
   - Medical
+  - GenpopEnter
+  - GenpopLeave
   - Journalism # Goobstation
   - Robotics # Starlight start
   - Brigmedic
   - Surgery
   - Paramedic
   - Mining
-  - SalvageLead
   - Mail
   - Debrief
   - Shuttle

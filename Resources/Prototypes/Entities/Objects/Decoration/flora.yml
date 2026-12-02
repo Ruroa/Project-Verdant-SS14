@@ -256,7 +256,7 @@
         #SL End
 
 - type: entity
-  parent: BaseTreeConiferOld #SL Edit
+  parent: BaseTreeConiferOld # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   id: FloraTreeStump
   name: tree stump
   components:
@@ -284,7 +284,7 @@
         treelarge06: ""
 
 - type: entity
-  parent: BaseTreeConiferSnow #SL Edit
+  parent: BaseTreeConiferSnow # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   id: FloraTreeConifer
   name: snowy conifer
   components:
@@ -303,7 +303,7 @@
         # Starlight End
 
 - type: entity
-  parent: BaseTreeConiferOld #SL
+  parent: BaseTreeConiferOld # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   id: FloraTreeChristmas01
   name: christmas tree
   components:
@@ -311,7 +311,7 @@
     state: treechristmas01
 
 - type: entity
-  parent: BaseTreeConiferOld #SL
+  parent: BaseTreeConiferOld # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   id: FloraTreeChristmas02
   suffix: Safe Presents
   name: christmas tree
@@ -359,7 +359,7 @@
         orGroup: present
 
 - type: entity
-  parent: BaseTreeConiferOld #SL
+  parent: BaseTreeConiferOld # TODO Starlight partial once space-wizards/RobustToolbox/pull/7084 gets fixed
   id: FloraTreeStumpConifer
   name: tree stump
   components:

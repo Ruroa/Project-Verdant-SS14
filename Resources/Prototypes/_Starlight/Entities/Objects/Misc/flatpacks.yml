@@ -157,8 +157,8 @@
 - type: entity
   parent: [BaseFlatpack, BaseCentcommContraband]
   id: CentralCommandTechFabFlatpack
-  name: VSC techfab flatpack
-  description: A flatpack used for constructing a VSC techfab.
+  name: Central Command techfab flatpack
+  description: A flatpack used for constructing a Central Command techfab.
   components:
   - type: Flatpack
     entity: CentralCommandTechFab
@@ -171,3 +171,12 @@
   components:
   - type: Flatpack
     entity: SyndicateTechFab
+
+- type: entity
+  parent: [BaseFlatpack, BaseSalvageContraband]
+  id: SalvageTechFabFlatpack
+  name: Salvage techfab flatpack
+  description: A flatpack used for constructing a Salvage techfab.
+  components:
+  - type: Flatpack
+    entity: SalvageTechFab

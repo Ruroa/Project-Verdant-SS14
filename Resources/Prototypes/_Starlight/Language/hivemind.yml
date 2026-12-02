@@ -8,7 +8,7 @@
     fontId: Cosmic
     obfuscationFont: true
     radioChannel: CosmicRadio
-    chatTypeOverride: Whisper
+    blockSpeech: true
   obfuscation:
     !type:RandomObfuscation
 
@@ -142,6 +142,66 @@
     requireSpeech: false
     requireSound: false
     radioChannel: XenoRadio
+    speechVerbOverrides:
+    - chat-speech-verb-hivemind-1
+    - chat-speech-verb-hivemind-2
+    - chat-speech-verb-hivemind-3
+    - chat-speech-verb-hivemind-4
+    - chat-speech-verb-hivemind-5
+    - chat-speech-verb-hivemind-6
+    - chat-speech-verb-hivemind-7
+
+- type: language
+  id: Xenocongress
+  chatPrefix: x
+  iconUnderstood: false
+  iconNotUnderstood: false
+  speech:
+    blockSpeech: true
+    allowRadio: false
+    requireSpeech: false
+    requireSound: false
+    radioChannel: XenoCongressRadio
+    speechVerbOverrides:
+    - chat-speech-verb-hivemind-1
+    - chat-speech-verb-hivemind-2
+    - chat-speech-verb-hivemind-3
+    - chat-speech-verb-hivemind-4
+    - chat-speech-verb-hivemind-5
+    - chat-speech-verb-hivemind-6
+    - chat-speech-verb-hivemind-7
+
+- type: language
+  id: Xenoqueen
+  chatPrefix: x
+  iconUnderstood: false
+  iconNotUnderstood: false
+  speech:
+    blockSpeech: true
+    allowRadio: false
+    requireSpeech: false
+    requireSound: false
+    radioChannel: XenoQueenRadio
+    speechVerbOverrides:
+    - chat-speech-verb-hivemind-1
+    - chat-speech-verb-hivemind-2
+    - chat-speech-verb-hivemind-3
+    - chat-speech-verb-hivemind-4
+    - chat-speech-verb-hivemind-5
+    - chat-speech-verb-hivemind-6
+    - chat-speech-verb-hivemind-7
+
+- type: language
+  id: Spore
+  chatPrefix: spo
+  iconUnderstood: false
+  iconNotUnderstood: false
+  speech:
+    blockSpeech: true
+    allowRadio: false
+    requireSpeech: false
+    requireSound: false
+    radioChannel: SporeRadio
     speechVerbOverrides:
     - chat-speech-verb-hivemind-1
     - chat-speech-verb-hivemind-2

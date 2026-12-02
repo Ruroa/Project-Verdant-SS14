@@ -1,7 +1,7 @@
 - type: entity
   id: BaseMagazinePistol
-  name: pistol magazine (9x19mm)
-  parent: [ BaseItem, BaseSecurityContraband ]
+  name: pistol magazine (.35 auto)
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   abstract: true
   components:
   - type: Tag
@@ -53,8 +53,8 @@
 
 - type: entity
   id: BaseMagazinePistolHighCapacity
-  name: extended pistol magazine (9x19mm)
-  parent: [ BaseItem, BaseSecurityContraband ]
+  name: extended pistol magazine (.35 auto)
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   abstract: true
   components:
   - type: Tag
@@ -106,8 +106,8 @@
 
 - type: entity
   id: BaseMagazinePistolSubMachineGun  # Yeah it's weird but it's pistol caliber
-  name: SMG magazine (9x19mm)
-  parent: [ BaseItem, BaseSecurityContraband ]
+  name: SMG magazine (.35 auto)
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   abstract: true
   components:
   - type: Tag
@@ -145,8 +145,8 @@
 
 - type: entity
   id: MagazinePistolSubMachineGunTopMounted
-  name: WT550 magazine (9x19mm top-mounted)
-  parent: [ BaseItem, BaseSecurityContraband ]
+  name: WT550 magazine (.35 auto top-mounted)
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   description: Unconventional 30-round top feeding magazine for the WT550 SMG. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: Tag

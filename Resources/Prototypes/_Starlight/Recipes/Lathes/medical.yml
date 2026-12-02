@@ -1,4 +1,14 @@
 - type: latheRecipe
+  parent: VehicleWheelchairFolded
+  id: VehicleWheelchairBlueFolded
+  result: VehicleWheelchairBlueFolded
+
+- type: latheRecipe
+  parent: VehicleWheelchairFolded
+  id: VehicleWheelchairRedFolded
+  result: VehicleWheelchairRedFolded
+
+- type: latheRecipe
   id: ScalpelAdvanced
   result: ScalpelAdvanced
   categories:
@@ -643,6 +653,17 @@
     Plasma: 300
     Glass: 150
 
+- type: latheRecipe
+  id: HandImplantInjectorPort
+  result: HandImplantInjectorPort
+  categories:
+  - Implants
+  completetime: 4
+  materials:
+    Steel: 200
+    Plasma: 300
+    Glass: 150
+
 # Brain
 
 - type: latheRecipe
@@ -731,6 +752,18 @@
     Plastic: 150
     Steel: 150
     Glass: 50
+
+- type: latheRecipe
+  id: VocalCyberTongue
+  result: VocalCyberTongue
+  categories:
+    - Implants
+  completetime: 2
+  materials:
+    Plastic: 150
+    Steel: 150
+    Glass: 50
+    Silver: 50
 
 - type: latheRecipe
   id: BudgetCyberLiver

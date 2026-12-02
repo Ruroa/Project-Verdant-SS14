@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ClothingShoesBootsMagBase, BaseBlueShieldContraband, ClothingShoesMilitaryBase ]
+  parent: [ BaseContrabandTier2, ClothingShoesBootsMagBase, BaseBlueShieldContraband, ClothingShoesMilitaryBase ] # Blimpuf
   id: ClothingShoesBootsMagBSO
   name: TSFO Magboots
   description: A pair of standard magnetic boots, issued alongside the TSFO Hybrid hardsuit.

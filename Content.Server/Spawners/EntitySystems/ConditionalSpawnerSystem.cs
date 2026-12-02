@@ -6,9 +6,6 @@ using Content.Shared.GameTicking.Components;
 using Content.Shared.Light.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
-using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
-using Robust.Shared.Timing;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -24,8 +21,6 @@ namespace Content.Server.Spawners.EntitySystems
         [Dependency] private GameTicker _ticker = default!;
         [Dependency] private EntityTableSystem _entityTable = default!;
         [Dependency] private TransformSystem _xform = default!;
-        [Dependency] private RoofSystem _roof = default!;
-        [Dependency] private SharedMapSystem _map = default!;
 
         public override void Initialize()
         {
@@ -195,18 +190,17 @@ namespace Content.Server.Spawners.EntitySystems
             if (TerminatingOrDeleted(ent) || !Exists(ent))
                 return;
 
-            var xform = Transform(ent);
-            var coords = _xform.GetMapCoordinates(ent, xform);
-            var rotation = _xform.GetWorldRotation(xform);
+            var coords = Transform(ent).Coordinates;
             var offset = ent.Comp.Offset;
 
             var spawns = _entityTable.GetSpawns(ent.Comp.Table);
             foreach (var proto in spawns)
             {
-                var vOffset = _robustRandom.NextVector2(-offset, offset);
-                var trueCoords = coords.Offset(vOffset);
+                var xOffset = _robustRandom.NextFloat(-offset, offset);
+                var yOffset = _robustRandom.NextFloat(-offset, offset);
+                var trueCoords = coords.Offset(new Vector2(xOffset, yOffset));
 
-                Spawn(proto, trueCoords, rotation: rotation);
+                SpawnAttachedTo(proto, trueCoords);
             }
         }
     }

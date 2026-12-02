@@ -44,6 +44,11 @@
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Rodentia.xml"
 
 - type: guideEntry
+  id: Doll
+  name: species-name-doll
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Doll.xml"
+
+- type: guideEntry
   id: Neocyte
   name: species-name-neocyte
   text: "/ServerInfo/_Starlight/Guidebook/Mobs/Neocyte.xml"
@@ -67,3 +72,20 @@
   - NeoResomi
   - NeoVox
   - NeoVulpkanin
+
+- type: guideEntry
+  id: Sawians
+  name: species-name-sawian
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Sawians.xml"
+  children:
+    - Experiment
+
+- type: guideEntry
+  id: Experiment
+  name: species-name-experiment
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Experiment.xml"
+
+- type: guideEntry
+  id: Xeno
+  name: species-name-xeno
+  text: "/ServerInfo/_Starlight/Guidebook/Mobs/Xeno.xml"

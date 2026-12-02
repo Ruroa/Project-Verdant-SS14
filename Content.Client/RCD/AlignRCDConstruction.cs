@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
+using Content.Client._Starlight.Computers.RemoteControl;
 using Content.Client.Maps;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
@@ -21,6 +22,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     private readonly HandsSystem _handsSystem;
     private readonly RCDSystem _rcdSystem;
     private readonly SharedTransformSystem _transformSystem;
+    private readonly RemoteControlInterface _remoteControl; // Starlight
     private readonly PlanetaryGridTargetSystem _gridTargeting;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IStateManager _stateManager = default!;
@@ -41,6 +43,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
         _handsSystem = _entityManager.System<HandsSystem>();
         _rcdSystem = _entityManager.System<RCDSystem>();
         _transformSystem = _entityManager.System<SharedTransformSystem>();
+        _remoteControl = _entityManager.System<RemoteControlInterface>(); // Starlight
         _gridTargeting = _entityManager.System<PlanetaryGridTargetSystem>();
 
         ValidPlaceColor = ValidPlaceColor.WithAlpha(PlaceColorBaseAlpha);
@@ -48,11 +51,18 @@ public sealed partial class AlignRCDConstruction : PlacementMode
 
     public override void AlignPlacementMode(ScreenCoordinates mouseScreen)
     {
-        _unalignedMouseCoords = ScreenToCursorGrid(mouseScreen);
+        // Starlight start
+        _unalignedMouseCoords = _remoteControl.RemoteMousePosition is { } remotePosition
+            && _remoteControl.ControlledEntity is not null
+            ? _transformSystem.ToCoordinates(remotePosition)
+            : ScreenToCursorGrid(mouseScreen);
+        // Starlight end
 
-        var player = _playerManager.LocalSession?.AttachedEntity;
+        var player = _remoteControl.ControlledEntity ?? _playerManager.LocalSession?.AttachedEntity;
         var heldEntity = player is { } playerUid ? _handsSystem.GetActiveItem(playerUid) : null;
-        var ignoreRoot = heldEntity is { } heldUid && _entityManager.TryGetComponent<RCDComponent>(heldUid, out var heldRcd) && heldRcd.IgnorePlanetRootGrid;
+        var ignoreRoot = heldEntity is { } heldUid &&
+                         _entityManager.TryGetComponent<RCDComponent>(heldUid, out var heldRcd) &&
+                         heldRcd.IgnorePlanetRootGrid;
         _stationGridSelected = !ignoreRoot;
 
         if (ignoreRoot)
@@ -99,7 +109,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
         if (!_stationGridSelected)
             return false;
 
-        var player = _playerManager.LocalSession?.AttachedEntity;
+        var player = _remoteControl.ControlledEntity ?? _playerManager.LocalSession?.AttachedEntity; // Starlight
 
         // If the destination is out of interaction range, set the placer alpha to zero
         if (!_entityManager.TryGetComponent<TransformComponent>(player, out var xform))

@@ -1,6 +1,4 @@
-using System.Linq;
 using System.Numerics;
-using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -9,7 +7,6 @@ using Content.Shared.Database;
 using Content.Shared.Decals;
 using Content.Shared.Maps;
 using Microsoft.Extensions.ObjectPool;
-using Robust.Server.GameObjects;
 using Robust.Server.Player;
 using Robust.Shared;
 using Robust.Shared.Configuration;
@@ -154,27 +151,32 @@ namespace Content.Server.Decals
             if (!TryComp(ev.Grid, out DecalGridComponent? newComp))
                 return;
 
+            // Starlight Start
+            var newGridComp = Comp<MapGridComponent>(ev.Grid);
+            var refWorld = _mapSystem.GridTileToWorld(ev.Grid, newGridComp, Vector2i.Zero);
+            var tileOffset = (Vector2) _mapSystem.TileIndicesFor(ev.OldGrid, Comp<MapGridComponent>(ev.OldGrid), refWorld);
+            // Starlight End
+
             // Transfer decals over to the new grid.
-            var oldGrid = Comp<MapGridComponent>(ev.OldGrid);
-            var newGrid = Comp<MapGridComponent>(ev.Grid);
-            var newXform = Comp<TransformComponent>(ev.Grid);
-            var enumerator = _mapSystem.GetAllTilesEnumerator(ev.Grid, newGrid);
+            // var enumerator = _mapSystem.GetAllTilesEnumerator(ev.Grid, Comp<MapGridComponent>(ev.Grid)); // Replaced by foreach below.
 
             var oldChunkCollection = oldComp.ChunkCollection.ChunkCollection;
             var chunkCollection = newComp.ChunkCollection.ChunkCollection;
             var transferredDecals = new HashSet<uint>();
 
-            while (enumerator.MoveNext(out var tile))
+            foreach (var tile in _mapSystem.GetAllTiles(ev.Grid, newGridComp)) // Starlight Edit: Replaces enumerator and MoveNext loop.
             {
-                var newTileCenter = new EntityCoordinates(ev.Grid, (Vector2) tile.Value.GridIndices + new Vector2(0.5f, 0.5f));
-                var oldTileIndices = _mapSystem.LocalToTile(ev.OldGrid, oldGrid, newTileCenter);
-                var oldTilePos = (Vector2) oldTileIndices;
+                var tilePos = (Vector2) tile.GridIndices;
+                var chunkIndices = GetChunkIndices(tilePos);
+                // Starlight Start
+                var oldTilePos = tilePos + tileOffset;
                 var oldChunkIndices = GetChunkIndices(oldTilePos);
+                // Starlight End
 
-                if (!oldChunkCollection.TryGetValue(oldChunkIndices, out var oldChunk))
+                if (!oldChunkCollection.TryGetValue(oldChunkIndices, out var oldChunk)) // Starlight Edit: chunkIndices -> oldChunkIndices
                     continue;
 
-                var bounds = new Box2(oldTilePos - _boundsMinExpansion, oldTilePos + _boundsMaxExpansion);
+                var bounds = new Box2(oldTilePos - _boundsMinExpansion, oldTilePos + _boundsMaxExpansion); // Starlight Edit: tilePos -> oldTilePos
                 var toRemove = new RemQueue<uint>();
 
                 // Starlight Start: Only create a chunk if the tile contains decals that need to move.
@@ -193,15 +195,17 @@ namespace Content.Server.Decals
                     var newCoordinates = _transform.ToCoordinates((ev.Grid, newXform), mapCoordinates);
                     var newChunkIndices = GetChunkIndices(newCoordinates.Position);
                     var newDecalId = newComp.ChunkCollection.NextDecalId++;
-                    var newChunk = chunkCollection.GetOrNew(newChunkIndices); // Starlight Edit: Only create a new chunk if we need to move a decal into it.
-                    var movedDecal = decal.WithCoordinates(newCoordinates.Position);
-                    newChunk.Decals[newDecalId] = movedDecal;
-                    newComp.DecalIndex[newDecalId] = newChunkIndices;
+                    newChunk ??= chunkCollection.GetOrNew(chunkIndices); // Starlight Edit: Only create a new chunk if we need to move a decal into it.
+
+                    var newDecal = decal.WithCoordinates(decal.Coordinates - tileOffset); // Starlight: Translate decal coordinates to new grid
+
+                    newChunk.Decals[newDecalId] = newDecal; // Starlight Edit: decal -> newDecal
+                    newComp.DecalIndex[newDecalId] = chunkIndices;
                     toRemove.Add(oldDecalId);
                     transferredDecals.Add(oldDecalId);
                     dirtyNewChunks.Add(newChunkIndices);
                     movedDecals = true; // Starlight
-                    RecordUpsertDelta(ev.Grid, newChunkIndices, newDecalId, movedDecal); // Starlight
+                    RecordUpsertDelta(ev.Grid, chunkIndices, newDecalId, newDecal); // Starlight Edit: decal -> newDecal
                 }
 
                 // Starlight Start: Avoid creating and dirtying chunks if nothing happened.
@@ -213,7 +217,7 @@ namespace Content.Server.Decals
                 {
                     oldChunk.Decals.Remove(oldDecalId);
                     oldComp.DecalIndex.Remove(oldDecalId);
-                    RecordRemovalDelta(ev.OldGrid, oldChunkIndices, oldDecalId); // Starlight
+                    RecordRemovalDelta(ev.OldGrid, oldChunkIndices, oldDecalId); // Starlight Edit: chunkIndices -> oldChunkIndices
                 }
 
                 // A parent chunk may split into several different child chunks. Dirty each
@@ -222,7 +226,7 @@ namespace Content.Server.Decals
                     DirtyChunk(ev.Grid, newChunkIndices, chunkCollection[newChunkIndices]);
 
                 if (oldChunk.Decals.Count == 0)
-                    oldChunkCollection.Remove(oldChunkIndices);
+                    oldChunkCollection.Remove(oldChunkIndices); // Starlight Edit: chunkIndices -> oldChunkIndices
 
                 // Starlight edit Start: Dirty the old chunk because the moved decals were removed.
                 // if (toRemove.List?.Count > 0)
@@ -230,7 +234,6 @@ namespace Content.Server.Decals
                 // Starlight edit End
             }
         }
-
         public override void Shutdown()
         {
             base.Shutdown();

@@ -4,14 +4,26 @@
   description: job-description-qm
   playTimeTracker: JobQuartermaster
   requirements:
+    - !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 5h
+    - !type:RoleTimeRequirement
+      role: JobMiningSpecialist
+      time: 5h # Starlight
+    - !type:DepartmentTimeRequirement
+      department: Cargo
+      time: 30h # Starlight
+    - !type:TraitsRequirement # Starlight
+      traits:
+        - Iterator
+        - Muted
+      inverted: true
   weight: 10
   startingGear: QuartermasterGear
   icon: "JobIconQuartermaster" #Starlight
   supervisors: job-supervisors-captain
   access:
   - Cargo
-  - Salvage
-  - SalvageLead # Starlight
   - Mining # Starlight
   - Mail # Starlight
   - Quartermaster

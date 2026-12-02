@@ -22,7 +22,7 @@
     stateDoorOpen: sec_open
     stateDoorClosed: sec_door
   - type: AccessReader
-    access: [["Security"], ["Cadet"]]
+    access: [["Security"]]
 
 # Warden
 - type: entity
@@ -54,7 +54,23 @@
   - type: AccessReader
     access: [["Brigmedic"]]
 
-# NanoTrasen Representatives
+#Gunnery Sergeant
+- type: entity
+  id: LockerGunnerySergeant
+  parent: LockerBaseSecure
+  name: gunnery sergeant's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: gunnerysergeant
+    stateDoorOpen: gunnerysergeant_open
+    stateDoorClosed: gunnerysergeant_door
+  - type: AccessReader
+    access: [["Armory"]]
+
+## NanoTrasen Representatives
 #BSO
 - type: entity
   id: LockerBlueshield
@@ -110,6 +126,25 @@
   - type: WiresPanelSecurity
     securityLevel: medSecurity
 
+#NCT
+- type: entity
+  id: LockerNCT
+  parent: LockerBaseSecure
+  name: NanoTrasen career trainer's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: nct
+    stateDoorOpen: nanotrasen-black_open
+    stateDoorClosed: nct_door
+  - type: AccessReader
+    access: [["NTPersonnel"]]
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
+
+## Cargo
 # Salvage Lead
 - type: entity
   id: LockerSalvageLead
@@ -231,125 +266,67 @@
     - type: AccessReader
       access: [["CentralCommand"]]
 
-# NCT
+##ITG
+
+# Salvage Lead
 - type: entity
-  id: LockerNCT
+  id: LockerSalvageLeadITG
   parent: LockerBaseSecure
-  name: NanoTrasen career trainer's locker
+  name: salvage lead's locker
   components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: nct
-    stateDoorOpen: nanotrasen-black_open
-    stateDoorClosed: nct_door
-  - type: AccessReader
-    access: [["Command"]]
-  - type: WiresPanelSecurity
-    securityLevel: medSecurity
+    - type: Appearance
+    - type: Sprite
+      sprite: _Starlight/Structures/Storage/closet.rsi
+    - type: EntityStorageVisuals
+      stateBaseClosed: salvagelead
+      stateDoorOpen: salvagelead_open
+      stateDoorClosed: salvagelead_door
+    - type: AccessReader
+      access: [["SalvageLead"]]
 
 - type: entity
-  id: LockerCargoLarge
+  id: LockerSalvageSpecialistITG
+  parent: LockerBase
+  name: salvage specialist's equipment
+  description: Nevermind the pickaxe.
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: mining
+    stateDoorOpen: mining_open
+    stateDoorClosed: mining_door
+  - type: AccessReader
+    access: [["Salvage"]]
+
+# Salvage Specialist (regular) is in wizden files
+# Salvage Specialist (Large)
+- type: entity
+  id: LockerSalvageSpecialistLargeITG
   parent: LockerLargeBaseSecure
-  name: large cargo technician's locker
+  name: large salvage specialist's locker
   components:
   - type: Appearance
   - type: Sprite
     sprite: _Starlight/Structures/Storage/closet-large.rsi
   - type: EntityStorageVisuals
-    stateBaseClosed: cargo
+    stateBaseClosed: salvage
     stateDoorOpen: salvage_open
-    stateDoorClosed: cargo_door
+    stateDoorClosed: salvage_door
   - type: AccessReader
-    access: [["Cargo"]]
+    access: [["Salvage"]]
 
+# Salvage Medic
 - type: entity
-  id: LockerMailLarge
-  parent: LockerLargeBaseSecure
-  name: large mail technician's locker
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet-large.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: mail
-    stateDoorOpen: salvage_open
-    stateDoorClosed: mail_door
-  - type: AccessReader
-    access: [["Mail"]]
-
-- type: entity
-  id: LockerSurgeon
-  name: surgeon's locker
+  id: LockerSalvageMedic
   parent: LockerBaseSecure
+  name: salvage medic's locker
   components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: surgeon
-    stateDoorOpen: robosurgeon-black_open
-    stateDoorClosed: surgeon_door
-  - type: AccessReader
-    access: [["Surgery"]]
-
-- type: entity
-  id: LockerCoroner
-  name: coroner's locker
-  parent: LockerBaseSecure
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: coroner
-    stateDoorOpen: coroner_open
-    stateDoorClosed: coroner_door
-  - type: AccessReader
-    access: [["Medical"]]
-
-- type: entity
-  id: LockerVirologist
-  name: virologist's locker
-  parent: LockerBaseSecure
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: virologist
-    stateDoorOpen: medical_open
-    stateDoorClosed: virologist_door
-  - type: AccessReader
-    access: [["Medical"]]
-
-- type: entity
-  id: LockerGeneticist
-  name: geneticist's locker
-  parent: LockerBaseSecure
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: geneticist
-    stateDoorOpen: medical_open
-    stateDoorClosed: geneticist_door
-  - type: AccessReader
-    access: [["Medical"], ["Research"]]
-
-- type: entity
-  id: LockerRoboticist
-  name: roboticist's locker
-  parent: LockerBaseSecure
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: roboticist
-    stateDoorOpen: robosurgeon-black_open
-    stateDoorClosed: roboticist_door
-  - type: AccessReader
-    access: [["Robotics"]]
+    - type: Appearance
+    - type: Sprite
+      sprite: _Starlight/Structures/Storage/closet.rsi
+    - type: EntityStorageVisuals
+      stateBaseClosed: salvagemedic
+      stateDoorOpen: salvagemedic_open
+      stateDoorClosed: salvagemedic_door
+    - type: AccessReader
+      access: [["Salvage"]]

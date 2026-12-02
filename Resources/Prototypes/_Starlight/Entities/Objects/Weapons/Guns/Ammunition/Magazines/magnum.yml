@@ -1,7 +1,7 @@
 - type: entity
   id: BaseMagazineMagnum
-  name: pistol magazine (.45 ACP)
-  parent: [ BaseSecuritySalvageContraband, BaseMagazinePistol ]
+  name: pistol magazine (.45 magnum)
+  parent: [ BaseContrabandTier3, BaseSecurityContraband, BaseSalvageContraband, BaseMagazinePistol ] # Blimpuf
   abstract: true
   components:
   - type: Tag
@@ -17,8 +17,8 @@
 
 - type: entity
   id: BaseMagazineMagnumSubMachineGun
-  name: SMG magazine (.45 ACP)
-  parent: [BaseItem, BaseSecuritySalvageContraband]
+  name: SMG magazine (.45 magnum)
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband, BaseSalvageContraband ] # Blimpuf
   abstract: true
   components:
   - type: Tag

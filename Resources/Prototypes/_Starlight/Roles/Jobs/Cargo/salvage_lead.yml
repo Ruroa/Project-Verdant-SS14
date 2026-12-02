@@ -1,26 +1,34 @@
 ﻿- type: job
   id: SalvageLead
+  roleSubtype: role-subtype-itg
   name: job-name-salvagelead
   description: job-description-salvagelead
+  rules: job-rules-itg-aligned
   playTimeTracker: JobSalvageLead
+  supervisors: job-supervisors-guild
   requirements:
+    - !type:DepartmentTimeRequirement
+      department: Command
+      time: 5h # 5 hours
+    - !type:RoleTimeRequirement
+      role: JobSalvageSpecialist
+      time: 18000 # 5 hours
   icon: "JobIconSalvageLead"
   startingGear: SalvageLeadGear
-  supervisors: job-supervisors-qm
   displayWeight: 5
   access:
-  - Cargo
   - Salvage
   - SalvageLead
-  - Maintenance
   - External
+  - Maintenance
   - Shuttle
-  extendedAccess:
-  - Mining
-  - Mail
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ ITGMindShieldImplant ]
+  - !type:AddComponentSpecial
+    components:
+      - type: NoObjectiveTarget
+  antagScalingSalvageWeight: 3 # 3x0.25
 
 - type: startingGear
   id: SalvageLeadGear

@@ -1,6 +1,5 @@
 using Content.Shared._Starlight.Revolutionary.Components;
 using Content.Shared.Dragon;
-using Content.Shared.Revolutionary.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameStates;
 
@@ -21,6 +20,8 @@ public sealed partial class DragonSystem : EntitySystem
     {
         if (args.Current is not DragonRiftComponentState state)
             return;
+
+        component.ProgressPercentage = state.Percentage; // Starlight
 
         if (component.State == state.State) return;
 

@@ -1,38 +1,27 @@
-using System.Linq;
 using Content.Client.Guidebook;
-using Content.Client.Humanoid;
-using Content.Client.Inventory;
 using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
-using Content.Client.Station;
 using Content.Shared.CCVar;
-using Content.Shared.Clothing;
-using Content.Shared.GameTicking;
-using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
-using Content.Shared.Traits;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
-
-#region Starlight
 using Content.Client._Starlight.Lobby.UI;
-using Content.Client._Starlight.Humanoid;
-using Content.Client._Starlight.UserInterface; // Starlight: popout support
+using Content.Client._Starlight.UserInterface;
 using Content.Shared._Starlight.CCVar;
-using Robust.Client.UserInterface.CustomControls;
+using System.Linq;
 using System.Numerics;
-#endregion
+using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.Lobby;
 
@@ -47,23 +36,12 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     [Dependency] private IStateManager _stateManager = default!;
     [Dependency] private JobRequirementsManager _requirements = default!;
     [Dependency] private MarkingManager _markings = default!;
-    [UISystemDependency] private readonly HumanoidAppearanceSystem _humanoid = default!;
-    [UISystemDependency] private readonly ClientInventorySystem _inventory = default!;
-    [UISystemDependency] private readonly StationSpawningSystem _spawn = default!;
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
 
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
     private JobPriorityEditor? _jobPriorityEditor;
     private CharacterSetupGuiSavePanel? _savePanel;
-
-    /// begin starlight
-    /// <summary>
-    /// character editor window, see OpenCharacterSetupWindow()
-    /// </summary>
-    private PopOutWindow? _characterSetupWindow; // Starlight: PopOutWindow so teardown can close the popped-out desktop window
-    private bool _characterSetupPoppedOut; // Starlight: true while the editor lives in a pop out
-    //end starlight
 
     /// <summary>
     /// Event invoked when any character or job selection or job priority is changed.
@@ -90,18 +68,14 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _preferencesManager.OnServerDataLoaded += PreferencesDataLoaded;
         _requirements.Updated += OnRequirementsUpdated;
 
-        _configurationManager.OnValueChanged(CCVars.FlavorText, args =>
-        {
-            _profileEditor?.RefreshCharacterInfo(); //starlight
-        });
-
-        //begin starlight
+        // Starlight-start
+        _configurationManager.OnValueChanged(CCVars.FlavorText, args => _profileEditor?.RefreshCharacterInfo());
         _configurationManager.OnValueChanged(StarlightCCVars.ICSecrets, _ => _profileEditor?.RefreshCharacterInfo());
         _configurationManager.OnValueChanged(StarlightCCVars.OOCNotes, _ => _profileEditor?.RefreshCharacterInfo());
         _configurationManager.OnValueChanged(CCVars.GameRoleTimers, _ => RefreshEditors());
         _configurationManager.OnValueChanged(CCVars.GameRoleLoadoutTimers, _ => RefreshEditors());
         _configurationManager.OnValueChanged(StarlightCCVars.ExploitableSecrets, _ => _profileEditor?.RefreshCharacterInfo());
-        //end starlight
+        // Starlight-end
 
         _configurationManager.OnValueChanged(CCVars.GameRoleTimers, _ => RefreshEditors());
 
@@ -123,6 +97,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _profileEditor?.RefreshAntags();
         _profileEditor?.RefreshJobs();
         _jobPriorityEditor?.RefreshJobs();
+        _jobPrioritiesWindow?.Refresh(); // Starlight-edit
     }
 
     private void OnProtoReload(PrototypesReloadedEventArgs obj)
@@ -152,7 +127,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
                 _profileEditor.RefreshSpecies();
             }
 
-            // Starlight
+            // Starlight-edit
             // if (obj.WasModified<TraitPrototype>())
             // {
             //     _profileEditor.RefreshTraits();
@@ -184,6 +159,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     public void OnStateExited(LobbyState state)
     {
         PreviewPanel?.SetLoaded(false);
+        _jobPrioritiesWindow?.Close(); // Starlight-edit
 
         if (_stateManager.CurrentState is LobbyState lobby)
         {
@@ -209,6 +185,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     private void RefreshLobbyPreview()
     {
         PreviewPanel?.Refresh();
+        (_stateManager.CurrentState as LobbyState)?.Lobby?.JobColumns.Refresh(); // Starlight-edit
     }
 
     private void RefreshEditors()
@@ -217,6 +194,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _profileEditor?.RefreshJobs();
         _profileEditor?.RefreshLoadouts();
         _jobPriorityEditor?.RefreshJobs();
+        _jobPrioritiesWindow?.Refresh(); // Starlight-edit
     }
 
     /// <summary>
@@ -273,74 +251,27 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         }
 
         // make sure the window is closed.
-        _characterSetupWindow?.DisposePopOut(); // Starlight: also close the popped-out desktop window if any
-        _characterSetupWindow?.Close(); // starlight
+        _characterSetupWindow?.DisposePopOut(); // Starlight-edit
+        _characterSetupWindow?.Close(); // Starlight-edit
 
         RefreshLobbyPreview();
     }
-    ///begin starlight
-    /// <summary>
-    /// Opens the character editor in its own window, we reuse the one from the lobby for the sake of simplicity.
-    /// </summary>
-    public void OpenCharacterSetupWindow()
+    private bool RequestCloseCharacterSetup()
     {
-        // don't open it more than once.
-        if (_characterSetupWindow is { IsOpen: true } || _characterSetupPoppedOut) // Starlight: also block while popped out
+        if (_profileEditor is { Visible: true, Profile: not null, IsDirty: true })
         {
-            _characterSetupWindow?.MoveToFront(); // Starlight
-            return;
+            OpenSavePanel(SaveProfile);
+            return true;
         }
 
-        var (characterGui, _) = EnsureGui();
-
-        // reload these, the lobby button does this so we do it aswell
-        characterGui.ReloadCharacterPickers();
-        _profileEditor?.ResetToDefault();
-        _jobPriorityEditor?.LoadJobPriorities();
-
-        // detach the gui from it's parent (Most of the time the lobby)
-        characterGui.Orphan();
-
-        var window = new CharacterSetupWindow(characterGui) // Starlight: pass the borrowed gui so it can be popped out
+        if (_jobPriorityEditor is { Visible: true } && _jobPriorityEditor.IsDirty())
         {
-            Title = Loc.GetString("ghost-gui-character-editor-button"),
-        };
-        window.MinSize = window.SetSize = new Vector2(1400, 700); // Might need adjusting but felt good to me
-
-        window.Contents.AddChild(characterGui);
-
-        // when the window closes, detach the gui from it so the gui isn't cleaned up with the window.
-        window.OnFinalClose += () =>
-        {
-            // Rescue the borrowed gui from being disposed with the window
-            var lobbyContainer = (_stateManager.CurrentState as LobbyState)?.Lobby?.CharacterSetupState;
-            if (characterGui.Parent != lobbyContainer)
-                characterGui.Orphan();
-
-            _characterSetupWindow = null;
-            _characterSetupPoppedOut = false;
-        };
-
-        // Starlight: once popped out the in-game window is gone, but keep the window ref so
-        // we can still teardown the window.
-        window.OnPopout += () => _characterSetupPoppedOut = true;
-
-        _characterSetupWindow = window;
-        window.OpenCentered();
-    }
-
-    // Starlight: Reworked to PopOutWindow for popout support
-    private sealed class CharacterSetupWindow : PopOutWindow
-    {
-        protected override Control Control { get; } // Starlight: content that moves into the desktop window on popout
-
-        public CharacterSetupWindow(Control content) // Starlight: take the content to pop out
-        {
-            Control = content; // Starlight
-            CloseButton.Visible = false;
+            OpenSavePanel(SaveJobPriorities);
+            return true;
         }
+
+        return false;
     }
-    // end starlight
 
     private void OpenSavePanel(Action saveAction)
     {
@@ -376,7 +307,8 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             _profileEditor.Visible = true;
             // begin starlight
             // we borrow the gui from the lobby, so we need to make sure we return it aswell.
-            if (_stateManager.CurrentState is LobbyState lobbyState
+            if (_characterSetupWindow == null
+                && _stateManager.CurrentState is LobbyState lobbyState
                 && lobbyState.Lobby?.CharacterSetupState is { } container
                 && _characterSetup.Parent != container)
             {
@@ -412,23 +344,9 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         _characterSetup.CloseButton.OnPressed += _ =>
         {
-            // Open the save panel if we have unsaved changes.
-            if( _profileEditor.Visible && _profileEditor.Profile != null && _profileEditor.IsDirty)
-            {
-                OpenSavePanel(SaveProfile);
-
-                return;
-            }
-
-            if (_jobPriorityEditor.Visible && _jobPriorityEditor.IsDirty())
-            {
-                OpenSavePanel(SaveJobPriorities);
-
-                return;
-            }
-
-            // Reset sliders etc.
-            CloseProfileEditor();
+            // Starlight-edit: shared with the window's close button.
+            if (!RequestCloseCharacterSetup())
+                CloseProfileEditor();
         };
 
         _profileEditor.Save += SaveProfile;
@@ -471,184 +389,4 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         return (_characterSetup, _profileEditor);
     }
-
-    #region Helpers
-
-    /// <summary>
-    /// Applies the highest priority job's clothes to the dummy.
-    /// </summary>
-    public void GiveDummyJobClothesLoadout(EntityUid dummy, JobPrototype? jobProto, HumanoidCharacterProfile profile)
-    {
-        var job = jobProto ?? GetPreferredJob(profile);
-        GiveDummyJobClothes(dummy, profile, job);
-
-        if (_prototypeManager.HasIndex<RoleLoadoutPrototype>(LoadoutSystem.GetJobPrototype(job.ID)))
-        {
-            var loadout = profile.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, profile.Species, EntityManager, _prototypeManager);
-            GiveDummyLoadout(dummy, loadout);
-        }
-    }
-
-    /// <summary>
-    /// Gets the highest priority job for the profile.
-    /// </summary>
-    public JobPrototype GetPreferredJob(HumanoidCharacterProfile profile)
-    {
-        var highPriorityJob = profile.JobPreferences.FirstOrNull() ?? SharedGameTicker.FallbackOverflowJob;
-        // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract (what is resharper smoking?)
-        return _prototypeManager.Index<JobPrototype>(highPriorityJob.Id ?? SharedGameTicker.FallbackOverflowJob);
-    }
-
-    public void GiveDummyLoadout(EntityUid uid, RoleLoadout? roleLoadout)
-    {
-        if (roleLoadout == null)
-            return;
-
-        foreach (var group in roleLoadout.SelectedLoadouts.Values)
-        {
-            foreach (var loadout in group)
-            {
-                if (!_prototypeManager.Resolve(loadout.Prototype, out var loadoutProto))
-                    continue;
-
-                _spawn.EquipStartingGear(uid, loadoutProto);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Applies the specified job's clothes to the dummy.
-    /// </summary>
-    public void GiveDummyJobClothes(EntityUid dummy, HumanoidCharacterProfile profile, JobPrototype job)
-    {
-        if (!_inventory.TryGetSlots(dummy, out var slots))
-            return;
-
-        // Apply loadout
-        if (profile.Loadouts.TryGetValue(job.ID, out var jobLoadout))
-        {
-            foreach (var loadouts in jobLoadout.SelectedLoadouts.Values)
-            {
-                foreach (var loadout in loadouts)
-                {
-                    if (!_prototypeManager.Resolve(loadout.Prototype, out var loadoutProto))
-                        continue;
-
-                    // TODO: Need some way to apply starting gear to an entity and replace existing stuff coz holy fucking shit dude.
-                    foreach (var slot in slots)
-                    {
-                        // Try startinggear first
-                        if (_prototypeManager.Resolve(loadoutProto.StartingGear, out var loadoutGear))
-                        {
-                            var itemType = ((IEquipmentLoadout) loadoutGear).GetGear(slot.Name);
-
-                            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-                            {
-                                EntityManager.DeleteEntity(unequippedItem.Value);
-                            }
-
-                            if (itemType != string.Empty)
-                            {
-                                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-                            }
-                        }
-                        else
-                        {
-                            var itemType = ((IEquipmentLoadout) loadoutProto).GetGear(slot.Name);
-
-                            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-                            {
-                                EntityManager.DeleteEntity(unequippedItem.Value);
-                            }
-
-                            if (itemType != string.Empty)
-                            {
-                                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!_prototypeManager.Resolve(job.StartingGear, out var gear))
-            return;
-
-        foreach (var slot in slots)
-        {
-            var itemType = ((IEquipmentLoadout) gear).GetGear(slot.Name);
-
-            if (_inventory.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
-            {
-                EntityManager.DeleteEntity(unequippedItem.Value);
-            }
-
-            if (itemType != string.Empty)
-            {
-                var item = EntityManager.SpawnEntity(itemType, MapCoordinates.Nullspace);
-                _inventory.TryEquip(dummy, item, slot.Name, true, true);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Loads the profile onto a dummy entity.
-    /// </summary>
-    public EntityUid LoadProfileEntity(HumanoidCharacterProfile? humanoid, JobPrototype? job, bool jobClothes)
-    {
-        EntityUid dummyEnt;
-
-        EntProtoId? previewEntity = null;
-        if (humanoid != null && jobClothes)
-        {
-            job ??= GetPreferredJob(humanoid);
-
-            previewEntity = job.JobPreviewEntity ?? (EntProtoId?)job?.JobEntity;
-        }
-
-        if (previewEntity != null)
-        {
-            // Special type like borg or AI, do not spawn a human just spawn the entity.
-            dummyEnt = EntityManager.SpawnEntity(previewEntity, MapCoordinates.Nullspace);
-            return dummyEnt;
-        }
-        else if (humanoid is not null)
-        {
-            var dummy = _prototypeManager.Index<SpeciesPrototype>(humanoid.Species).DollPrototype;
-            dummyEnt = EntityManager.SpawnEntity(dummy, MapCoordinates.Nullspace);
-        }
-        else
-        {
-            dummyEnt = EntityManager.SpawnEntity(_prototypeManager.Index<SpeciesPrototype>(SharedHumanoidAppearanceSystem.DefaultSpecies).DollPrototype, MapCoordinates.Nullspace);
-        }
-
-        _humanoid.LoadProfile(dummyEnt, humanoid);
-
-        // Far Horizons start
-        if (humanoid != null)
-        {
-            var loadout = humanoid.GetSpeciesLoadoutOrDefault(_playerManager.LocalSession, _prototypeManager);
-            GiveDummyLoadout(dummyEnt, loadout);
-        }
-        // Far Horizons end
-
-        if (humanoid != null && jobClothes)
-        {
-            DebugTools.Assert(job != null);
-
-            GiveDummyJobClothes(dummyEnt, humanoid, job);
-
-            if (_prototypeManager.HasIndex<RoleLoadoutPrototype>(LoadoutSystem.GetJobPrototype(job.ID)))
-            {
-                var loadout = humanoid.GetLoadoutOrDefault(LoadoutSystem.GetJobPrototype(job.ID), _playerManager.LocalSession, humanoid.Species, EntityManager, _prototypeManager);
-                GiveDummyLoadout(dummyEnt, loadout);
-            }
-        }
-
-        return dummyEnt;
-    }
-
-    #endregion
 }

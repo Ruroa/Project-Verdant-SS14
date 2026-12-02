@@ -10,7 +10,7 @@
       organs:
         brain: OrganNeocyteBrain
         eyes: OrganNeocyteEyes
-        tongue: OrganNeocyteTongueForked
+        tongue: OrganNeoAvaliTongue
         eye_implant: null
         nose_implant: null # 🌟Starlight🌟
         brain_implant: BrainImplantNexus
@@ -23,7 +23,7 @@
       - left leg
       organs:
         heart: OrganNeoAvaliHeart
-        lungs: OrganNeocyteLungs
+        lungs: OrganNeoAvaliLungs
         stomach: OrganNeoAvaliStomach
         liver: OrganNeoAvaliLiver
         kidneys: OrganNeocyteKidneys

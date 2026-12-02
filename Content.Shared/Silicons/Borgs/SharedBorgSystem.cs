@@ -36,7 +36,6 @@ using Content.Shared.Radio.Components;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared.Actions.Components;
 using Content.Shared.NameModifier.EntitySystems;
-using Robust.Shared.Prototypes;
 using Content.Shared._Starlight.TextToSpeech;
 using Content.Shared.Tag;
 
@@ -139,15 +138,22 @@ public abstract partial class SharedBorgSystem : EntitySystem
     {
         _movementSpeedModifier.RefreshMovementSpeedModifiers(chassis.Owner);
 
-        // Starlight-start: If the borg has a brain, synchronize the name of the brain with the chassis.
+        _access.SetAccessEnabled(chassis.Owner, chassis.Comp.Active); // Starlight-edit: Access status is syncronized to ensure its based on the chassi state
+
+        // Starlight - start
         if (chassis.Comp.BrainEntity is { } brain)
             SynchronizeBrainName(chassis, brain);
-        // Starlight-end
+        // Starlight - end
     }
 
     // Starlight: function to synchronize the name of the brain with the chassis, and the other way around.
     private void SynchronizeBrainName(Entity<BorgChassisComponent> chassis, EntityUid brain)
     {
+        // Starlight - start
+        if (IsRemoteControlBrain(brain))
+            return;
+        // Starlight - end
+
         var brainName = _nameModifier.GetBaseName(brain);
         var chassisName = _nameModifier.GetBaseName(chassis.Owner);
 
@@ -217,6 +223,8 @@ public abstract partial class SharedBorgSystem : EntitySystem
                 )
                 {
                     shuntable.Inhabited = chassis;
+                    shuntable.LastShunt = chassis; // Starlight
+                    Dirty(shunt.Return.Value, shuntable); // Starlight
                     borgShunt.Return = shunt.Return;
                     borgShunt.ReturnAction = _actions.AddAction(chassis, shuntable.UnshuntAction);
                 }
@@ -255,6 +263,8 @@ public abstract partial class SharedBorgSystem : EntitySystem
                 TryComp<StationAIShuntComponent>(chassis, out var borgShunt))
                 {
                     shuntable.Inhabited = args.Entity;
+                    shuntable.LastShunt = args.Entity; // Starlight
+                    Dirty(shunt.Return.Value, shuntable); // Starlight
                     if (TryComp<ActionComponent>(borgShunt.ReturnAction, out var action))
                         _actions.RemoveAction((borgShunt.ReturnAction.Value, action)); //delete the action as we leave the body
                     borgShunt.Return = null;
@@ -274,6 +284,7 @@ public abstract partial class SharedBorgSystem : EntitySystem
         if (TryComp<TextToSpeechComponent>(chassis, out var ttscomp))
         {
             ttscomp.VoicePrototypeId = args.Mind.Comp.SiliconVoice;
+            Dirty(chassis, ttscomp);
         }
         //Starlight end
 
@@ -479,11 +490,19 @@ public abstract partial class SharedBorgSystem : EntitySystem
 
         var borg = container.Owner;
 
+        // Starlight-start
+        if (!TryComp<BorgChassisComponent>(borg, out var chassis) || chassis.BrainEntity != uid)
+            return;
+        // Starlight-end
+
         //load borg voice
         if (TryComp<TextToSpeechComponent>(uid, out var ttscomp))
 		{
-			if(mind != null)
-			    ttscomp.VoicePrototypeId = mind.SiliconVoice;
+            if (mind != null)
+            {
+                ttscomp.VoicePrototypeId = mind.SiliconVoice;
+                Dirty(uid, ttscomp);
+            }
 		}
         //Starlight End
 

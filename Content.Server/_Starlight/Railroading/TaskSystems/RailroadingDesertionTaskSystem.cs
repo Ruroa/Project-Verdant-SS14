@@ -54,6 +54,9 @@ public sealed partial class RailroadingDesertionTaskSystem : EntitySystem
 
     private bool IsOnStation(Entity<RailroadableComponent> subject)
     {
+        if (TerminatingOrDeleted(subject))
+            return false;
+
         EntityUid? stationUid = null;
 
         if (TryComp<StationTrackerComponent>(subject, out var tracker))
@@ -69,8 +72,8 @@ public sealed partial class RailroadingDesertionTaskSystem : EntitySystem
 
         foreach (var gridUid in data.Grids)
         {
-            if (TryComp<TransformComponent>(gridUid, out var xform))
-                return subjectMap == xform.MapID;
+            if (Exists(gridUid))
+                return subjectMap == Transform(gridUid).MapID;
         }
 
         return false;

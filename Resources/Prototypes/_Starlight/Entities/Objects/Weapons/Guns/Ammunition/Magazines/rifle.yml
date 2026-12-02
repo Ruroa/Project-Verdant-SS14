@@ -1,8 +1,8 @@
 # Empty mags
 - type: entity
   id: BaseMagazineRifle
-  name: "magazine (5.56x45mm)"
-  parent: [ BaseItem, BaseSecurityContraband ]
+  name: "magazine (.20 rifle)"
+  parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   abstract: true
   components:
   - type: Tag

@@ -1,8 +1,8 @@
 using Content.Client._Starlight.Managers;
+using Content.Client._Starlight.UserInterface.Systems.PinWindow;
 using Content.Client.Administration.Managers;
 using Content.Client.FeedbackPopup;
 using Content.Client.Gameplay;
-using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.CCVar;
@@ -65,6 +65,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         DebugTools.Assert(_escapeWindow == null);
 
         _escapeWindow = UIManager.CreateWindow<Options.UI.EscapeMenu>();
+        PinWindowUIController.SetPinnable(_escapeWindow, false); // Starlight
 
         _escapeWindow.OnClose += DeactivateButton;
         _escapeWindow.OnOpen += ActivateButton;

@@ -13,13 +13,23 @@
     - Shadekin
     - Felionoid
     - Thaven
-    - NeoDiona
-    - NeoResomi
-    - NeoVox
+    - NeoArachnid
     - NeoAvali
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoDiona
     - NeoFelionoid
-    - NeoKin
+    - NeoHuman
+    - NeoMoth
+    - NeoReptilian
+    - NeoResomi
+    - NeoSlimePerson
     - NeoThaven
+    - NeoVox
+    - NeoVulpkanin
+    - NeoKin
+    - NeoElf
+    - NeoLagomorph
   components:
     - type: AutoImplant
       implants:
@@ -139,6 +149,27 @@
       factions:
         - DungeonSoviet
 
+## Syndicate
+
+- type: randomHumanoidSettings
+  id: SyndieListeningOp
+  parent: EventHumanoid
+  components:
+  - type: GhostRole
+    name: ghost-role-information-syndicate-listening-op-name
+    description: ghost-role-information-syndicate-listening-op-description
+    rules: ghost-role-information-rules-team-antagonist
+    important: true
+    raffle:
+      settings: default
+    mindRoles:
+      - MindRoleGhostRoleTeamAntagonist
+  - type: Loadout
+    prototypes: [SyndicateOperativeGearCivilian]
+  - type: NpcFactionMember
+    factions:
+      - Syndicate
+
 ## NTSf
 
 - type: entity
@@ -172,7 +203,7 @@
         - MindRoleGhostCorporateAligned
       job: NanoTrasenSpecialForces
     - type: Loadout
-      prototypes: [NanoTrasenSpecialForcesGear]
+      prototypes: [BaseNanoTrasenSpecialForcesGear]
       roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:
@@ -775,23 +806,25 @@
     - Moth
     - SlimePerson
     - Lagomorph
+    - Doll
     - Elf
     - NeoArachnid
-    - NeoDiona
-    - NeoReptilian
-    - NeoResomi
-    - NeoVox
-    - NeoVulpkanin
     - NeoAvali
-    - NeoFelionoid
-    - NeoKin
-    - NeoThaven
     - NeoCyclorite
     - NeoDwarf
+    - NeoDiona
+    - NeoFelionoid
+    - NeoHuman
     - NeoMoth
+    - NeoReptilian
+    - NeoResomi
     - NeoSlimePerson
-    - NeoLagomorph
+    - NeoThaven
+    - NeoVox
+    - NeoVulpkanin
+    - NeoKin
     - NeoElf
+    - NeoLagomorph
     - Neocyte
   components:
     - type: GhostRole
@@ -918,6 +951,23 @@
   id: CCGreenshieldBasic
   speciesBlacklist:
     - Vox
+    - NeoArachnid
+    - NeoAvali
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoDiona
+    - NeoFelionoid
+    - NeoHuman
+    - NeoMoth
+    - NeoReptilian
+    - NeoResomi
+    - NeoSlimePerson
+    - NeoThaven
+    - NeoVox
+    - NeoVulpkanin
+    - NeoKin
+    - NeoElf
+    - NeoLagomorph
   parent: EventHumanoidCentcomm
   randomizeName: false
   components:
@@ -1075,3 +1125,25 @@
       roleLoadout: [ RoleSurvivalStandard ]
     - type: AntagImmune
     - type: NoObjectiveTarget
+
+# Blacklist for Neocyte variants, as they otherwise overwhelm the randomizer due to technically counting as separate species
+- type: randomHumanoidSettings
+  id: NeocyteVariantBlacklist
+  speciesBlacklist:
+    - NeoArachnid
+    - NeoAvali
+    - NeoCyclorite
+    - NeoDwarf
+    - NeoDiona
+    - NeoFelionoid
+    - NeoHuman
+    - NeoMoth
+    - NeoReptilian
+    - NeoResomi
+    - NeoSlimePerson
+    - NeoThaven
+    - NeoVox
+    - NeoVulpkanin
+    - NeoKin
+    - NeoElf
+    - NeoLagomorph

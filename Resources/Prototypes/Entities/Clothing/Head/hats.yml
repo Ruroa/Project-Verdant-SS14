@@ -71,7 +71,7 @@
   parent: ClothingHeadBase
   id: ClothingHeadHatSecurityTrooper
   name: trooper hat
-  description: A campaign hat for the NanoTrasen Troopers. It's supposed to come with a case, too... # SL
+  description: A campaign hat for the Nanotrasen Troopers. It's supposed to come with a case, too...
   components:
   - type: Sprite
     sprite: Clothing/Head/Hats/security_trooper_hat.rsi
@@ -83,7 +83,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseSummer # Starlight
   id: ClothingHeadHatCasa
   name: casa
   description: Cone-shaped hat.
@@ -234,10 +234,10 @@
     - CorgiWearable
 
 - type: entity
-  parent: [ClothingHeadBase, BaseCommandManagerContraband] # Starlight
+  parent: [ ClothingHeadBase, BaseCommandContraband, BaseAssistantManagerContraband ] # Starlight
   id: ClothingHeadHatBeretCommand
   name: command beret
-  description: A beret with the NanoTrasen logo. It has an aura of authority. # SL
+  description: A beret with the Nanotrasen logo. It has an aura of authority.
   components:
   - type: Sprite
     sprite: Clothing/Head/Hats/beret_command.rsi
@@ -368,7 +368,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadHatFedoraBrown
   id: ClothingHeadHatFedoraGrey
   name: grey fedora
   description: A grey fedora.
@@ -377,10 +377,17 @@
     sprite: Clothing/Head/Hats/greyfedora.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/greyfedora.rsi
-  - type: Tag
-    tags:
-    - PetWearable
-    - CorgiWearable
+
+- type: entity
+  parent: ClothingHeadHatFedoraBrown
+  id: ClothingHeadHatFedoraPress
+  name: press fedora
+  description: It has a little note stuck in the band saying "PRESS". Practically an all-access pass!
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/presshat.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/presshat.rsi
 
 - type: entity
   parent: ClothingHeadBase
@@ -420,7 +427,7 @@
   parent: [ClothingHeadBase, BaseCommandContraband]
   id: ClothingHeadHatHoshat
   name: head of security cap
-  description: The robust hat of the Head of Security. For showing the officers who's the real boss.
+  description: A stylish cap worn by the Head of Security. Shows the officers who's in charge.
   components:
   - type: Sprite
     sprite: Clothing/Head/Hats/hoshat.rsi
@@ -496,6 +503,9 @@
     tags:
     - PetWearable
     - CorgiWearable
+  - type: AddAccentClothing
+    accent: ReplacementAccent
+    replacement: pirate
 
 - type: entity
   parent: ClothingHeadBase
@@ -525,26 +535,23 @@
   description: A strange-looking red hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
-    sprite: _Starlight/Clothing/Head/Hats/wizard_red.rsi # Starlight resprited
+    sprite: Clothing/Head/Hats/redwizard.rsi
   - type: Clothing
-    sprite: _Starlight/Clothing/Head/Hats/wizard_red.rsi # Starlight resprited
+    sprite: Clothing/Head/Hats/redwizard.rsi
   - type: Tag
     tags:
     - PetWearable
-    - CorgiWearable
-#    - HamsterWearable # Starlight
     - ClothMade
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingHeadBase, BaseFoldable]
+  parent: [ClothingHeadBaseWinter, BaseFoldable] # Starlight
   id: ClothingHeadHatSantahat
   name: santa hat
   description: A festive hat worn by Santa Claus. Now with a foldable beard.
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/santahat.rsi
-  - type: Appearance
   - type: HideLayerClothing
     layers:
       Hair: HEAD
@@ -572,7 +579,7 @@
     - CorgiWearable
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseSummer # Starlight
   id: ClothingHeadHatSombrero
   name: sombrero
   description: "\"Perfect for Space Mexico, si?\""
@@ -662,14 +669,13 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingHeadBase, BaseFoldable]
+  parent: [ClothingHeadBaseWinter, BaseFoldable] # Starlight
   id: ClothingHeadHatUshanka
   name: ushanka
   description: "\"Perfect for winter in Siberia, da?\""
   components:
   - type: Clothing
     sprite: Clothing/Head/Hats/ushanka.rsi
-  - type: Appearance
   - type: AddAccentClothing
     accent: RussianAccent
   - type: Foldable
@@ -687,7 +693,7 @@
       visible: false
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseWinter # Starlight
   id: ClothingHeadHatCanadaBeanie
   name: beanie
   description: Red, white and snug. It radiates a homely feeling, if your home happens to be chilly and filled with coffeehouses.
@@ -723,13 +729,6 @@
         color: "#a60b0b"
       - state: pompom-equipped-HELMET
         color: "#a60b0b"
-  - type: TemperatureProtection # Starlight start
-    heatingCoefficient: 1
-    coolingCoefficient: 0.75
-  - type: Armor
-    modifiers:
-      coefficients:
-        Cold: 0.9 # Starlight end
 
 - type: entity
   parent: ClothingHeadHatWizardBase
@@ -744,8 +743,6 @@
   - type: Tag
     tags:
     - PetWearable
-    - CorgiWearable
-    - HamsterWearable
     - ClothMade
     - WhitelistChameleon
 
@@ -780,7 +777,6 @@
   - type: Tag
     tags:
     - PetWearable
-    - CorgiWearable
     - WhitelistChameleon
     - ClothMade
     - Recyclable
@@ -814,13 +810,13 @@
 - type: entity
   parent: ClothingHeadHatWizardBase
   id: ClothingHeadHatWizard
-  name: blue wizard hat # Starlight name consistency
+  name: wizard hat
   description: A strange-looking blue hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
-    sprite: _Starlight/Clothing/Head/Hats/wizard_blue.rsi # Starlight resprited
+    sprite: Clothing/Head/Hats/wizardhat.rsi
   - type: Clothing
-    sprite: _Starlight/Clothing/Head/Hats/wizard_blue.rsi # Starlight resprited
+    sprite: Clothing/Head/Hats/wizardhat.rsi
   - type: Tag
     tags:
     - PetWearable
@@ -829,7 +825,6 @@
     - Recyclable
     - HamsterWearable
     - WhitelistChameleon
-    - CorgiWearable
 
 - type: entity
   parent: ClothingHeadBase
@@ -854,7 +849,7 @@
     sprite: Clothing/Head/Hats/truckershat.rsi
 
 - type: entity
-  parent: [ ClothingHeadBase, BaseMinorContraband ] #SL EDIT, Syndie to Minor
+  parent: ClothingHeadBaseWinter # Starlight, winter protection + major contra -> minor contra
   id: ClothingHeadPyjamaSyndicateBlack
   name: syndicate black pyjama hat
   description: For keeping that traitor head of yours warm.
@@ -870,7 +865,7 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: [ ClothingHeadBase, BaseMinorContraband ] #SL EDIT, Syndie to Minor
+  parent: ClothingHeadBaseWinter # Starlight, winter protection + major contra -> minor contra
   id: ClothingHeadPyjamaSyndicatePink
   name: syndicate pink pyjama hat
   description: For keeping that traitor head of yours warm.
@@ -886,7 +881,7 @@
       HeadSide : HEAD
 
 - type: entity
-  parent: [ ClothingHeadBase, BaseMinorContraband ] #SL EDIT, Syndie to Minor
+  parent: ClothingHeadBaseWinter # Starlight, winter protection + major contra -> minor contra
   id: ClothingHeadPyjamaSyndicateRed
   name: syndicate red pyjama hat
   description: For keeping that traitor head of yours warm.
@@ -1055,6 +1050,9 @@
     sprite: Clothing/Head/Hats/piratetricord.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/piratetricord.rsi
+  - type: AddAccentClothing
+    accent: ReplacementAccent
+    replacement: pirate
 
 - type: entity
   parent: ClothingHeadBase
@@ -1066,8 +1064,6 @@
     sprite: Clothing/Head/Hats/melon.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/melon.rsi
-  - type: Pierceable
-    level: Metal
   - type: Armor
     modifiers:
       coefficients:
@@ -1083,15 +1079,13 @@
     sprite: Clothing/Head/Hats/holyhatmelon.rsi
   - type: Clothing
     sprite: Clothing/Head/Hats/holyhatmelon.rsi
-  - type: Pierceable
-    level: Metal
   - type: Armor
     modifiers:
       coefficients:
         Caustic: 0.95
 
 - type: entity
-  parent: [ClothingHeadBase, BaseMinorContraband] #SL EDIT, Syndie to Minor
+  parent: [ClothingHeadBase, BaseMinorContraband] # Starlight, major contra -> minor contra
   id: ClothingHeadHatSyndie
   name: syndicate hat
   description: A souvenir hat from "Syndieland", their production has already been closed.
@@ -1124,7 +1118,7 @@
     sprite: Clothing/Head/Hats/tacticalmaidheadband.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseWinter # Starlight
   id: ClothingHeadHatHetmanHat
   name: hetman hat
   description: From the Zaporozhian Sich with love.
@@ -1328,7 +1322,7 @@
     sprite: Clothing/Head/Hats/brownflatcap.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseSummer # Starlight
   id: ClothingHeadHatCowboyBrown
   name: brown cowboy hat
   description: "\"This hat ain't big enough for the two of us.\""
@@ -1428,7 +1422,7 @@
       - HamsterWearable
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadBaseSummer # Starlight
   id: ClothingHeadHatStrawHat
   name: straw hat
   description: A fancy hat for hot days! Not recommended to wear near fires.
@@ -1539,3 +1533,14 @@
     tags:
     - PetWearable
     - CorgiWearable
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatMitreClown
+  name: honkmother mitre
+  description: It's hard for parishoners to see a banana peel on the floor when they're looking up at your glorious chapeau.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/mitre_clown.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Hats/mitre_clown.rsi

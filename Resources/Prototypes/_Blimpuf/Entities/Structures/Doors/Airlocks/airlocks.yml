@@ -1,7 +1,7 @@
 - type: entity
   parent: PlastitaniumAirlockIndestructible
   id: PlastitaniumAirlockCentralCommandIndestructible
-  suffix: VSC, Indestructible
+  suffix: Central Command, Indestructible
   components:
   - type: ContainerFill
     containers:
@@ -10,7 +10,7 @@
 - type: entity
   parent: PlastitaniumAirlock
   id: PlastitaniumAirlockCentralCommand
-  suffix: VSC
+  suffix: Central Command
   components:
   - type: ContainerFill
     containers:

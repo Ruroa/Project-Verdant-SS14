@@ -18,9 +18,6 @@ namespace Content.Server.Antag;
 
 public sealed partial class AntagSelectionSystem
 {
-    readonly int _effectivePlayerCutoff = 30; // Starlight, the number of online players at which unready players start counting as effectively ready
-    readonly double _unreadyPlayerMultiplier = 0.25; // Starlight, the fraction of unready players that count as effectively ready when above the cutoff
-
     /// <inhereitdoc cref="GetActivePlayerCount(IList{ICommonSession})"/>
     [PublicAPI]
     public int GetActivePlayerCount()
@@ -51,21 +48,6 @@ public sealed partial class AntagSelectionSystem
 
         return count;
     }
-
-    #region Starlight
-    private int GetEffectivePlayerCountPlayerRatio(int activePlayers)
-    {
-        var onlinePlayers = _playerManager.Sessions.Length;
-
-        if (onlinePlayers < _effectivePlayerCutoff)
-            return activePlayers;
-
-        var inactivePlayers = Math.Max(0, onlinePlayers - activePlayers);
-
-        // Count 25% of lobby/spectating/unready players.
-        return activePlayers + (int)(inactivePlayers * _unreadyPlayerMultiplier);
-    }
-    #endregion
 
     [PublicAPI]
     public IEnumerable<ICommonSession> GetActivePlayers()
@@ -189,34 +171,6 @@ public sealed partial class AntagSelectionSystem
     {
         return !gameRule.Comp.AssignedMinds.TryGetValue(proto, out var assigned) ? 0 : assigned.Count;
     }
-
-    #region Starlight
-    /// <summary>
-    /// Gets the number of still-available ghost roles reserving slots for an antagonist type.
-    /// </summary>
-    [PublicAPI]
-    public int GetPendingAntagGhostRoleCount(
-        Entity<AntagSelectionComponent> gameRule,
-        ProtoId<AntagSpecifierPrototype> proto)
-    {
-        var count = 0;
-
-        foreach (var ghostRole in _ghostRole.GhostRoles)
-        {
-            if (ghostRole.Comp.Taken ||
-                !TryComp<GhostRoleAntagSpawnerComponent>(ghostRole.Owner, out var spawner) ||
-                spawner.Rule != gameRule.Owner ||
-                spawner.Definition != proto)
-            {
-                continue;
-            }
-
-            count++;
-        }
-
-        return count;
-    }
-    #endregion
 
     /// <summary>
     /// Checks if all antags of this specific type from this specific game rule have been assigned.
@@ -416,6 +370,14 @@ public sealed partial class AntagSelectionSystem
         if (session == null || data == null)
             return;
 
+        // Moffstation - Start - SuppressChat
+        if (data.Value.ChatNotification)
+        {
+            _audio.PlayGlobal(data.Value.Sound, session);
+            return;
+        }
+        // Moffstation - End
+
         var text = data.Value.Text == null ? string.Empty : Loc.GetString(data.Value.Text);
         SendBriefing(session, text, data.Value.Color, data.Value.Sound);
     }
@@ -561,38 +523,6 @@ public sealed partial class AntagSelectionSystem
         return (whitelist, blacklist);
     }
 
-    #region Starlight
-    /// <summary>
-    /// Merges the job whitelist and blacklist of a given antag definition with the existing job whitelist and blacklist for a player.
-    /// </summary>
-    /// <param name="jobs">The existing job whitelist and blacklist for a player.</param>
-    /// <param name="definition">The antag definition containing its own job whitelist and blacklist.</param>
-    /// <returns>The merged job whitelist and blacklist.</returns>
-    private static (HashSet<ProtoId<JobPrototype>>? Whitelist, HashSet<ProtoId<JobPrototype>>? Blacklist)
-        MergeAntagJobs(
-            (HashSet<ProtoId<JobPrototype>>? Whitelist, HashSet<ProtoId<JobPrototype>>? Blacklist) jobs,
-            AntagSpecifierPrototype definition)
-    {
-        if (definition.JobWhitelist != null)
-        {
-            if (jobs.Whitelist == null)
-                jobs.Whitelist = new HashSet<ProtoId<JobPrototype>>(definition.JobWhitelist);
-            else
-                jobs.Whitelist.IntersectWith(definition.JobWhitelist);
-        }
-
-        if (definition.JobBlacklist != null)
-        {
-            if (jobs.Blacklist == null)
-                jobs.Blacklist = new HashSet<ProtoId<JobPrototype>>(definition.JobBlacklist);
-            else
-                jobs.Blacklist.UnionWith(definition.JobBlacklist);
-        }
-
-        return jobs;
-    }
-    #endregion
-
     /// <summary>
     /// Get all sessions that have been preselected for antag.
     /// </summary>
@@ -623,6 +553,159 @@ public sealed partial class AntagSelectionSystem
     public bool TryGetValidAntagPreferences(ICommonSession session, List<ProtoId<AntagPrototype>>? filter = null)
     {
         return TryGetValidAntagPreferences(session, out _, filter);
+    }
+
+    /// <summary>
+    /// Gets the antag preferences for a specific session, excluding banned antags or antags this player lacks the playtime for.
+    /// </summary>
+    /// <param name="session">Session we want the antag preferences for</param>
+    /// <param name="antags">List of valid antag prototypes this player can play as.</param>
+    /// <param name="filter">Optional list of antag prototypes we're specifically looking for.</param>
+    /// <returns>True if this player has any antags enabled they can play and pass our filter</returns>
+    [PublicAPI]
+    public bool TryGetValidAntagPreferences(ICommonSession session, out List<ProtoId<AntagPrototype>> antags, List<ProtoId<AntagPrototype>>? filter = null)
+    {
+        antags = new List<ProtoId<AntagPrototype>>(GetValidAntagPreferences(session, filter));
+        return antags.Count > 0;
+    }
+
+    /// <summary>
+    /// Gets the antag preferences for a specific session, excluding banned antags or antags this player lacks the playtime for.
+    /// Optionally takes a filter for antag preferences we're specifically looking for.
+    /// </summary>
+    /// <param name="session">Session we want the antag preferences for</param>
+    /// <param name="filter">Optional list of antag preferences we're specifically looking for.</param>
+    /// <returns>A list of all antags which the player meets the requirement for, and are contained in the filter</returns>
+    [PublicAPI]
+    public IEnumerable<ProtoId<AntagPrototype>> GetValidAntagPreferences(ICommonSession session, List<ProtoId<AntagPrototype>>? filter = null)
+    {
+        if (!_pref.TryGetCachedPreferences(session.UserId, out var prefs))
+            yield break;
+
+        // Starlight-start
+        if (!AntagsEnabled(session))
+            yield break;
+
+        foreach (var antag in prefs.Characters.Values
+                    .OfType<HumanoidCharacterProfile>()
+                    .Where(profile => profile.Enabled)
+                    .SelectMany(profile => profile.AntagPreferences)
+                    .Distinct())
+        // Starlight-end
+        {
+            // We also check this in IsSessionValid, but we also check it here since this is public API.
+            if (_ban.IsRoleBanned(session, antag) || !_playTime.IsAllowed(session, antag))
+                continue;
+
+            if (filter != null && !filter.Contains(antag))
+                continue;
+
+            yield return antag;
+        }
+    }
+
+    /// <summary>
+    /// Checks if a player has been assigned antag for a specific game rule.
+    /// Does not check if that game rule is active or ended so check that beforehand if it matters.
+    /// </summary>
+    /// <returns></returns>
+    [PublicAPI]
+    public bool IsAssignedAntag(Entity<AntagSelectionComponent> gameRule, ICommonSession player)
+    {
+        // First check our mindroles.
+        if (_role.PlayerIsAntagonist(player))
+            return true;
+
+        foreach (var (_, sessions) in gameRule.Comp.PreSelectedSessions)
+        {
+            // Session has already been preselected as antagonist, and therefore *has* been assigned antag!
+            if (sessions.Contains(player))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Checks if a player has been assigned a specific antag for a specific game rule.
+    /// Does not check if that game rule is active or ended so check that beforehand if it matters.
+    /// Also does not check mind roles, but if the game rule data is messed up you have bigger problems.
+    /// </summary>
+    /// <returns></returns>
+    [PublicAPI]
+    public bool IsAssignedAntag(Entity<AntagSelectionComponent> gameRule, ProtoId<AntagSpecifierPrototype> antag, ICommonSession player)
+    {
+        if (!gameRule.Comp.PreSelectedSessions.TryGetValue(antag, out var sessions))
+            return false;
+
+        // Session has already been preselected as antagonist, and therefore *has* been assigned antag!
+        return sessions.Contains(player);
+    }
+
+    /// <summary>
+    /// Checks if the given player is currently assigned antag for any game rule.
+    /// </summary>
+    /// <param name="player">Player who may or may not be the antagonist.</param>
+    /// <param name="ignored">Game rule entities we're ignoring.
+    /// You can only get one antag per game rule so it's fine to ignore by uid.</param>
+    /// <returns>True if there is a game rule giving this player antag status</returns>
+    [PublicAPI]
+    public bool IsAssignedAntag(ICommonSession player, params HashSet<EntityUid> ignored)
+    {
+        // First check our mindroles.
+        if (_role.PlayerIsAntagonist(player))
+            return true;
+
+        var query = QueryAllRules();
+        while (query.MoveNext(out var uid, out var comp, out _))
+        {
+            if (ignored.Contains(uid) || HasComp<EndedGameRuleComponent>(uid))
+                continue;
+
+            foreach (var (_, sessions) in comp.PreSelectedSessions)
+            {
+                // Session has already been preselected as antagonist, and therefore *has* been assigned antag!
+                if (sessions.Contains(player))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Checks if the given player is currently assigned antag for any game rule that is incompatible with other antag prototypes.
+    /// </summary>
+    /// <param name="player">Player who may or may not be the antagonist.</param>
+    /// <param name="ignored">Game rule entities we're ignoring.</param>
+    /// <returns>True if there is a game rule giving this player antag status that is exclusive with other antags</returns>
+    [PublicAPI]
+    public bool IsAssignedExclusiveAntag(ICommonSession player, params HashSet<EntityUid> ignored)
+    {
+        // First check our mindroles.
+        if (_role.PlayerIsExclusiveAntagonist(player)) // Starlight, I don't know why, but our antags are attached to the player rather than the entity, and this always fails if we try the other way around, so we're checking the player.
+            return true;
+
+        var query = QueryAllRules();
+        while (query.MoveNext(out var uid, out var comp, out _))
+        {
+            if (ignored.Contains(uid) || HasComp<EndedGameRuleComponent>(uid))
+                continue;
+
+            foreach (var (proto, sessions) in comp.PreSelectedSessions)
+            {
+                if (!Proto.Resolve(proto, out var def))
+                    continue; // How did you even get here?
+
+                if (!sessions.Contains(player))
+                    continue;
+
+                if (def.MultiAntagSetting == AntagAcceptability.None)
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

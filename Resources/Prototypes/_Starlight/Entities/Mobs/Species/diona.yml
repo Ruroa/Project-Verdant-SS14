@@ -16,6 +16,7 @@
     understands:
     - GalacticCommon
     - Sylvan
+    - Spore
   # Starlight-end
   - type: Absorbable
   - type: Tag
@@ -49,7 +50,6 @@
       Burn:
         sprite: Mobs/Effects/burn_damage.rsi
   - type: Butcherable
-    butcheringType: Spike
     spawned:
       - id: FoodMeatPlant
         amount: 5
@@ -57,7 +57,7 @@
     bloodReferenceSolution:
       reagents:
       - ReagentId: Sap
-        Quantity: 300
+        Quantity: 600
   - type: Reactive
     groups:
       Flammable: [ Touch ]
@@ -77,7 +77,7 @@
           types:
             Poison: -1
             Caustic: -0.5
-            Genetic: -0.05
+            Cellular: -0.05
             Radiation: -0.05
     - reagents: [ PlantBGone ]
       methods: [ Touch ]
@@ -119,12 +119,7 @@
           - MobLayer
   - type: Speech
     speechVerb: Plant
-    allowedEmotes: ['Chirp']
   - type: Vocal
-    sounds:
-      Male: UnisexDiona
-      Female: UnisexDiona
-      Unsexed: UnisexDiona
   - type: TypingIndicator
     proto: diona
   - type: BodyEmotes
@@ -149,3 +144,21 @@
       0: Alive
       125: Critical
       250: Dead
+  - type: SocialInteractionReceiver
+    interactionOverrides: # diona don't have noses
+    - id: Pat
+      interactSound: /Audio/Effects/plant_rustle.ogg
+    - id: Boop
+      interactString: booping-plant-success
+      messagePerceivedByOthers: booping-plant-success-others
+      emoteMessage: booping-plant-emote
+      interactSound: /Audio/Effects/plant_rustle.ogg
+  - type: PollenCollector
+  - type: Store
+    name: pollen-shop-title
+    categories:
+    - PollenTreeFloral
+    - PollenTreeBark
+    - PollenTreeMushroom
+    currencyWhitelist:
+    - PollenPoints

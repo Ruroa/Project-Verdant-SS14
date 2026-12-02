@@ -23,6 +23,8 @@
   # Small mob physics - passes under doors and hides under tables
   - type: Physics
     bodyType: KinematicController
+  - type: FootprintOwner
+    printState: Tire
   - type: Fixtures
     fixtures:
       fix1:
@@ -126,6 +128,11 @@
     - Grumbakul
     - Aielic
     - Lagomorphian
+    - Xeno
+    - Xenoqueen
+    - Xenocongress
+    - ClassicalSign
+    - CygniStandard
   # Surveillance - Mothership Core can watch through it
   - type: SurveillanceCamera
     networkSet: true
@@ -186,6 +193,7 @@
     name: ghost-role-information-xenoroach-name
     description: ghost-role-information-xenoroach-description
     rules: ghost-role-information-silicon-rules
+    mindRoles: [MindRoleXenoborg]
     raffle:
       settings: default
   - type: GhostTakeoverAvailable
@@ -212,6 +220,7 @@
     - Inorganic
     - Silicon
     - Hybrid
+    - MoffDemonInorganic
   # Tags
   - type: Tag
     tags:

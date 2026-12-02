@@ -1,11 +1,10 @@
 using Content.Client._Starlight.UserInterface;
-using Content.Client.Shuttles.UI;
+using Content.Shared._Starlight.Shuttles.BUIStates;
 using Content.Shared.Shuttles.BUIStates;
 using JetBrains.Annotations;
-using Robust.Client.GameObjects;
-using Robust.Client.UserInterface;
 using RadarConsoleWindow = Content.Client.Shuttles.UI.RadarConsoleWindow;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -13,7 +12,7 @@ using Robust.Shared.Player;
 namespace Content.Client.Shuttles.BUI;
 
 [UsedImplicitly]
-public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class RadarConsoleBoundUserInterface : BoundUserInterface
 {
     #region Starlight
     [Dependency] private ISharedPlayerManager _playerManager = default!;
@@ -26,6 +25,7 @@ public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
         IoCManager.InjectDependencies(this); // Starlight
     }
 
+    #region Starlight
     protected override void Open()
     {
         base.Open();
@@ -33,7 +33,6 @@ public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
         _window = this.CreatePopOutableWindow<RadarConsoleWindow>(EntMan); // Starlight: popout
         _window.RadarClicked += OnRadarClicked; // Starlight: go to location for AI
     }
-
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
@@ -41,6 +40,12 @@ public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
             return;
 
         _window?.UpdateState(cState.State, cState.DockingPortStates); // Starlight: +DockStates
+        if (cState.DockingPortStates is { DeliveryId: > 0 } dockingPortStates)
+        {
+            SendMessage(new DockingPortStatesAcknowledgedMessage(
+                dockingPortStates.Version,
+                dockingPortStates.DeliveryId));
+        }
     }
 
     // Starlight: close popout
@@ -50,14 +55,11 @@ public sealed class RadarConsoleBoundUserInterface : BoundUserInterface
 
         if (disposing)
         {
-            // Starlight - start
             if (_window != null)
                 _window.RadarClicked -= OnRadarClicked;
-            // Starlight - end
             _window?.DisposePopOut();
         }
     }
-    #region Starlight
     private void OnRadarClicked(EntityCoordinates coordinates)
     {
         var local = _playerManager.LocalEntity;

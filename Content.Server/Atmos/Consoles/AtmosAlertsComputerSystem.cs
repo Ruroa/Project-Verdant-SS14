@@ -10,6 +10,7 @@ using Content.Shared.Atmos.Monitor.Components;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Pinpointer;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Content.Server.Silicons.StationAi;
 using Robust.Server.GameObjects;
@@ -73,7 +74,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
             return;
         }
 
-        _stationAiSystem.TryWarpEyeToCoordinates(actor, coordinates);
+        _stationAiSystem.TryWarpEyeToCoordinates((actor, null), coordinates);
     }
     #endregion
 

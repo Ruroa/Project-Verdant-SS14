@@ -1,31 +1,31 @@
 - type: job
   id: SalvageSpecialist
   name: job-name-salvagespec
-  description: job-description-salvagespec
+  description: job-description-salvagespecSL
+  rules: job-rules-itg-aligned #Starlight
   playTimeTracker: JobSalvageSpecialist
   requirements:
   icon: "JobIconSalvageSpecialist" # Starlight - New distinct icon, Starlight end
   startingGear: SalvageSpecialistGear
-  supervisors: job-supervisors-qm
+  supervisors: job-supervisors-itg #starlight
   displayWeight: 4 # Starlight
   access:
-  - Cargo
   - Salvage
-  - Maintenance
   - External
+  - Maintenance
   - Shuttle # Starlight
-  extendedAccess:
-  - Mining # Starlight
-  - Mail # Starlight
   special:
   - !type:AddImplantSpecial
-    implants: [ MindShieldImplant ]
+    implants: [ ITGMindShieldImplant ] #starlight
+  - !type:AddComponentSpecial
+    components:
+      - type: NoObjectiveTarget #starlight
 
 - type: startingGear
   id: SalvageSpecialistGear
   equipment:
    # id: SalvagePDA #Starlight
-    ears: ClothingHeadsetCargo
+    ears: ClothingHeadsetSalvageLead #starlight
   #storage:
     #back:
     #- Stuff

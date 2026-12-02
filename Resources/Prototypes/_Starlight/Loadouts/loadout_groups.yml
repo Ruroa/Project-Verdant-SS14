@@ -53,7 +53,16 @@
   - ScarfPrideNonbinary
   - ScarfPrideRainbow
   - ScarfPrideTrans
+  - ScarfPridePlural
   - ScarfPrideLongBacon
+  - ScarfSolidRed
+  - ScarfSolidBlue
+  - ScarfSolidGreen
+  - ScarfSolidBlack
+  - ScarfSolidBrown
+  - ScarfSolidLightBlue
+  - ScarfSolidOrange
+  - ScarfSolidPurple
 
 - type: loadoutGroup
   id: Pins
@@ -150,17 +159,6 @@
   - FancyPen
 
 - type: loadoutGroup
-  id: AssistantGlasses
-  name: loadout-group-assistant-glasses
-  minLimit: 0
-  loadouts:
-  - Glasses
-  - GlassesJamjar
-  - GlassesJensen
-  - CheapSunnies
-  - AssistantNoirGlasses
-
-- type: loadoutGroup
   id: AssistantHead
   name: loadout-group-assistant-head
   minLimit: 0
@@ -185,6 +183,8 @@
   - CommonSatchel
   - CommonDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: RoboticistJumpsuit
@@ -200,6 +200,7 @@
   loadouts:
   - RoboticistLabCoat
   - RoboticistWintercoat
+  - RoboticistWintercoatAlt
 
 - type: loadoutGroup
   id: RoboticistHead
@@ -226,6 +227,7 @@
   loadouts:
   - RoboticistWeldingGoggles
   - RoboticistDiagnosticsHud
+  - RoboticistDiagnosticGoggles
 
 - type: loadoutGroup
   id: RoboticistBackpack
@@ -235,6 +237,16 @@
   - RoboticistSatchel
   - RoboticistDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
+
+- type: loadoutGroup
+  id: RoboticistNeck
+  name: loadout-group-roboticist-neck
+  minLimit: 0
+  loadouts:
+  - RoboticistScarf
+  - ScientistTie
 
 # IAA
 - type: loadoutGroup
@@ -266,6 +278,7 @@
   - NanoTrasenRepresentativeTophat
   - NanoTrasenRepresentativeEliteTophat
   - NanoTrasenRepresentativeCap
+  - NanoTrasenRepresentativeBeret
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeNeck
@@ -290,6 +303,7 @@
   name: loadout-group-nanotrasenrepresentative-eyewear
   loadouts:
   - NanoTrasenRepresentativeGlasses
+  - NanoTrasenRepresentativeGlassesPrescription
   - NanoTrasenRepresentativeHud
   - NanoTrasenRepresentativeMonocle
 
@@ -318,13 +332,16 @@
   minLimit: 0
   loadouts:
   - MagistrateHeadPwig
+  - MagistrateHeadBeret
 
 - type: loadoutGroup
   id: MagistrateEyewear
   name: loadout-group-magistrate-eyewear
   loadouts:
-  - MagistrateSecGlasses
-  - MagistrateSkillGlasses
+  - SecurityGlasses
+  - SecurityGlassesPrescription
+  - NanoTrasenRepresentativeGlasses
+  - NanoTrasenRepresentativeGlassesPrescription
 
 - type: loadoutGroup
   id: MagistrateNeck
@@ -342,6 +359,7 @@
   loadouts:
   - MagistrateWhiteGloves
   - MagistrateBlackGloves
+  - MagistratePaperworkGloves
 
 - type: loadoutGroup
   id: BlueShieldHead #Do not change ID (breaks System)"Project verdant"
@@ -360,6 +378,8 @@
   - TSFODuffel
   - TSFOSatchel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: BlueShieldJumpsuit #Do not change ID (breaks System)"Project verdant"
@@ -412,9 +432,10 @@
   defaultSelected: 1
   name: TSFO eyewear
   loadouts:
-  - TSFOglasses
-  - TSFOhud
-  - TSFOEyePatchHud
+  - BlueShieldGlasses
+  - BlueShieldGlassesPrescription
+  - BlueShieldHud
+  - BlueShieldEyePatchHud
 
 - type: loadoutGroup
   id: SecurityNonLethalWeapon
@@ -443,9 +464,12 @@
   defaultSelected: 1
   loadouts:
   - BlackShoes
+  - RoboticistWinterBoots
   - ScienceWinterBoots
   - Heels
   - LeatherShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: CaptainShoes
@@ -471,6 +495,8 @@
   - Heels
   - LaceupShoes
   - LeatherShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: MagistrateShoes
@@ -480,6 +506,8 @@
   loadouts:
   - LaceupShoes
   - Heels
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: NanotrasenRepresentativeShoes
@@ -490,6 +518,8 @@
   - LaceupShoes
   - Heels
   - LeatherShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: DetectiveShoes
@@ -518,6 +548,8 @@
   - LeatherShoes
   - Heels
   - LaceupShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: LawyerShoes
@@ -529,6 +561,8 @@
   - Heels
   - LeatherShoes
   - BlackShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: IAAShoes
@@ -540,6 +574,8 @@
   - Heels
   - LeatherShoes
   - BlackShoes
+  - AnkleBootsBlack
+  - AnkleBootsWhite
 
 - type: loadoutGroup
   id: BlueShieldShoes
@@ -596,6 +632,8 @@
   - SeniorCourierDuffel
   - MailTechnicianTrunkSenior
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: MailTechnicianOuterClothing
@@ -675,6 +713,36 @@
     - MiningSpecialistJumpskirt
 
 - type: loadoutGroup
+  id: MiningSpecialistOuterClothing
+  name: loadout-group-mining-specialist-outerclothing
+  loadouts:
+  - MiningSpecialistWintercoat
+
+- type: loadoutGroup
+  id: MiningSpecialistShoes
+  name: loadout-group-mining-specialist-shoes
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - BlackShoes
+  - WinterBoots
+  - WorkBoots
+
+- type: loadoutGroup
+  id: MiningSpecialistBackpack
+  name: loadout-group-mining-specialist-backpack
+  loadouts:
+  - CargoTechnicianBackpack
+  - CargoTechnicianSatchel
+  - CargoTechnicianDuffel
+  - CommonBackpack
+  - CommonSatchel
+  - CommonDuffel
+  - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
+
+- type: loadoutGroup
   id: MiningSpecialistPDA
   name: loadout-group-mining-id
   loadouts:
@@ -688,6 +756,28 @@
   loadouts:
     - SalvagePDA
     - VeteranSalvagePDA
+
+# Salvage Medic
+- type: loadoutGroup
+  id: SalvageMedicPDA
+  name: loadout-group-salvage-medic-id
+  loadouts:
+    - SalvageMedicPDA
+    - VeteranSalvageMedicPDA
+
+- type: loadoutGroup
+  id: SalvageMedicJumpsuit
+  name: loadout-group-salvage-medic-jumpsuit
+  loadouts:
+    - SalvageMedicJumpsuit
+    - SalvageMedicJumpskirt
+
+- type: loadoutGroup
+  id: SalvageMedicNeck
+  name: loadout-group-salvage-medic-mantle
+  loadouts:
+    - SalvageMedicMantle
+    - VeteranSalvageMedicMantle
 
 # Service
 # Mime
@@ -724,8 +814,8 @@
   - ServiceWorkerChefJumpsuit
   - ServiceWorkerChefJumpskirt
   - MaidOutfit
-  - JanitorMaidOutfit 
-  - JanitorMaidOutfitMini 
+  - JanitorMaidOutfit
+  - JanitorMaidOutfitMini
 
 # Performer
 - type: loadoutGroup
@@ -749,15 +839,6 @@
   - PerformerClownJumpskirt
   - PerformerMimeJumpsuit
   - PerformerMimeJumpskirt
-
-- type: loadoutGroup
-  id: PerformerJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieMusician
-  - LizardPlushieClown
-  - LizardPlushieMime
 
 # Musician
 - type: loadoutGroup
@@ -786,30 +867,66 @@
   - GreenBoxingGloves
   - YellowBoxingGloves
 
-- type: loadoutGroup
-  id: BoxerJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieBoxer
-
 # Reporter
 - type: loadoutGroup
-  id: ReporterHead
-  name: loadout-group-reporter-head
-  minLimit: 0
-  loadouts:
-  - ReporterHeadphonesJob
-  - ReporterHeadphonesGeneric
-  - ReporterHeadphonesHighEnd
-
-# Zookeeper
-- type: loadoutGroup
-  id: ZookeeperJobTrinkets
+  id: ReporterJobTrinkets
   name: loadout-group-jobtrinkets
   minLimit: 0
+  maxLimit: 2
   loadouts:
-  - LizardPlushieZookeeper
+  - DigiboardMassMedia
+  - HoloReporterPin
+
+# Assistant Manager
+- type: loadoutGroup
+  id: AssistantManagerHead
+  name: loadout-group-assistantmanager-head
+  minLimit: 0
+  loadouts:
+  - AssistantManagerHead
+  - AssistantManagerBeret
+
+- type: loadoutGroup
+  id: AssistantManagerJumpsuit
+  name: loadout-group-assistantmanager-jumpsuit
+  loadouts:
+  - AssistantManagerJumpsuit
+  - AssistantManagerJumpskirt
+
+- type: loadoutGroup
+  id: AssistantManagerBackpack
+  name: loadout-group-assistantmanager-backpack
+  loadouts:
+  - AssistantManagerBackpack
+  - AssistantManagerSatchel
+  - AssistantManagerDuffel
+
+- type: loadoutGroup
+  id: AssistantManagerGloves
+  name: loadout-group-assistantmanager-gloves
+  minLimit: 0
+  loadouts:
+  - AssistantManagerGloves
+  - AssistantManagerMittens
+
+- type: loadoutGroup
+  id: AssistantManagerOuterClothing
+  name: loadout-group-assistantmanager-outerclothing
+  minLimit: 0
+  loadouts:
+  - AssistantManagerWintercoat
+
+- type: loadoutGroup
+  id: AssistantManagerShoes
+  name: loadout-group-assistantmanager-shoes
+  minLimit: 0
+  defaultSelected: 1
+  loadouts:
+  - BlackShoes
+  - WhiteShoes
+  - BlueShoes
+  - BlueWinterBoots
+  - Heels
 
 # Assistant Manager
 - type: loadoutGroup
@@ -918,6 +1035,7 @@
     - ChemicalHud
     - ChemicalEyePatchHud
     - ChemicalJensens
+    - ChemicalJamjar
     - ChemicalGlassesPrescription
 
 - type: loadoutGroup
@@ -1042,6 +1160,57 @@
   - SecurityBomber
   - WindbreakerSecurity
 
+#GunnerySergeant
+- type: loadoutGroup
+  id: GunnerySergeantHead
+  name: loadout-group-gunnery-sergeant-head
+  loadouts:
+    - GunnerySergeantBeret
+    - GunnerySergeantDrillHat
+
+- type: loadoutGroup
+  id: GunnerySergeantJumpsuit
+  name: loadout-group-gunnery-sergeant-jumpsuit
+  loadouts:
+  - SecurityJumpsuit
+  - SecurityJumpskirt
+  - SecurityJumpsuitGrey
+  - SecurityJumpskirtGrey
+  - SeniorOfficerJumpsuit
+  - SeniorOfficerJumpskirt
+  - TrooperUniform
+  - SecurityJumpsuitBlue
+  - SecurityJumpskirtBlue # starlight start
+  - FormalOfficerJumpsuit
+  - FormalOfficerJumpskirt
+  - FormalSeniorOfficerJumpsuit
+  - FormalSeniorOfficerJumpskirt
+  - DeputyFormalJumpskirt
+  - DeputyFormalJumpsuit
+
+- type: loadoutGroup
+  id: GunnerySergeantOuterClothing
+  name: loadout-group-gunnery-sergeant-outerclothing
+  minLimit: 0 # starlight
+  defaultSelected: 1 # starlight
+  loadouts:
+  - ArmorVest
+  - ArmorVestSlim
+  - ArmorVestPlate
+  - ArmorVestStab
+  - ArmorVestHeatAbsorb
+  - SecurityOfficerWintercoat
+  - SecurityBomber #Starlight
+  - WindbreakerSecurity #Starlight
+
+- type: loadoutGroup
+  id: GunnerySergeantNeck
+  name: loadout-group-gunnery-sergeant-neck
+  minLimit: 0
+  loadouts:
+    - GunnerySergeantMantle
+    - GunnerySergeantCloak
+
 # Brighteye
 - type: loadoutGroup
   id: BrighteyeJumpsuit
@@ -1101,12 +1270,14 @@
   - LaceupShoes
   - Heels
   - LeatherShoes
+  - HighHeelBootsFilled
 
 - type: loadoutGroup
   id: NanotrasenCareerTrainerEyewear
   name: loadout-group-NanotrasenCareerTrainer-eyewear
   loadouts:
   - NanoTrasenRepresentativeGlasses
+  - NanoTrasenRepresentativeGlassesPrescription
   - NanoTrasenRepresentativeHud
 
 - type: loadoutGroup
@@ -1121,7 +1292,8 @@
   name: loadout-group-warden-neck
   minLimit: 0
   loadouts:
-  - ClothingNeckWarden
+  - ClothingNeckWardenCloak
+  - ClothingNeckWardenMantle
 
 - type: loadoutGroup
   id: SecurityGloves
@@ -1140,14 +1312,6 @@
   - ParamedicPDA
   - SeniorParamedicPDA
 
-
-- type: loadoutGroup
-  id: ResearchAssistantJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieResearchAssistant
-
 - type: loadoutGroup
   id: SalvageSpecialistJumpsuit
   name: loadout-group-salvage-specialist-jumpsuit
@@ -1158,51 +1322,28 @@
   - SalvageSpecialistJumpskirtFormal
 
 - type: loadoutGroup
-  id: LibrarianJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieLibrarian
-
-- type: loadoutGroup
-  id: ServiceWorkerJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieServiceWorker
-  - LizardPlushieBartender
-  - LizardPlushieBotanist
-  - LizardPlushieChef
-
-- type: loadoutGroup
-  id: AssistantJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieAssistant
-
-- type: loadoutGroup
   id: CaptainEyewear
   name: loadout-group-captain-eyewear
   loadouts:
   - CaptainGlasses
+  - CaptainGlassesPrescription
   - CaptainHud
-
-- type: loadoutGroup
-  id: CaptainJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  loadouts:
-  - LizardPlushieCaptain
 
 - type: loadoutGroup
   id: SecurityEyewear
   name: loadout-group-security-eyewear
   loadouts:
   - SecurityGlasses
+  - SecurityGlassesPrescription
   - SecurityHud
   - DetectiveNoirGlasses
-  - SecurityGlassesPrescription
+
+- type: loadoutGroup
+  id: DetectiveLethal
+  name: loadout-group-detective-lethal
+  loadouts:
+  - InspectorBelt
+  - ColdCaseBelt
 
 - type: loadoutGroup
   id: DetectiveLethal
@@ -1251,6 +1392,8 @@
   - CorpsmanSatchel
   - CorpsmanDuffel
   - LeatherSatchel
+  - StarBackpack
+  - StarSatchel
 
 - type: loadoutGroup
   id: BrigmedicOuterClothing
@@ -1270,10 +1413,8 @@
   loadouts:
   - BrigmedicGlasses
   - BrigmedicHud
+  - BrigmedicGlassesPrescription
   - BrigmedicEyePatchHud
-  - BrigmeicGlassesPrescription
-  - CorpsmanGlasses
-  - CorpsmanHud
 
 - type: loadoutGroup
   id: BrigmedicBelt
@@ -1283,9 +1424,20 @@
   - BrigmedicBelt
   - CorpsmanBelt
 
+# for paperwork related roles, Magi, IAA, and NTR
 - type: loadoutGroup
-  id: TechnicalAssistantJobTrinkets
-  name: loadout-group-jobtrinkets
+  id: PaperworkGloves
+  name: loadout-group-gloves-paperwork
+  defaultSelected: 1
+  loadouts:
+  - MagistrateWhiteGloves
+  - MagistrateBlackGloves
+  - HopGloves
+
+- type: loadoutGroup
+  id: BartenderEyewear
+  name: loadout-group-bartender-eyewear
   minLimit: 0
   loadouts:
-  - LizardPlushieTechnicalAssistant
+  - BartenderBeerSunglasses
+  - BartenderBeerEyepatch

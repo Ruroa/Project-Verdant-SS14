@@ -26,6 +26,7 @@ using Content.Shared._FarHorizons.Medical.ConditionalHealing;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared._Starlight.Medical.Body.Systems;
+using Content.Shared.Whitelist;
 
 namespace Content.Shared.Medical.Healing;
 
@@ -43,7 +44,7 @@ public sealed partial class HealingSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private ConditionalHealingSystem _conditionalHealing = default!; // Far Horizons
     [Dependency] private BlindableSystem _blindable = default!; // Far Horizons
-    [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // Starlight
 
     public override void Initialize()
     {
@@ -128,31 +129,24 @@ public sealed partial class HealingSystem : EntitySystem
             if (_stacks.GetCount((args.Used.Value, stackComp)) <= 0)
                 dontRepeat = true;
         }
-        // Starlight start
-        else if (healing.SolutionDrain && TryComp<SolutionContainerManagerComponent>(args.Used, out var solutionManager))
+        #region Starlight
+        else if (healing.SolutionDrain &&
+                    _solutionContainerSystem.TryGetSolution(args.Used.Value, "injector", out var solutionEntity, out var solution))
         {
-            Entity<SolutionComponent>? solutionEntity = null;
-            if (_solutionContainerSystem.ResolveSolution(args.Used.Value, "injector", ref solutionEntity, out var solution))
+            var reagentsToRemove = new List<(ReagentQuantity Reagent, FixedPoint2 Amount)>();
+            foreach(var reagent in solution.Contents)
             {
-                var reagentsToRemove = new List<(ReagentQuantity Reagent, FixedPoint2 Amount)>();
-                foreach(var reagent in solution.Contents)
-                {
-                    var drainReagent = healing.ReagentsToDrain.FirstOrDefault(drain => drain.Reagent == reagent.Reagent && reagent.Quantity >= drain.Quantity);
-                    if (solutionEntity != null && drainReagent != null)
-                        reagentsToRemove.Add((reagent, drainReagent.Quantity));
-                }
-
-                foreach (var (reagent, amount) in reagentsToRemove)
-                {
-                    if (solutionEntity != null)
-                        _solutionContainerSystem.RemoveReagent(solutionEntity.Value, reagent.Reagent, amount);
-                }
-
-                if (!solution.Contents.Any(sol => healing.ReagentsToDrain.Any(req => req.Reagent == sol.Reagent && sol.Quantity >= req.Quantity)))
-                    dontRepeat = true;
+                var drainReagent = healing.ReagentsToDrain.FirstOrDefault(drain => drain.Reagent == reagent.Reagent && reagent.Quantity >= drain.Quantity);
+                reagentsToRemove.Add((reagent, drainReagent.Quantity));
             }
+
+            foreach (var (reagent, amount) in reagentsToRemove)
+                _solutionContainerSystem.RemoveReagent(solutionEntity.Value, reagent.Reagent, amount);
+
+            if (!solution.Contents.Any(sol => healing.ReagentsToDrain.Any(req => req.Reagent == sol.Reagent && sol.Quantity >= req.Quantity)))
+                dontRepeat = true;
         }
-        // Starlight end
+        #endregion
         else
         {
             PredictedQueueDel(args.Used.Value);
@@ -188,12 +182,11 @@ public sealed partial class HealingSystem : EntitySystem
 
     private bool HasDamage(Entity<HealingComponent> healing, Entity<DamageableComponent> target)
     {
-        var damageableDict = target.Comp.Damage.DamageDict;
+        var damageableDict = _damageable.GetAllDamage(target.AsNullable()).DamageDict;
         var healingDict = healing.Comp.Damage.DamageDict;
         foreach (var type in healingDict)
         {
-            if ((damageableDict.TryGetValue(type.Key, out var damage) && damage > 0) ||
-                (type.Value < 0 && HasBodyPartDamage(target.Owner, type.Key)))
+            if (damageableDict.TryGetValue(type.Key, out var amount) && amount > 0)
             {
                 return true;
             }
@@ -309,11 +302,10 @@ public sealed partial class HealingSystem : EntitySystem
         if (TryComp<StackComponent>(healing, out var stack) && stack.Count < 1)
             return false;
 
-        // Starlight start
-        if (healing.Comp.SolutionDrain && TryComp<SolutionContainerManagerComponent>(healing.Owner, out var solutionManager))
+        #region Starlight
+        if (healing.Comp.SolutionDrain)
         {
-            Entity<SolutionComponent>? solutionEntity = null;
-            if (_solutionContainerSystem.ResolveSolution(healing.Owner, "injector", ref solutionEntity, out var solution))
+            if (_solutionContainerSystem.TryGetSolution(healing.Owner, "injector", out _, out var solution))
             {
                 if (!solution.Contents.Any(sol => healing.Comp.ReagentsToDrain.Any(req => req.Reagent == sol.Reagent && sol.Quantity >= req.Quantity)))
                 {
@@ -324,12 +316,21 @@ public sealed partial class HealingSystem : EntitySystem
             else
                 return false;
         }
-        // Starlight end
+        #endregion
         if (!HasDamage(healing, target!))
         {
             _popupSystem.PopupClient(Loc.GetString("medical-item-cant-use", ("item", healing.Owner)), healing, user);
             return false;
         }
+
+        // Starlight Start
+        // If we have a whitelist and are not on the whitelist OR we have a blacklist and are on the blacklist, cancel the doafter.
+        if ((healing.Comp.Whitelist != null && !_whitelist.IsValid(healing.Comp.Whitelist, target.Owner)) || (healing.Comp.Blacklist != null && _whitelist.IsValid(healing.Comp.Blacklist, target.Owner)))
+        {
+            _popupSystem.PopupClient(Loc.GetString("medical-item-whitelist-blacklist-failed", ("item", healing.Owner), ("target", Identity.Entity(target.Owner, EntityManager))), healing, user);
+            return false;
+        }
+        // Starlight End
 
         _audio.PlayPredicted(healing.Comp.HealingBeginSound, healing, user);
 
@@ -373,7 +374,7 @@ public sealed partial class HealingSystem : EntitySystem
         if (!_mobThresholdSystem.TryGetThresholdForState(ent, MobState.Critical, out var amount, ent.Comp2))
             return 1;
 
-        var percentDamage = (float)(ent.Comp1.TotalDamage / amount);
+        var percentDamage = (float)(_damageable.GetTotalDamage(ent) / amount);
         //basically make it scale from 1 to the multiplier.
 
         var output = percentDamage * (mod - 1) + 1;

@@ -39,9 +39,8 @@
     - Lagomorph # Starlight
     - NeoLagomorph # Starlight
     - Neocyte # Far Horizons + Starlight
-
-
-
+    - Experiment #🌟Starlight🌟
+    - Xeno #🌟Starlight🌟
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox
@@ -68,7 +67,6 @@
   storage:
     back:
     - BoxSurvivalNitrogen
-
 # Clown
 - type: loadout
   id: EmergencyOxygenClown
@@ -99,6 +97,7 @@
     - Human
     - Reptilian
     - Vulpkanin
+    - Xeno #Starlight
 
 - type: loadoutEffectGroup
   id: OxygenBreatherMimeMoth
@@ -294,7 +293,7 @@
   - !type:GroupLoadoutEffect
     proto: EffectSpeciesVox
   equipment:
-    mask: ClothingMaskBreath
+    mask: ClothingMaskGasHalf #Starlight
 
 - type: loadout
   id: LoadoutSpeciesBreathToolMedical

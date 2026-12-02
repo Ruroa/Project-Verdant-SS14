@@ -1,8 +1,8 @@
-# Neo-Eclipse NPC faction
-
+# Blackstar NPC Faction
 - type: npcFaction
   id: NeoEclipse
   hostile:
+  - BloodBound
   - NanoTrasen
   - NanoTrasenSilicon
   - PetsNT

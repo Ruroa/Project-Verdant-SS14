@@ -9,23 +9,17 @@
   - type: Edible
   - type: Extractable
     grindableSolutionName: organ
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrganNutriment
+    - SolutionOrganFoodMeat
   - type: FlavorProfile
     flavors:
       - people
   - type: Tag
     tags:
       - Meat
+
 
 
 - type: entity
@@ -72,6 +66,12 @@
   suffix: Neocyte
   description: A completely glowing organ commonly used for lying or self-expression. Sometimes both. #  Starlight, quotation marks removed
   components:
+  - type: OrganTongue
+    allowedEmotes: ['Chirp', 'Hisses', 'Squish', 'Bubble', 'Pop', 'Bubble', 'Pop', 'Purr', 'Growl', 'Trill', 'Scree', 'Call', 'Squawk', 'Bark', 'Snarl', 'Whine', 'Howl', 'Yip', 'Mew', 'Meow', 'Liss', 'Lurr', 'Rattle', "Marr", "Wurble", 'Chitter', 'Squeak', 'Click', 'Beep', 'Ping', 'Buzz', 'Buzz-Two', 'Chime', 'Honk', 'ThavenHum', 'ThavenGlub', 'Squee', 'Snort', 'Sneeze', 'LagomorphSnore']
+    sounds:
+      Male: NeoHumanMSounds
+      Female: NeoHumanFSounds
+      Unsexed: NeoHumanMSounds
   - type: Sprite
     state: tongue
   - type: OrganDamage
@@ -90,6 +90,12 @@
   suffix: Neocyte
   description: A completely glowing organ commonly used for lying or self-expression. Sometimes both. Now split in two. #  Starlight, quotation marks removed
   components:
+  - type: OrganTongue
+    allowedEmotes: ['Chirp', 'Hisses', 'Squish', 'Bubble', 'Pop', 'Bubble', 'Pop', 'Purr', 'Growl', 'Trill', 'Scree', 'Call', 'Squawk', 'Bark', 'Snarl', 'Whine', 'Howl', 'Yip', 'Mew', 'Meow', 'Liss', 'Lurr', 'Rattle', "Marr", "Wurble", 'Chitter', 'Squeak', 'Click', 'Beep', 'Ping', 'Buzz', 'Buzz-Two', 'Chime', 'Honk', 'ThavenHum', 'ThavenGlub', 'Squee', 'Snort', 'Sneeze', 'LagomorphSnore']
+    sounds:
+      Male: NeoHumanMSounds
+      Female: NeoHumanFSounds
+      Unsexed: NeoHumanMSounds
   - type: Sprite
     state: tongueforked
 
@@ -121,20 +127,11 @@
   - type: Metabolizer
     metabolizerTypes: [ Neocyte ]
     stages: [ Respiration ]
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      organ:
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 10
-      Lung:
-        maxVol: 100.0
-        canReact: false
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrganNutriment
+    - SolutionOrganFoodMeat
+    - SolutionOrganLung
   - type: OrganDamage
     damage:
       types:
@@ -143,6 +140,7 @@
         Bloodloss: 20
         Radiation: 30
 
+
 - type: entity
   id: OrganNeocyteHeart
   parent: [BaseNeocyteOrgan, BaseOrganHeart]
@@ -150,6 +148,10 @@
   suffix: Neocyte
   description: Doesn't actually need to beat, simply mimics the movement to provide comfort for the user.
   components:
+  - type: Tag
+    tags:
+    - Meat
+    - Heart
   - type: Sprite
     state: heart-on
   - type: Metabolizer
@@ -186,15 +188,10 @@
       tags:
       - RamChip
     isSpecialDigestibleExclusive: false
-  - type: SolutionContainerManager
+  - type: SolutionManager
     solutions:
-      stomach:
-        maxVol: 50
-      food:
-        maxVol: 5
-        reagents:
-        - ReagentId: UncookedAnimalProteins
-          Quantity: 5
+    - SolutionOrganFoodMeat
+    - SolutionOrganStomach50
   - type: OrganDamage
     damage:
       types:
@@ -203,6 +200,7 @@
         Bloodloss: 20
         Caustic: 20
         Radiation: 10
+
 
 - type: entity
   id: OrganNeocyteLiver
@@ -255,3 +253,25 @@
         Caustic: 20
         Radiation: 10
         Cold: 120
+
+- type: entity
+  id: OrganNeoFelionoidTongue
+  parent: OrganNeocyteTongue
+  suffix: Neo-Felionoid
+  components:
+  - type: OrganTongue
+    sounds:
+      Male: NeoFelionoidMSounds
+      Female: NeoFelionoidFSounds
+      Unsexed: NeoFelionoidMSounds
+
+- type: entity
+  id: OrganNeoVulpkaninTongue
+  parent: OrganNeocyteTongue
+  suffix: Neo-Vulpkanin
+  components:
+  - type: OrganTongue
+    sounds:
+      Male: NeoVulpkaninMSounds
+      Female: NeoVulpkaninFSounds
+      Unsexed: NeoVulpkaninMSounds

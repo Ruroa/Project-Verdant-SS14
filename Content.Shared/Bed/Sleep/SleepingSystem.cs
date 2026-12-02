@@ -26,6 +26,8 @@ using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
 using Content.Shared.Verbs;
 using Content.Shared.Zombies;
+using Content.Shared._Starlight.Sleepiness.Components;
+using Content.Shared._Starlight.Sleepiness.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -91,7 +93,14 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnBedSleepAction(Entity<ActionsContainerComponent> ent, ref SleepActionEvent args)
     {
-        TrySleeping(args.Performer);
+        // Starlight - start
+        if (HasComp<SleepingComponent>(args.Performer))
+            return;
+
+        EnsureComp<PlayerRequestedSleepComponent>(args.Performer);
+        if (!TrySleeping(args.Performer))
+            RemComp<PlayerRequestedSleepComponent>(args.Performer);
+        // Starlight - end
     }
 
     private void OnWakeAction(Entity<MobStateComponent> ent, ref WakeActionEvent args)
@@ -102,7 +111,14 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnSleepAction(Entity<MobStateComponent> ent, ref SleepActionEvent args)
     {
-        TrySleeping((ent, ent.Comp));
+        // Starlight - start
+        if (HasComp<SleepingComponent>(ent.Owner))
+            return;
+
+        EnsureComp<PlayerRequestedSleepComponent>(ent.Owner);
+        if (!TrySleeping((ent, ent.Comp)))
+            RemComp<PlayerRequestedSleepComponent>(ent.Owner);
+        // Starlight - end
     }
 
     private void OnRejuvenate(Entity<SleepingComponent> ent, ref RejuvenateEvent args)
@@ -138,8 +154,16 @@ public sealed partial class SleepingSystem : EntitySystem
             return;
         }
 
-        _stun.TryUnstun(ent.Owner);
-        _stun.TryStanding(ent.Owner);
+        // Starlight: State application already contains the authoritative stun/knockdown changes.
+        if (!_gameTiming.ApplyingState)
+        {
+            _stun.TryUnstun(ent.Owner);
+
+            // Starlight - start
+            if (!args.WasKnockedDownBeforeSleep)
+                _stun.TryStanding(ent.Owner);
+            // Starlight - end
+        }
         // Starlight edit Start
         if (!TerminatingOrDeleted(ent))
             RemCompDeferred<SpamEmitSoundComponent>(ent);
@@ -148,7 +172,17 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnCompInit(Entity<SleepingComponent> ent, ref ComponentInit args)
     {
-        var ev = new SleepStateChangedEvent(true);
+        // Starlight - start
+        if (!_gameTiming.ApplyingState)
+        {
+            ent.Comp.WasKnockedDownBeforeSleep = HasComp<KnockedDownComponent>(ent);
+            Dirty(ent.Owner, ent.Comp);
+        }
+        // Starlight - end
+
+        // Starlight - start
+        var ev = new SleepStateChangedEvent(true, ent.Comp.WasKnockedDownBeforeSleep);
+        // Starlight - end
         RaiseLocalEvent(ent, ref ev);
         _blindableSystem.UpdateIsBlind(ent.Owner);
         _actionsSystem.AddAction(ent, ref ent.Comp.WakeAction, WakeActionId, ent);
@@ -158,7 +192,9 @@ public sealed partial class SleepingSystem : EntitySystem
     {
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.WakeAction);
 
-        var ev = new SleepStateChangedEvent(false);
+        // Starlight - start
+        var ev = new SleepStateChangedEvent(false, ent.Comp.WasKnockedDownBeforeSleep);
+        // Starlight - end
         RaiseLocalEvent(ent, ref ev);
 
         _blindableSystem.UpdateIsBlind(ent.Owner);
@@ -178,8 +214,12 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnSeeAttempt(Entity<SleepingComponent> ent, ref CanSeeAttemptEvent args)
     {
-        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
-            args.Cancel();
+        // Starlight - start
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        args.Cancel();
+        // Starlight - end
     }
 
     private void OnPointAttempt(Entity<SleepingComponent> ent, ref PointAttemptEvent args)
@@ -242,7 +282,7 @@ public sealed partial class SleepingSystem : EntitySystem
     {
         args.Handled = true;
 
-        TryWakeWithCooldown((ent, ent.Comp), args.User);
+        TryWakeWithCooldown((ent, ent.Comp), args.User, TimeSpan.FromSeconds(1)); // Starlight
     }
 
     /// <summary>
@@ -254,8 +294,10 @@ public sealed partial class SleepingSystem : EntitySystem
         if (!args.DamageIncreased || args.DamageDelta == null || _gameTiming.ApplyingState)
             return;
 
-        if (args.DamageDelta.GetTotal() >= ent.Comp.WakeThreshold)
-            TryWaking((ent, ent.Comp));
+        // Starlight - wake power from damage
+        var damage = args.DamageDelta.GetTotal();
+        if (damage >= ent.Comp.WakeThreshold)
+            TryWaking((ent, ent.Comp), wakePower: TimeSpan.FromSeconds((float) damage / 3));
     }
 
     /// <summary>
@@ -312,7 +354,8 @@ public sealed partial class SleepingSystem : EntitySystem
     /// <summary>
     /// Tries to wake up <paramref name="ent"/>, with a cooldown between attempts to prevent spam.
     /// </summary>
-    public bool TryWakeWithCooldown(Entity<SleepingComponent?> ent, EntityUid? user = null)
+    /// <param name="wakePower">Optional sleepiness duration to remove from the target; defaults to 1 second.</param> // Starlight
+    public bool TryWakeWithCooldown(Entity<SleepingComponent?> ent, EntityUid? user = null, TimeSpan? wakePower = null) // Starlight
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -324,13 +367,16 @@ public sealed partial class SleepingSystem : EntitySystem
 
         ent.Comp.CooldownEnd = curTime + ent.Comp.Cooldown;
         Dirty(ent, ent.Comp);
-        return TryWaking(ent, user: user);
+        return TryWaking(ent, user: user, wakePower: wakePower);
     }
 
     /// <summary>
     /// Try to wake up <paramref name="ent"/>.
     /// </summary>
-    public bool TryWaking(Entity<SleepingComponent?> ent, bool force = false, EntityUid? user = null)
+    /// <param name="wakePower">Optional sleepiness duration to remove from the target; defaults to 1 second.</param> // Starlight
+    /// <param name="ignoreSsd">Whether to bypass the SSD wake restriction.</param> // Starlight
+    public bool TryWaking(Entity<SleepingComponent?> ent, bool force = false, EntityUid? user = null,
+        TimeSpan? wakePower = null, bool ignoreSsd = false) // Starlight
     {
         if (!Resolve(ent, ref ent.Comp, false))
             return false;
@@ -339,26 +385,60 @@ public sealed partial class SleepingSystem : EntitySystem
         {
             if (user != null)
             {
-                _audio.PlayPredicted(ent.Comp.WakeAttemptSound, ent, user);
-                _popupSystem.PopupClient(Loc.GetString("wake-other-failure", ("target", Identity.Entity(ent, EntityManager))), ent, user, PopupType.SmallCaution);
+                PlayWakeFailure(ent.Owner, ent.Comp, user);
             }
             return false;
         }
 
+        /// Starlight
+        /// Ensures that people who are SSD cannot be woken up by others.
+        if (!ignoreSsd && !force && user != null && TryComp(ent.Owner, out SSDIndicatorComponent? SSDComp) && SSDComp.IsSSD)
+        {
+            PlayWakeFailure(ent.Owner, ent.Comp, user);
+            return false;
+        }
+
+        var sleepinessWake = new SleepinessWakeAttemptEvent(ent.Owner, wakePower ?? TimeSpan.FromSeconds(1));
+        RaiseLocalEvent(ref sleepinessWake);
+        // Starlight: Do not let client prediction bypass the server-side Sleepiness decision.
+        if (sleepinessWake.Result == false)
+        {
+            PlayWakeFailure(ent.Owner, ent.Comp, user, authoritative: true);
+            return false;
+        }
+
+        // Starlight: The client has no authoritative Sleepiness result. Wait for the server instead of showing failure.
+        if (sleepinessWake.Result == null && _statusEffect.HasEffectComp<SleepinessStatusEffectComponent>(ent))
+            return false;
+
         if (user != null)
         {
             _audio.PlayPredicted(ent.Comp.WakeAttemptSound, ent, user);
-            _popupSystem.PopupClient(Loc.GetString("wake-other-success", ("target", Identity.Entity(ent, EntityManager))), ent, user);
+            var message = Loc.GetString("wake-other-success", ("target", Identity.Entity(ent, EntityManager)));
+            if (sleepinessWake.Result == true)
+                _popupSystem.PopupEntity(message, ent, user.Value);
+            else
+                _popupSystem.PopupClient(message, ent, user);
         }
-
-        /// Starlight
-        /// Ensures that people who are SSD cannot be woken up by others.
-        if (TryComp(ent.Owner, out SSDIndicatorComponent? SSDComp) && SSDComp.IsSSD)
-            return false;
 
         return RemComp<SleepingComponent>(ent);
     }
 
+    #region Starlight
+    private void PlayWakeFailure(EntityUid uid, SleepingComponent sleeping, EntityUid? user,
+        bool authoritative = false)
+    {
+        if (user == null)
+            return;
+
+        _audio.PlayPredicted(sleeping.WakeAttemptSound, uid, user);
+        var message = Loc.GetString("wake-other-failure", ("target", Identity.Entity(uid, EntityManager)));
+        if (authoritative)
+            _popupSystem.PopupEntity(message, uid, user.Value, PopupType.SmallCaution);
+        else
+            _popupSystem.PopupClient(message, uid, user, PopupType.SmallCaution);
+    }
+    #endregion
     /// <summary>
     /// Prevents the use of emote actions while sleeping
     /// </summary>
@@ -373,7 +453,6 @@ public sealed partial class SleepingSystem : EntitySystem
     }
 }
 
-
 public sealed partial class SleepActionEvent : InstantActionEvent;
 
 public sealed partial class WakeActionEvent : InstantActionEvent;
@@ -382,4 +461,4 @@ public sealed partial class WakeActionEvent : InstantActionEvent;
 /// Raised on an entity when they fall asleep or wake up.
 /// </summary>
 [ByRefEvent]
-public record struct SleepStateChangedEvent(bool FellAsleep);
+public record struct SleepStateChangedEvent(bool FellAsleep, bool WasKnockedDownBeforeSleep = false); // Starlight

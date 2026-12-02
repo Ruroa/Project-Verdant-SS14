@@ -18,7 +18,7 @@ public sealed partial class LungSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<LungComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<LungComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedSolutionContainerSystem)]);
         SubscribeLocalEvent<BreathToolComponent, GotEquippedEvent>(OnGotEquipped);
         SubscribeLocalEvent<BreathToolComponent, GotUnequippedEvent>(OnGotUnequipped);
     }
@@ -42,29 +42,28 @@ public sealed partial class LungSystem : EntitySystem
         }
     }
 
-    private void OnComponentInit(Entity<LungComponent> entity, ref ComponentInit args)
+    private void OnMapInit(Entity<LungComponent> entity, ref MapInitEvent args)
     {
-        if (_solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out var solution))
-        {
-            solution.MaxVolume = 100.0f;
-            solution.CanReact = false; // No dexalin lungs
-        }
+        _solutionContainerSystem.EnsureSolution(entity.Owner, entity.Comp.SolutionName, out var solution);
+
+        solution.Comp.Solution.MaxVolume = 100.0f;
+        solution.Comp.Solution.CanReact = false; // No dexalin lungs
     }
 
     // TODO: JUST METABOLIZE GASES DIRECTLY DON'T CONVERT TO REAGENTS!!! (Needs Metabolism refactor :B)
-    public void GasToReagent(EntityUid uid, LungComponent lung)
+    public void GasToReagent(EntityUid uid, LungComponent lung, float multiplier = 1f)
     {
         if (!_solutionContainerSystem.ResolveSolution(uid, lung.SolutionName, ref lung.Solution, out var solution))
             return;
 
-        GasToReagent(lung.Air, solution);
+        GasToReagent(lung.Air, solution, multiplier);
         _solutionContainerSystem.UpdateChemicals(lung.Solution.Value);
     }
 
     /* This should really be moved to somewhere in the atmos system and modernized,
      so that other systems, like CondenserSystem, can use it.
      */
-    private void GasToReagent(GasMixture gas, Solution solution)
+    private void GasToReagent(GasMixture gas, Solution solution, float multiplier)
     {
         foreach (var gasId in Enum.GetValues<Gas>())
         {
@@ -77,15 +76,15 @@ public sealed partial class LungSystem : EntitySystem
             if (reagent is null)
                 continue;
 
-            var amount = moles * Atmospherics.BreathMolesToReagentMultiplier;
+            var amount = moles * Atmospherics.BreathMolesToReagentMultiplier * multiplier;
             solution.AddReagent(reagent, amount);
         }
     }
 
-    public Solution GasToReagent(GasMixture gas)
+    public Solution GasToReagent(GasMixture gas, float multiplier = 1f)
     {
         var solution = new Solution();
-        GasToReagent(gas, solution);
+        GasToReagent(gas, solution, multiplier);
         return solution;
     }
 }

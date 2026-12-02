@@ -21,6 +21,11 @@
   equipment:
     gloves: ClothingHandsGlovesColorBlack
 
+- type: loadout
+  id: MagistratePaperworkGloves
+  equipment:
+    gloves: ClothingHandsGlovesHop
+
 #Outerwear
 - type: loadout
   id: MagistrateRobes
@@ -38,13 +43,7 @@
   equipment:
     head: ClothingHeadHatPwig
 
-#Eyewear
 - type: loadout
-  id: MagistrateSecGlasses
+  id: MagistrateHeadBeret
   equipment:
-    eyes: ClothingEyesGlassesSecurity
-
-- type: loadout
-  id: MagistrateSkillGlasses
-  equipment:
-    eyes: ClothingEyesSunGlassesHudSkill
+    head: ClothingHeadHatBeretMagistrate

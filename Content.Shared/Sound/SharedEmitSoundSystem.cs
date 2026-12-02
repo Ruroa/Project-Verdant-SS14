@@ -1,4 +1,5 @@
 using Content.Shared.Audio;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -19,8 +20,9 @@ using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Random;
-using Robust.Shared.Player; // Starlight
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Content.Shared._Starlight.Sound;
 
 namespace Content.Shared.Sound;
 
@@ -128,6 +130,9 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
 
     private void OnEmitSoundOnPickup(EntityUid uid, EmitSoundOnPickupComponent component, GotEquippedHandEvent args)
     {
+        if (HasComp<SilentPickupComponent>(uid)) // Starlight: quiet pickups, borg modules
+            return;
+
         TryEmitSound(uid, component, args.User);
     }
 
@@ -157,6 +162,9 @@ public abstract partial class SharedEmitSoundSystem : EntitySystem
             return;
         }
         #endregion Starlight
+        if (predict) // Starlight
+            user = EntityManager.GetPredictedAudioUser(user); // Starlight
+
         if (component.Positional)
         {
             var coords = Transform(uid).Coordinates;

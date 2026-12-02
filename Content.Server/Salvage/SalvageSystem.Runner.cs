@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Server.Salvage.Expeditions;
-using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Shared.Chat;
 using Content.Shared.Humanoid;
@@ -13,8 +12,6 @@ using Content.Shared.Station.Components;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Content.Server.NPC.HTN;
-using Content.Server._PV.OrbitalAccessPoint;
-using Content.Shared._Starlight.Shuttles.Components;
 
 namespace Content.Server.Salvage;
 
@@ -32,6 +29,7 @@ public sealed partial class SalvageSystem
         SubscribeLocalEvent<FTLStartedEvent>(OnFTLStarted);
         SubscribeLocalEvent<FTLCompletedEvent>(OnFTLCompleted);
         SubscribeLocalEvent<ConsoleFTLAttemptEvent>(OnConsoleFTLAttempt);
+        InitializeSurfaceReturn(); // Starlight
     }
 
     private void OnConsoleFTLAttempt(ref ConsoleFTLAttemptEvent ev)
@@ -95,6 +93,14 @@ public sealed partial class SalvageSystem
         {
             return;
         }
+
+        // Starlight - start
+        if (!PlaceSalvageShuttleAtClearLanding(ev.ShuttleUid, ev.MapUid))
+        {
+            _shuttle.CancelFTL(ev.ShuttleUid);
+            return;
+        }
+        // Starlight - end
 
         // Only one shuttle can occupy an expedition.
         dest.Enabled = false;
@@ -188,33 +194,15 @@ public sealed partial class SalvageSystem
                 ftlTime = MathF.Min(ftlTime, _shuttle.DefaultStartupTime);
                 EntityUid? returnGrid = null;
 
-                // Stations with an orbital access point return salvage shuttles there
-                // instead of to the planet-side station grid.
-                if (TryComp(comp.Station, out OrbitalAccessPointComponent? accessPoint) &&
-                    accessPoint.AccessGrid is { } orbitalGrid && Exists(orbitalGrid))
+                // Starlight - start
+                while (shuttleQuery.MoveNext(out var shuttleUid, out var shuttle, out var shuttleXform))
                 {
-                    returnGrid = orbitalGrid;
-                }
-                else if (TryComp<StationDataComponent>(comp.Station, out var data))
-                {
-                    foreach (var member in data.Grids)
-                    {
-                        returnGrid = member;
-                        break;
-                    }
-                }
+                    if (shuttleXform.MapUid != uid || HasComp<FTLComponent>(shuttleUid))
+                        continue;
 
-                if (returnGrid is { } targetGrid)
-                {
-                    var shuttleQuery = AllEntityQuery<ShuttleComponent, TransformComponent>();
-                    while (shuttleQuery.MoveNext(out var shuttleUid, out var shuttle, out var shuttleXform))
-                    {
-                        if (shuttleXform.MapUid != uid || HasComp<FTLComponent>(shuttleUid))
-                            continue;
-
-                        _shuttle.FTLToDock(shuttleUid, shuttle, targetGrid, ftlTime);
-                    }
+                    ReturnShuttleToStation(shuttleUid, shuttle, comp.Station, ftlTime);
                 }
+                // Starlight - end
             }
 
             if (remaining < TimeSpan.Zero)

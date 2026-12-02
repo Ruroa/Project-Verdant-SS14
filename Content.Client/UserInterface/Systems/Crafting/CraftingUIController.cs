@@ -1,6 +1,5 @@
 using Content.Client.Construction.UI;
 using Content.Client.Gameplay;
-using Content.Client.UserInterface.Controls;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
@@ -9,7 +8,7 @@ using Robust.Shared.Utility;
 namespace Content.Client.UserInterface.Systems.Crafting;
 
 [UsedImplicitly]
-public sealed class CraftingUIController : UIController, IOnStateChanged<GameplayState>
+public sealed partial class CraftingUIController : UIController, IOnStateChanged<GameplayState> // Starlight
 {
     private ConstructionMenuPresenter? _presenter;
     private Controls.MenuButton? CraftingButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.CraftingButton;

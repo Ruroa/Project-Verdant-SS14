@@ -38,7 +38,7 @@ public sealed partial class DebrisFeaturePlacerControllerComponent : Component
     /// <summary>
     ///     The noise channel to use as a density controller.
     /// </summary>
-    [DataField(customTypeSerializer: typeof(ProtoId<NoiseChannelPrototype>))]
+    [DataField("densityNoiseChannel", customTypeSerializer: typeof(ProtoId<NoiseChannelPrototype>))]
     public string DensityNoiseChannel { get; private set; } = default!;
 }
 

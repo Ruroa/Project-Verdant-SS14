@@ -1,5 +1,7 @@
+using Content.Server._Starlight.Achievement;
 using Content.Server.Actions;
 using Content.Server.Chat.Systems;
+using Content.Shared._Starlight.Achievement;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Humanoid;
@@ -10,7 +12,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 #region starlight
-using Content.Shared.Emoting;
+
 using Robust.Shared.Timing;
 #endregion Starlight
 
@@ -23,7 +25,6 @@ public sealed partial class VocalSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private ActionsSystem _actions = default!;
-    [Dependency] private IGameTiming _gameTiming = default!; //Starlight-edit
 
     public override void Initialize()
     {
@@ -115,7 +116,7 @@ public sealed partial class VocalSystem : EntitySystem
     {
         if (args.Handled)
             return;
-
+        _achievement.AddProgressAndCheck(uid, AchievementProgressKeys.ScreamCounter); // Starlight-edit
         _chat.TryEmoteWithChat(uid, component.ScreamId);
         args.Handled = true;
     }

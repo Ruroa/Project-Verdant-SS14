@@ -38,7 +38,10 @@ namespace Content.Client.Mapping;
 
 public sealed partial class MappingState : GameplayStateBase
 {
+    #if !FULL_RELEASE
     [Dependency] private IClientAdminManager _admin = default!;
+    #endif
+
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IEntityNetworkManager _entityNetwork = default!;
     [Dependency] private IInputManager _input = default!;
@@ -779,12 +782,13 @@ public sealed partial class MappingState : GameplayStateBase
     {
 #if FULL_RELEASE
         return false;
-#endif
+#else
         if (!_admin.IsAdmin(true) || !_admin.HasFlag(AdminFlags.Host))
             return false;
 
         SaveMap();
         return true;
+#endif
     }
 
     private bool HandleEnablePick(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
@@ -827,7 +831,8 @@ public sealed partial class MappingState : GameplayStateBase
                 ? _gridTargeting.TryGetStationGridTile(coords, out _, out tileRef)
                 : TryGetTileAt(coords, out tileRef);
 
-            if (foundTile &&
+            if (_map.TryFindGridAt(mapPos, out var gridUid, out var grid) &&
+                _entityManager.System<SharedMapSystem>().TryGetTileRef(gridUid, grid, coords, out var tileRef) &&
                 _allPrototypesDict.TryGetValue(_entityManager.System<TurfSystem>().GetContentTileDefinition(tileRef), out button))
             {
                 OnSelected(button);

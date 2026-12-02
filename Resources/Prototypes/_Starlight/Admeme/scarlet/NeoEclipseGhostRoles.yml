@@ -8,7 +8,7 @@
   suffix: Admeme
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
     state: icon
   - type: RandomMetadata
     nameSegments:
@@ -23,7 +23,7 @@
   suffix: Admeme
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
     state: icon
   - type: RandomMetadata
     nameSegments:
@@ -38,7 +38,7 @@
   suffix: Admeme
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
     state: icon
   - type: RandomMetadata
     nameSegments:
@@ -53,7 +53,7 @@
   suffix: Admeme
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
     state: icon
   - type: RandomHumanoidSpawner
     settings: NeoEclipseInitiateSettings
@@ -154,13 +154,13 @@
 - type: startingGear
   id: NeoEclipseAgentGear
   equipment:
-    head: ClothingHeadHelmetNeoEclipse
-    mask: ClothingMaskGasSwat
-    outerClothing: ClothingOuterCombatSuitNeoEclipse
-    jumpsuit: ClothingUniformJumpsuitColorBlack
+    head: ClothingHeadHelmetBlackstarAssault
+    mask: ClothingMaskGasBlackstarAssault
+    outerClothing: ClothingOuterArmorBlackstarAssault
+    jumpsuit: ClothingUniformJumpsuitBlackstarAssault
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesBootsJackFilled
-    back: ClothingBackpackSatchel
+    back: ClothingBackpackRadioBlackstar
     belt: ClothingBeltMilitaryWebbing
     id: NeoEclipseAgentPDA
     ears: ClothingHeadsetAltNeoEclipse
@@ -288,9 +288,9 @@
 - type: startingGear
   id: NeoEclipseOperativeGear
   equipment:
-    head: ClothingHeadHelmetNeoEclipse
+    head: ClothingHeadHelmetBlackstarAssault
     mask: ClothingMaskNeckGaiter
-    outerClothing: ClothingOuterCombatSuitNeoEclipse
+    outerClothing: ClothingOuterArmorBlackstarAssault
     jumpsuit: ClothingUniformJumpsuitColorBlack
     gloves: ClothingHandsGlovesCombat
     shoes: ClothingShoesBootsJackFilled

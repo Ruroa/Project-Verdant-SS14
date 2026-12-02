@@ -2,10 +2,6 @@ using Content.Shared.Dataset;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Preferences.Loadouts;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
-#region Starlight
-using Content.Shared.Humanoid;
-#endregion
 
 namespace Content.Shared.Humanoid.Prototypes;
 
@@ -218,15 +214,6 @@ public sealed partial class SpeciesPrototype : IPrototype
     // Far Horizons species loadout
     [DataField]
     public ProtoId<RoleLoadoutPrototype>? Loadout = null;
-
-    #region Starlight
-    /// <summary>
-    /// Migration information for character profiles saved using an older species ID.
-    /// </summary>
-    [DataField]
-    public SpeciesProfileMigration? ProfileMigration { get; private set; }
-    #endregion
-
 }
 
 public enum SpeciesNaming : byte
@@ -236,7 +223,9 @@ public enum SpeciesNaming : byte
     FirstDashFirst,
     TheFirstofLast,
     PrefixSuffix, // Starlight
-    LastFirst,        // Starlight Rodentia
+    LastFirst,    // Starlight Rodentia
+    IdFirst,       // Starlight Sawnians
+    Serial,        // Starlight Xenos
 }
 
 #region Starlight

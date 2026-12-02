@@ -18,6 +18,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.Tiles;
@@ -38,6 +39,8 @@ public sealed partial class FloorTileSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private TurfSystem _turf = default!;
 
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+
     private static readonly Vector2 CheckRange = new(1f, 1f);
     private static readonly ProtoId<ContentTileDefinition> LatticeTile = "Lattice";
     private static readonly Vector2i[] LatticeSupportOffsets =
@@ -47,6 +50,7 @@ public sealed partial class FloorTileSystem : EntitySystem
         new(0, 1),
         new(0, -1),
     ];
+
 
     /// <summary>
     ///     A recycled hashset used to check for walls when trying to place tiles on turfs.
@@ -93,9 +97,6 @@ public sealed partial class FloorTileSystem : EntitySystem
         if (locationMap.MapId == MapId.Nullspace)
             return;
 
-        var physicQuery = GetEntityQuery<PhysicsComponent>();
-        var transformQuery = GetEntityQuery<TransformComponent>();
-
         var map = _transform.ToMapCoordinates(location);
 
         // Disallow placement close to grids.
@@ -103,10 +104,9 @@ public sealed partial class FloorTileSystem : EntitySystem
         // While you may already have a tile close you want to replace when we get half-tiles that may also be finnicky
         // so we're just gon with this for now.
         const bool inRange = true;
-        var mapRoot = _map.GetMapOrInvalid(map.MapId);
-        var state = (inRange, location.EntityId, mapRoot, latticePlacement);
+        var state = (inRange, location.EntityId);
         _map.FindGridsIntersecting(map.MapId, new Box2(map.Position - CheckRange, map.Position + CheckRange), ref state,
-            static (EntityUid entityUid, MapGridComponent grid, ref (bool weh, EntityUid EntityId, EntityUid MapRoot, bool IgnoreMapRoot) tuple) =>
+            static (EntityUid entityUid, MapGridComponent grid, ref (bool weh, EntityUid EntityId) tuple) =>
             {
                 if (tuple.IgnoreMapRoot && entityUid == tuple.MapRoot)
                     return true;
@@ -126,7 +126,7 @@ public sealed partial class FloorTileSystem : EntitySystem
             return;
         }
 
-        var userPos = _transform.ToMapCoordinates(transformQuery.GetComponent(args.User).Coordinates).Position;
+        var userPos = _transform.ToMapCoordinates(Transform(args.User).Coordinates).Position;
         var dir = userPos - map.Position;
         var canAccessCenter = false;
         if (dir.LengthSquared() > 0.01)
@@ -144,7 +144,7 @@ public sealed partial class FloorTileSystem : EntitySystem
             _lookup.GetEntitiesInTile(tileRef.Value, _turfCheck);
             foreach (var ent in _turfCheck)
             {
-                if (physicQuery.TryGetComponent(ent, out var phys) &&
+                if (_physicsQuery.TryGetComponent(ent, out var phys) &&
                     phys.BodyType == BodyType.Static &&
                     phys.Hard &&
                     (phys.CollisionLayer & (int)CollisionGroup.Impassable) != 0)
@@ -206,60 +206,6 @@ public sealed partial class FloorTileSystem : EntitySystem
         return tileDef.BaseTurf == baseTurf;
     }
 
-    private bool TryGetLayerOneCoordinates(EntityCoordinates coordinates, out EntityCoordinates layerOneCoordinates)
-    {
-        layerOneCoordinates = default;
-        var mapCoordinates = _transform.ToMapCoordinates(coordinates);
-        var mapUid = _map.GetMapOrInvalid(mapCoordinates.MapId);
-        EntityCoordinates? fallback = null;
-
-        foreach (var grid in _map.GetAllGrids(mapCoordinates.MapId))
-        {
-            if (grid.Owner == mapUid)
-                continue;
-
-            var localPosition = _map.WorldToLocal(grid.Owner, grid.Comp, mapCoordinates.Position);
-            var bounds = grid.Comp.LocalAABB;
-            var padding = grid.Comp.TileSize;
-            if (localPosition.X < bounds.Left - padding || localPosition.X > bounds.Right + padding ||
-                localPosition.Y < bounds.Bottom - padding || localPosition.Y > bounds.Top + padding)
-                continue;
-
-            var candidate = new EntityCoordinates(grid.Owner, localPosition);
-            if (HasComp<StationMemberComponent>(grid.Owner))
-            {
-                layerOneCoordinates = candidate;
-                return true;
-            }
-
-            fallback ??= candidate;
-        }
-
-        if (fallback is not { } fallbackCoordinates)
-            return false;
-
-        layerOneCoordinates = fallbackCoordinates;
-        return true;
-    }
-
-    private bool HasLayerOneSupport(EntityCoordinates coordinates)
-    {
-        if (!TryComp<MapGridComponent>(coordinates.EntityId, out var grid))
-            return false;
-
-        var gridIndices = _map.TileIndicesFor(coordinates.EntityId, grid, coordinates);
-        foreach (var offset in LatticeSupportOffsets)
-        {
-            if (_map.TryGetTileRef(coordinates.EntityId, grid, gridIndices + offset, out var tile) &&
-                !tile.Tile.IsEmpty)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private bool CanPlaceOn(ContentTileDefinition tileDef, ProtoId<ContentTileDefinition> currentTurfId)
     {
         //Check exact BaseTurf match
@@ -278,8 +224,9 @@ public sealed partial class FloorTileSystem : EntitySystem
     {
         _adminLogger.Add(LogType.Tile, LogImpact.Low, $"{ToPrettyString(user):actor} placed tile {_tileDefinitionManager[tileId].Name} at {ToPrettyString(gridUid)} {location}");
 
-        var tileDef = (ContentTileDefinition) _tileDefinitionManager[tileId];
-        var random = new System.Random((int)_timing.CurTick.Value);
+        var tileDef = (ContentTileDefinition)_tileDefinitionManager[tileId];
+        var random = new RobustRandom();
+        random.SetSeed((int)_timing.CurTick.Value);
         var variant = _tile.PickVariant(tileDef, random);
 
         var tileRef = _map.GetTileRef(gridUid, mapGrid, location.Offset(new Vector2(offset, offset)));

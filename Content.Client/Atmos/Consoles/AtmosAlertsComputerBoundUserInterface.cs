@@ -1,12 +1,13 @@
 using Content.Shared.Atmos.Components;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 
 namespace Content.Client.Atmos.Consoles;
 
-public sealed class AtmosAlertsComputerBoundUserInterface : BoundUserInterface
+public sealed partial class AtmosAlertsComputerBoundUserInterface : BoundUserInterface
 {
     #region Starlight
     [Dependency] private ISharedPlayerManager _playerManager = default!;

@@ -28,6 +28,7 @@ namespace Content.Client.HealthAnalyzer.UI;
 [GenerateTypedNameReferences]
 public sealed partial class HealthAnalyzerControl : BoxContainer
 {
+    /* Starlight - replaced health analyzer with custom one
     private readonly IEntityManager _entityManager;
     private readonly SpriteSystem _spriteSystem;
     private readonly IPrototypeManager _prototypes;
@@ -40,10 +41,6 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
     // Starlight-start: Printable health reports.
     public event Action? PrintReportPressed;
 
-    public void SetPrintReportVisible(bool visible)
-    {
-        PrintReportButton.Visible = visible;
-    }
     // Starlight-end
 
     public HealthAnalyzerControl()
@@ -70,10 +67,16 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             || !_entityManager.TryGetComponent<DamageableComponent>(target, out var damageable))
         {
             NoPatientDataText.Visible = true;
+            // Starlight begin - hide chemicals section on invalid target
+            ChemicalsDivider.Visible = false;
+            ChemicalsContainer.Visible = false;
+            // Starlight end
             return;
         }
 
         NoPatientDataText.Visible = false;
+
+        PrintReportButton.Visible = (state.EnablePrint ?? true); // Starlight-edit: Printable health reports.
         PrintReportButton.Disabled = !PrintReportButton.Visible || !(state.ScanMode ?? false) || !(state.CanPrint ?? false); // Starlight-edit: Printable health reports.
         // Scan Mode
 
@@ -181,22 +184,12 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             });
 
         // Damage Groups
-        /* Starlight begin - old damage group sorting by highest damage
-        var damageSortedGroups =
-            damageable.DamagePerGroup.OrderByDescending(damage => damage.Value)
-                .ToDictionary(x => x.Key, x => x.Value);
-         Starlight end */
-        _wholeBodyDamagePerType.Clear();
-        foreach (var (type, amount) in damageable.Damage.DamageDict)
-            _wholeBodyDamagePerType[type] = amount;
-
-        _limbDamagePerType.Clear();
-        if (state.LimbDamageByType != null)
-        {
-            foreach (var limbDamageType in state.LimbDamageByType)
-                _limbDamagePerType.Add(limbDamageType);
-        }
-
+        // Starlight begin - old damage group sorting by highest damage
+        //var damageSortedGroups =
+        //    damageable.DamagePerGroup.OrderByDescending(damage => damage.Value)
+        //        .ToDictionary(x => x.Key, x => x.Value);
+        // Starlight end
+        var damagePerType = damageable.Damage.DamageDict;
         //Starlight begin - Sort damage groups in a fixed order and add metabolizing section
         var sortedGroups = damageable.DamagePerGroup
             .OrderBy(g => HealthAnalyzerFormatting.GetDamageGroupSortKey(g.Key))
@@ -205,7 +198,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         _damageGroupIds.Clear();
         _damageGroupIds.AddRange(sortedGroups.Keys);
 
-        DrawMetabolizingChemicals(state.MetabolizingReagents); // Metabolizing Chemicals Section
+        DrawChemicals(state.Chemicals);
         // Starlight end
         DrawDiagnosticGroups();
     }
@@ -258,7 +251,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         _ => "limb-damage-target-random",
     };
     // Starlight-start: Draw Damage Groups in a two column grid in their own boxes.
-    private void DrawDiagnosticGroups()
+    private void DrawDiagnosticGroups(
+        Dictionary<string, FixedPoint2> groups,
+        IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damageDict)
     {
         GroupsContainer.RemoveAllChildren();
 
@@ -367,47 +362,34 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         }
     }
 
-    private static string? GetLimbPartName(LimbTarget target) => target switch
-    {
-        LimbTarget.Head => "Head",
-        LimbTarget.Torso => "Torso",
-        LimbTarget.LeftArm => "Left Arm",
-        LimbTarget.RightArm => "Right Arm",
-        LimbTarget.LeftHand => "Left Hand",
-        LimbTarget.RightHand => "Right Hand",
-        LimbTarget.LeftLeg => "Left Leg",
-        LimbTarget.RightLeg => "Right Leg",
-        LimbTarget.LeftFoot => "Left Foot",
-        LimbTarget.RightFoot => "Right Foot",
-        _ => null,
-    };
-
-    // Metabolizing chemicals display
-    private void DrawMetabolizingChemicals(List<(string ReagentId, FixedPoint2 Quantity)>? reagents)
+    #region Starlight begin
+    private void DrawChemicals(List<(string ReagentId, FixedPoint2 Quantity, FixedPoint2 StomachQuantity)>? chemicals)
     {
         ChemicalsContainer.RemoveAllChildren();
 
-        var hasChemicals = reagents != null && reagents.Count > 0;
+        var hasChemicals = chemicals != null && chemicals.Count > 0;
 
-        ChemicalsDivider.Visible = hasChemicals;
-        ChemicalsContainer.Visible = hasChemicals;
-
-        if (!hasChemicals || reagents == null)
+        if (!hasChemicals || chemicals == null)
+        {
+            ChemicalsDivider.Visible = false;
+            ChemicalsContainer.Visible = false;
             return;
+        }
 
-        // Sort by quantity descending
-        var sortedReagents = reagents.OrderByDescending(r => r.Quantity).ToList();
+        ChemicalsDivider.Visible = true;
+        ChemicalsContainer.Visible = true;
+
+        var sortedReagents = chemicals.OrderByDescending(r => r.Quantity + r.StomachQuantity).ToList();
 
         foreach (var reagent in sortedReagents)
         {
-            var reagentName = reagent.ReagentId;
+            var reagentName = Loc.GetString("health-analyzer-window-entity-unknown-text");
             var reagentColor = Color.White;
 
             if (_prototypes.TryIndex<ReagentPrototype>(reagent.ReagentId, out var reagentProto))
             {
                 reagentName = reagentProto.LocalizedName;
                 reagentColor = reagentProto.SubstanceColor;
-
             }
 
             var rowContainer = new BoxContainer
@@ -432,11 +414,28 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 HorizontalAlignment = HAlignment.Left,
             };
 
-            var quantityLabel = new Label
+            var quantityLabel = new RichTextLabel
             {
-                Text = $"{reagent.Quantity}u",
                 HorizontalAlignment = HAlignment.Right,
             };
+
+            var msg = new FormattedMessage();
+            if (reagent.StomachQuantity > FixedPoint2.Zero && reagent.Quantity > FixedPoint2.Zero)
+            {
+                var formatted = Loc.GetString("health-analyzer-window-quantity-both", ("stomach", reagent.StomachQuantity), ("blood", reagent.Quantity));
+                msg.AddMessage(FormattedMessage.FromMarkupOrThrow(formatted));
+            }
+            else if (reagent.StomachQuantity > FixedPoint2.Zero)
+            {
+                var formatted = Loc.GetString("health-analyzer-window-quantity-stomach", ("stomach", reagent.StomachQuantity));
+                msg.AddMessage(FormattedMessage.FromMarkupOrThrow(formatted));
+            }
+            else if (reagent.Quantity > FixedPoint2.Zero)
+            {
+                var formatted = Loc.GetString("health-analyzer-window-quantity-blood", ("blood", reagent.Quantity));
+                msg.AddMessage(FormattedMessage.FromMarkupOrThrow(formatted));
+            }
+            quantityLabel.SetMessage(msg);
 
             rowContainer.AddChild(colorBar);
             rowContainer.AddChild(nameLabel);
@@ -444,10 +443,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             ChemicalsContainer.AddChild(rowContainer);
         }
     }
-    // Starlight end
     private Texture GetTexture(string texture)
     {
-        var rsiPath = new ResPath("/Textures/_Starlight/Objects/Devices/health_analyzer.rsi"); // Starlight - new rsi for new icons :)
+        var rsiPath = new ResPath("/Textures/_Starlight/Objects/Devices/health_analyzer.rsi");
         var rsiSprite = new SpriteSpecifier.Rsi(rsiPath, texture);
 
         var rsi = _cache.GetResource<RSIResource>(rsiSprite.RsiPath).RSI;
@@ -459,7 +457,6 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         return _spriteSystem.Frame0(rsiSprite);
     }
 
-    // Starlight-start: damage group titles use shared severity formatting.
     private BoxContainer CreateDiagnosticGroupTitleRow(string text, float damageAmount, string damageGroupId)
     {
         var titleColor = HealthAnalyzerFormatting.GetDamageSeverityColor(damageAmount);
@@ -493,5 +490,6 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
 
         return titleRow;
     }
-    // Starlight-end
+    #endregion
+    */
 }

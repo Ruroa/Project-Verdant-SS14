@@ -4,6 +4,7 @@
     Margin="5 5 5 5"
     VerticalExpand="True"
     Orientation="Vertical">
+    <!-- Starlight - replaced health analyzer UI with a custom one
     <Label
         Name="NoPatientDataText"
         Text="{Loc health-analyzer-window-no-patient-data-text}" />
@@ -12,35 +13,9 @@
         Name="PatientDataContainer"
         Margin="0 0 0 5"
         Orientation="Vertical">
-        <BoxContainer Orientation="Vertical" Margin="0 0 0 5">
-            <BoxContainer Orientation="Horizontal">
-                <SpriteView OverrideDirection="South" Scale="2 2" Name="SpriteView" Access="Public" SetSize="64 64" />
-                <TextureRect Name="NoDataTex" Access="Public" SetSize="64 64" Visible="false" Stretch="KeepAspectCentered" TexturePath="/Textures/Interface/Misc/health_analyzer_out_of_range.png"/>
-                <BoxContainer Margin="5 0 0 0" Orientation="Vertical" VerticalAlignment="Top" HorizontalExpand="True">
-                    <BoxContainer Orientation="Vertical" Margin="0 0 0 4">
-                        <RichTextLabel Name="NameLabel" HorizontalExpand="True" />
-                    </BoxContainer>
-                    <BoxContainer Orientation="Vertical">
-                        <Label Name="SpeciesLabel" StyleClasses="LabelSubText" />
-                    </BoxContainer>
-                </BoxContainer>
-            </BoxContainer>
-            <!-- Keep controls below patient details so they cannot overlap or be clipped in narrow windows. -->
-            <BoxContainer
-                Margin="0 4 5 0"
-                HorizontalExpand="True"
-                Orientation="Vertical">
-                <Button
-                    Name="PrintReportButton"
-                    Text="{Loc 'health-analyzer-window-print-report'}"
-                    Disabled="True"
-                    Visible="False"
-                    HorizontalAlignment="Left"
-                    Margin="0 0 0 2" />
-                <Label HorizontalAlignment="Left"
-                       Name="ScanModeLabel"
-                       Text="{Loc 'health-analyzer-window-entity-unknown-text'}" />
-            </BoxContainer>
+        <BoxContainer Orientation="Horizontal" Margin="0 0 0 5">
+            <SpriteView OverrideDirection="South" Scale="2 2" Name="SpriteView" Access="Public" SetSize="64 64" />
+            <TextureRect Name="NoDataTex" Access="Public" SetSize="64 64" Visible="false" Stretch="KeepAspectCentered" TexturePath="/Textures/Interface/Misc/health_analyzer_out_of_range.png"/>
         </BoxContainer>
 
         <PanelContainer StyleClasses="LowDivider" />
@@ -72,16 +47,5 @@
         Margin="0 5 0 5"
         Orientation="Vertical">
     </BoxContainer>
-
-    <!-- Starlight begin - metabolizing chems section of ui -->
-    <PanelContainer Name="ChemicalsDivider" Visible="False" StyleClasses="LowDivider" />
-
-    <BoxContainer
-        Name="ChemicalsContainer"
-        Visible="False"
-        Margin="0 5 0 5"
-        Orientation="Vertical">
-    </BoxContainer>
-    <!-- Starlight end -->
-
+    -->
 </BoxContainer>

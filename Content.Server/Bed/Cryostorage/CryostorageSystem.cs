@@ -8,7 +8,6 @@ using Content.Server.Popups;
 using Content.Server.Revolutionary.Components;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
-using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
 using Content.Shared.Access.Systems;
 using Content.Shared.Bed.Cryostorage;
@@ -18,14 +17,9 @@ using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.Components;
 using Content.Shared.Mind.Components;
-using Content.Shared.Mobs;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Revolutionary.Components;
 using Content.Shared.StationRecords;
 using Content.Shared.UserInterface;
-// Starlight start
-using Content.Server._Starlight.Bed.Cryostorage;
-// Starlight end
 using Robust.Server.Audio;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -34,6 +28,10 @@ using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Content.Server._Starlight.Bed.Cryostorage;
+using Content.Shared._Starlight.Antags.Vampires.Components;
+using Content.Shared.Anomaly.Components;
+using Content.Shared.Clothing.Components;
 
 namespace Content.Server.Bed.Cryostorage;
 
@@ -112,8 +110,10 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
                 entity = slot.ContainedEntity;
         }
 
-        if (entity == null)
+        // Starlight-start
+        if (entity == null || HasComp<AttachedClothingComponent>(entity))
             return;
+        // Starlight-end
 
         AdminLog.Add(LogType.Action, LogImpact.High,
             $"{ToPrettyString(attachedEntity):player} removed item {ToPrettyString(entity)} from cryostorage-contained player " +
@@ -208,6 +208,14 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
             }
         }
 
+        // Starlight start
+        if (userId == null)
+        {
+            var storedWithoutPlayer = new CryoStoredWithoutPlayerEvent();
+            RaiseLocalEvent(ent.Owner, ref storedWithoutPlayer);
+        }
+        // Starlight end
+
         _audio.PlayPvs(cryostorageComponent.RemoveSound, ent);
 
         EnsurePausedMap();
@@ -225,13 +233,25 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
                 _ghostSystem.OnGhostAttempt(mind.Value, false);
             }
         }
+        // Starlight start
+        if (userId != null)
+            _containerSpawnJobSlots.RefreshJobSlots();
+        // Starlight end
 
+        RemComp<AnomalyComponent>(ent.Owner); // Starlight - kill anomaly infection when host cryosleep
         comp.AllowReEnteringBody = false;
         _transform.SetParent(ent, PausedMap.Value);
         cryostorageComponent.StoredPlayers.Add(ent);
         Dirty(ent, comp);
         UpdateCryostorageUIState((cryostorageEnt.Value, cryostorageComponent));
         AdminLog.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(ent):player} was entered into cryostorage inside of {ToPrettyString(cryostorageEnt.Value)}");
+
+        // Starlight-start
+        var cryoStored = new CryoStoredEvent();
+        RaiseLocalEvent(ent.Owner, ref cryoStored);
+
+        RemComp<VampireThrallComponent>(ent.Owner);
+        // Starlight-end
 
         if (!TryComp<StationRecordsComponent>(station, out var stationRecords))
             return;
@@ -332,6 +352,10 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
         var enumerator = _inventory.GetSlotEnumerator(uid);
         while (enumerator.NextItem(out var item, out var slotDef))
         {
+            // Starlight-start
+            if (HasComp<AttachedClothingComponent>(item))
+                continue;
+            // Starlight-end
             data.ItemSlots.Add(slotDef.Name, Name(item));
         }
 

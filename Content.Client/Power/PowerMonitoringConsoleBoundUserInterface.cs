@@ -1,5 +1,6 @@
 using Content.Shared.Power;
 using Content.Shared.Medical.CrewMonitoring;
+using Content.Shared._Starlight.Medical.CrewMonitoring; //Starlight
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.UserInterface;
 using Robust.Shared.Map;
@@ -7,7 +8,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Power;
 
-public sealed class PowerMonitoringConsoleBoundUserInterface : BoundUserInterface
+public sealed partial class PowerMonitoringConsoleBoundUserInterface : BoundUserInterface
 {
     [Dependency] private ISharedPlayerManager _playerManager = default!; // Starlight: go to clicked position for AI
 

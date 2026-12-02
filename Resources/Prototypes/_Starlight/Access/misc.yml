@@ -10,7 +10,6 @@
     - Lawyer
     - Engineering
     - Medical
-    - Salvage
     - Cargo
     - Research
     - Service
@@ -27,19 +26,18 @@
     - Atmospherics
     - GenpopEnter
     - GenpopLeave
-    - Cadet
     - IAA
     - Brigmedic
     - Robotics
     - Surgery
     - Paramedic
     - Mining
-    - SalvageLead
     - Mail
     - Shuttle
     - Journalism
     - Clown
     - Mime
+    - NTPersonnel
 
 - type: accessLevel
   id: Debug1
@@ -89,6 +87,9 @@
   - MedTak
   - Casino
   - Visitor
+  - ETO
+  - Salvage
+  - SalvageLead
 
 - type: accessGroup
   id: Syndicate
@@ -108,3 +109,8 @@
 - type: accessLevel
   id: Visitor
   name: id-card-access-level-visitor
+
+- type: accessGroup
+  id: Shuttle
+  tags:
+  - Shuttle

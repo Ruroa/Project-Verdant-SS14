@@ -2,6 +2,7 @@
 id-card-access-level-debrief = Debrief
 
 # NT
+id-card-access-level-ntpersonnel = NT Personnel
 id-card-access-level-magistrate = Magistrate
 id-card-access-level-ntrep = NanoTrasen Representative
 id-card-access-level-blueshield = TSFO
@@ -20,7 +21,6 @@ id-card-access-level-robotics = Robotics
 
 # Security
 id-card-access-level-brigmedic = Brigmedic
-id-card-access-level-cadet = Cadet
 
 # Service
 id-card-access-level-clown = Clown
@@ -55,3 +55,5 @@ id-card-access-level-pirate = Pirate
 id-card-access-level-neo-eclipse = Neo-Eclipse
 id-card-access-level-medtak = MedTak
 id-card-access-level-visitor = Visitor
+
+id-card-access-level-itg = ITG

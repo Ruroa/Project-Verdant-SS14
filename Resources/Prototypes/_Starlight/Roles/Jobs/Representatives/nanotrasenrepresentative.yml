@@ -1,5 +1,6 @@
 - type: job
   id: NanoTrasenRepresentative
+  roleType: CorporateAligned
   name: job-name-ntrep
   description: job-description-ntrep
   playTimeTracker: JobNanoTrasenRepresentative
@@ -27,9 +28,7 @@
     - Research
     - Robotics
     - Detective
-    - Salvage
     - Mining
-    - SalvageLead
     - Security
     - Brig
     - Cargo
@@ -45,6 +44,7 @@
     - Journalism
     - Clown
     - Mime
+    - NTPersonnel
   special:
     - !type:AddImplantSpecial
       implants: [MindShieldImplant]

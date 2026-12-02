@@ -18,7 +18,8 @@
   equipment:
     shoes: ClothingShoesBootsLaceup
     id: LawyerPDA
-    ears: ClothingHeadsetSecurity
+    eyes: ClothingEyesModularHudCheapSunglasses # Starlight
+    ears: ClothingHeadsetLawyer # Starlight, not part of Security.
   inhand:
     - BriefcaseBrownFilled
   storage:
@@ -31,7 +32,7 @@
   job: Lawyer
   equipment:
     head: ClothingHeadHatBowlerHat
-    eyes: ClothingEyesGlassesCheapSunglasses
+    eyes: ClothingEyesModularHudCheapSunglasses # Starlight
     mask: ClothingMaskBreath
     misc: ClothingNeckLawyerbadge # Starlight change slot to misc.
     outerClothing: ClothingOuterWinterColorBlack

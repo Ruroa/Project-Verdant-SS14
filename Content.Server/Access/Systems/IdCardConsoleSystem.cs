@@ -3,15 +3,14 @@ using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Containers;
 using Content.Server.StationRecords.Systems;
-using Content.Shared.Access.Components;
-using static Content.Shared.Access.Components.IdCardConsoleComponent;
-using Content.Shared.Access.Systems;
 using Content.Shared.Access;
+using Content.Shared.Access.Components;
+using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Construction;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
@@ -21,15 +20,18 @@ using Content.Shared.StatusIcon;
 using Content.Shared.Throwing;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
+using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using static Content.Shared.Access.Components.IdCardConsoleComponent;
 
 namespace Content.Server.Access.Systems;
 
 [UsedImplicitly]
 public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
 {
+    [Dependency] private IConfigurationManager _cfgManager = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private StationRecordsSystem _record = default!;
     [Dependency] private UserInterfaceSystem _userInterface = default!;
@@ -119,7 +121,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (component.PrivilegedIdSlot.Item is { Valid: true } item)
         {
             privilegedIdName = Comp<MetaDataComponent>(item).EntityName;
-        // Starlight-edit: Start
+            // Starlight-edit: Start
             var privilegedTags = _accessReader.FindAccessTags(item).ToHashSet();
             possibleAccess = privilegedTags.ToList();
         }
@@ -208,7 +210,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 availableGroups,
                 null,
                 allIconsUnlocked);
-                // Starlight-edit: End
+            // Starlight-edit: End
         }
         else
         {
@@ -239,7 +241,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 availableGroups,
                 targetIdComponent.JobIcon,
                 allIconsUnlocked);
-                // Starlight-edit: End
+            // Starlight-edit: End
         }
 
         _userInterface.SetUiState(uid, IdCardConsoleUiKey.Key, newState);
@@ -264,10 +266,20 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         if (component.TargetIdSlot.Item is not { Valid: true } targetId || !PrivilegedIdIsAuthorized(uid, component, out var privilegedId))
             return;
 
+        // Limit name and job title lengths
+        var maxNameLength = _cfgManager.GetCVar(CCVars.MaxNameLength);
+        var maxIdJobLength = _cfgManager.GetCVar(CCVars.MaxIdJobLength);
+
+        if (newFullName.Length > maxNameLength)
+            newFullName = newFullName[..maxNameLength];
+
+        if (newJobTitle.Length > maxIdJobLength)
+            newJobTitle = newJobTitle[..maxIdJobLength];
+
         _idCard.TryChangeFullName(targetId, newFullName, player: player);
         _idCard.TryChangeJobTitle(targetId, newJobTitle, player: player);
 
-        _prototype.Resolve(newJobProto, out var job);
+        _prototype.TryIndex(newJobProto, out var job);
         if (job != null)
             _idCard.TryChangeJobDepartment(targetId, job);
 
@@ -278,7 +290,7 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
         JobIconPrototype? jobIcon = null;
         if (_prototype.Resolve(newJobIcon, out var explicitJobIcon) && IconAllowed(explicitJobIcon))
             jobIcon = explicitJobIcon;
-        else if (_prototype.Resolve(job?.Icon, out var defaultJobIcon))
+        else if (_prototype.Resolve(job?.Icon, out var defaultJobIcon) && (IconAllowed(defaultJobIcon) || (defaultJobIcon.ID == "JobIconUnknown" && !component.RequiredTags.Contains("JobIconSalvage")))) // Starlight edit - account for salvage id console during unknown icon fallback
             jobIcon = defaultJobIcon;
 
         if (jobIcon != null)
@@ -304,14 +316,14 @@ public sealed partial class IdCardConsoleSystem : SharedIdCardConsoleSystem
                 allGroupTags.UnionWith(groupPrototype.Tags);
         }
 
-        if (!newAccessList.TrueForAll(x => allGroupTags.Contains(x)))
-        // Starlight-edit: End
-        {
-            _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
-            return;
-        }
+        var oldTags = _access.TryGetTags(targetId)?.ToHashSet() ?? new HashSet<ProtoId<AccessLevelPrototype>>();
 
-        var oldTags = _access.TryGetTags(targetId)?.ToHashSet() ?? new HashSet<ProtoId<AccessLevelPrototype>>(); // Starlight - keep oldTags as a hashset instead of a list
+        // Tags outside the console's groups are never written, so drop them instead of rejecting the whole request.
+        // Existing out-of-group tags on the card (e.g. EmergencyShuttleRepealAll) are expected and preserved below.
+        if (!newAccessList.TrueForAll(x => allGroupTags.Contains(x) || oldTags.Contains(x)))
+            _sawmill.Warning($"User {ToPrettyString(uid)} tried to write unknown access tag.");
+        // Starlight-edit: End
+
         // Starlight-edit: Start
         var privilegedPerms = _accessReader.FindAccessTags(privilegedId!.Value).ToHashSet();
         // For each group, update the tags for that group with the ones from newAccessList

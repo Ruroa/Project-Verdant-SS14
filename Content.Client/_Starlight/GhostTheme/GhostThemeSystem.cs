@@ -8,6 +8,9 @@ namespace Content.Client._Starlight.GhostTheme;
 
 public sealed partial class GhostThemeSystem : EntitySystem
 {
+    private const string DefaultGhostTheme = "None";
+    private const string DefaultGhostLayer = "ghostVariant";
+
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private StarlightEntitySystem _entities = default!;
@@ -23,17 +26,33 @@ public sealed partial class GhostThemeSystem : EntitySystem
     {
         var spriteType = _entities.Entity<SpriteComponent>(ent.Owner);
 
-        if (!_appearance.TryGetData<string>(ent.Owner, GhostThemeVisualLayers.Base, out var Theme)
-            || !_appearance.TryGetData<Color>(ent.Owner, GhostThemeVisualLayers.Color, out var Color)
-            || !_prototypeManager.TryIndex<GhostThemePrototype>(Theme, out var ghostThemePrototype))
+        if (!_appearance.TryGetData<string>(ent.Owner, GhostThemeVisualLayers.Base, out var theme)
+            || !_appearance.TryGetData<Color>(ent.Owner, GhostThemeVisualLayers.Color, out var color)
+            || !_prototypeManager.TryIndex<GhostThemePrototype>(theme, out var ghostThemePrototype))
             return;
 
-        var layer = _sprite.LayerMapReserve(spriteType, GhostThemeVisualLayers.Base);
-        _sprite.LayerSetSprite(spriteType, layer, ghostThemePrototype.SpriteSpecifier.Sprite);
-        _sprite.LayerSetColor(spriteType, layer, Color != Color.White ? Color : ghostThemePrototype.SpriteSpecifier.SpriteColor);
-        _sprite.LayerSetScale(spriteType, layer, ghostThemePrototype.SpriteSpecifier.SpriteScale);
+        var themeLayer = EnsureThemeLayer(ent.Owner);
+        if (themeLayer < 0)
+            return;
+
+        var defaultLayer = _sprite.LayerMapReserve(spriteType, DefaultGhostLayer);
+        var useDefaultSprite = theme == DefaultGhostTheme;
+        var activeLayer = useDefaultSprite ? defaultLayer : themeLayer;
+
+        // Cause-of-death sprites only replace the default ghost, never a custom theme.
+        _sprite.LayerSetVisible(spriteType, defaultLayer, useDefaultSprite);
+        _sprite.LayerSetVisible(spriteType, themeLayer, !useDefaultSprite);
+
+        if (!useDefaultSprite)
+            _sprite.LayerSetSprite(spriteType, themeLayer, ghostThemePrototype.SpriteSpecifier.Sprite);
+
+        var spriteColor = color != Color.White
+            ? color
+            : ghostThemePrototype.SpriteSpecifier.SpriteColor;
+        _sprite.LayerSetColor(spriteType, activeLayer, spriteColor);
+        _sprite.LayerSetScale(spriteType, activeLayer, ghostThemePrototype.SpriteSpecifier.SpriteScale);
         _sprite.SetDrawDepth(spriteType, DrawDepth.Default + 11);
-        spriteType.Comp?.LayerSetShader(layer, "unshaded");
+        spriteType.Comp?.LayerSetShader(activeLayer, "unshaded");
 
         if (spriteType.Comp == null)
             return;
@@ -60,5 +79,22 @@ public sealed partial class GhostThemeSystem : EntitySystem
         {
             RemComp<TrailComponent>(ent.Owner);
         }
+    }
+
+    /// <summary>
+    /// Better method of ensuring theme layer that doesn't mess up layer order on reconnect or what have you.
+    /// </summary>
+    private int EnsureThemeLayer(EntityUid uid)
+    {
+        if (!TryComp<SpriteComponent>(uid, out var sprite))
+            return -1;
+
+        if (_sprite.LayerMapTryGet((uid, sprite), GhostThemeVisualLayers.Base, out var themeLayer, false))
+            return themeLayer;
+
+        themeLayer = _sprite.LayerMapReserve((uid, sprite), DefaultGhostLayer) + 1;
+        _sprite.AddBlankLayer((uid, sprite), themeLayer);
+        _sprite.LayerMapSet((uid, sprite), GhostThemeVisualLayers.Base, themeLayer);
+        return themeLayer;
     }
 }

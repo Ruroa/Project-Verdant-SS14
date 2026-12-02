@@ -1,0 +1,49 @@
+- type: !PartialOnly entity
+  id: MaterialCloth
+  components:
+  - type: Healing
+    # Starlight Start
+    blacklist:
+      tags:
+      - Xeno
+    # Starlight End
+    damageContainers:
+      - Hybrid
+  - type: Tag
+    tags:
+      - TiderAnvilParts
+
+- type: !PartialOnly entity
+  id: MaterialWoodPlank
+  components:
+  - type: Tag
+    tags:
+    - TiderAnvilParts
+  - type: ActivatableUI
+    inHandsOnly: true
+    singleUser: true
+    requireActiveHand: false
+    key: enum.QuickConstructionUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.StackCustomSplitUiKey.Key:
+        type: StackCustomSplitBoundUserInterface
+      enum.QuickConstructionUiKey.Key:
+        type: QuickConstructionBoundUserInterface
+  - type: QuickConstructable
+    category: Wood
+
+- type: !PartialOnly entity
+  id: MaterialHideBear
+  components:
+  - type: Tag
+    tags:
+    - SpaceBearHide
+
+- type: !PartialOnly entity
+  id: MaterialGoliathHide
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Materials/hide.rsi
+  - type: Item
+    sprite: _Starlight/Objects/Materials/hide.rsi

@@ -24,8 +24,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
 
     private void OnInteract(Entity<CosmicFinaleComponent> ent, ref InteractHandEvent args)
     {
-        if (!HasComp<HumanoidAppearanceComponent>(args.User))
-            return; // humanoids only!
+        if (!HasComp<HumanoidAppearanceComponent>(args.User) && !IsConvertible(args.User))
+            return; // humanoids and convertible (has mind) non-humanoids only!
         if (!EntityIsCultist(args.User) && !args.Handled && !ent.Comp.Occupied && ent.Comp.FinaleActive)
         {
             ent.Comp.Occupied = true;
@@ -68,14 +68,16 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
         var comp = uid.Comp;
         var indicatedLocation = FormattedMessage.RemoveMarkupOrThrow(_navMap.GetNearestBeaconString((uid, Transform(uid))));
 
-        if (!TryComp<MonumentComponent>(uid, out var monument) || !TryComp<CosmicCorruptingComponent>(uid, out var corruptingComp))
+        if (!TryComp<MonumentComponent>(uid, out var monument))
             return;
 
         comp.FinaleTimer = _timing.CurTime + comp.FinaleRemainingTime;
         comp.SelectedSong = comp.FinaleMusic;
         uid.Comp.CurrentState = FinaleState.ActiveFinale;
 
-        EntitySystems.CosmicCorruptingSystem.SetCorruptionTime((uid, corruptingComp), TimeSpan.FromSeconds(1));
+        if (TryComp<CosmicCorruptingComponent>(uid, out var corruptingComp))
+            EntitySystems.CosmicCorruptingSystem.SetCorruptionTime((uid, corruptingComp), TimeSpan.FromSeconds(1));
+
         _appearance.SetData(uid, MonumentVisuals.FinaleReached, 2);
         _sound.DispatchStationEventMusic(uid, comp.SelectedSong, StationEventMusicType.CosmicCult);
         _chatSystem.DispatchStationAnnouncement(uid,

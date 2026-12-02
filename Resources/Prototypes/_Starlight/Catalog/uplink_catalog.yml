@@ -16,3 +16,74 @@
       blacklist:
         tags:
           - NukeOpsUplink
+
+- type: listing
+  id: UplinkSyndicateBoxStampsFake
+  name: uplink-fake-stamps-name
+  description: uplink-fake-stamps-desc
+  productEntity: BoxStampsFake
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkDeception
+  conditions:
+    - !type:ListingLimitedStockCondition
+      stock: 1
+
+- type: listing
+  id: UplinkSyndicateBoxStampsJoke
+  name: uplink-joke-stamps-name
+  description: uplink-joke-stamps-desc
+  productEntity: BoxStampsJoke
+  cost:
+    Telecrystal: 1
+  categories:
+    - UplinkPointless
+  conditions: #Joke Stamps should be rare. This can only spawn from a Surplus Bundle.
+    - !type:BuyerWhitelistCondition
+      whitelist:
+        components:
+          - SurplusBundle
+
+- type: listing
+  id: UplinkPlushieLinari
+  name: uplink-plushie-linari-name
+  description: uplink-plushie-linari-desc
+  productEntity: PlushieLinari
+  cost:
+    Telecrystal: 1
+  categories:
+    - UplinkPointless
+
+- type: listing
+  id: UplinkMobBombroach
+  name: uplink-bombroach-microbomb-name
+  description: uplink-bombroach-microbomb-desc
+  icon: { sprite: _Starlight/Objects/Devices/communication.rsi, state: old-radio-bombroach }
+  productEntity: ReinforcementRadioSyndicateBombroach
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 1
+  cost:
+    Telecrystal: 2
+  categories:
+    - UplinkAllies
+
+- type: listing
+  id: UplinkClothingEyesModularHudSyndicate
+  name: uplink-clothing-eyes-hud-syndicate-modular-name
+  description: uplink-clothing-eyes-hud-syndicate-modular-desc
+  icon: { sprite: _Starlight/Clothing/Eyes/Hud/syndicate.rsi, state: icon-frame }
+  productEntity: ClothingEyesModularHudSyndicate
+  cost:
+    Telecrystal: 1
+  categories:
+    - UplinkWearables
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+        - NukeOpsUplink

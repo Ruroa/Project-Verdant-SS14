@@ -6,4 +6,8 @@ namespace Content.Shared.Dragon;
 public sealed class DragonRiftComponentState : ComponentState
 {
     public DragonRiftState State;
+    #region Starlight
+    public int SharkMinnowLimit;
+    public int Percentage;
+    #endregion
 }

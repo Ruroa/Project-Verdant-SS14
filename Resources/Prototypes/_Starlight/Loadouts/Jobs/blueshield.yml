@@ -46,7 +46,12 @@
     eyes: ClothingEyesGlassesBlueShield
 
 - type: loadout
-  id: TSFOhud
+  id: BlueShieldGlassesPrescription
+  equipment:
+    eyes: ClothingEyesGlassesBlueShieldPrescription
+
+- type: loadout
+  id: BlueShieldHud
   equipment:
     eyes: ClothingEyesHudBlueShield
 

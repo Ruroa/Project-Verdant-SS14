@@ -1,8 +1,8 @@
 - type: entity
   name: M492 Smart LMG
   id: WeaponLightMachineGunM492
-  parent: [BaseWeaponLightMachineGun, BaseSecurityContraband]
-  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses 5.56x45mm ammunition.
+  parent: [ BaseContrabandTier3, BaseWeaponLightMachineGun, BaseSecurityContraband ] # Blimpuf
+  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses .30 ammo.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/M492.rsi
@@ -17,29 +17,28 @@
     slots:
     - Back
     - suitStorage
-  - type: GunRequiresWield
   - type: MagazineVisuals
     magState: mag
     steps: 4
     zeroVisible: true
   - type: Gun
-    minAngle: 20
-    maxAngle: 35
-    angleIncrease: 2
-    angleDecay: 10
+    minAngle: 25
+    maxAngle: 45
+    angleIncrease: 4
+    angleDecay: 16
     fireRate: 6
   - type: Appearance
   - type: ItemSlots
     slots:
       gun_chamber:
-        name: Chamber
-        startingItem: CartridgePV556Ball
+        name: item-slot-component-slot-name-chamber
+        startingItem: CartridgeLightRifleSP
         priority: 1
         whitelist:
           tags:
             - CartridgeRifle
       gun_magazine:
-        name: Magazine
+        name: item-slot-component-slot-name-magazine
         startingItem: LightRifleHeavyMagazineSP
         whitelist:
           tags:
@@ -59,8 +58,8 @@
 - type: entity
   name: DP-28 LMG
   id: WeaponLightMachineGunDP28
-  parent: [BaseWeaponLightMachineGun, BaseSovietContraband]
-  description: From RA-TA-TA-TA with love. Uses 7.62x39mm ammunition.
+  parent: [ BaseContrabandTier3, BaseWeaponLightMachineGun, BaseSovietContraband ] # Blimpuf
+  description: From RA-TA-TA-TA with love. Uses .30 ammo.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/DP28.rsi
@@ -83,7 +82,7 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: Magazine
+        name: item-slot-component-slot-name-magazine
         startingItem: MagazineLightRifleMaxim
         insertSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         ejectSound: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
@@ -91,8 +90,8 @@
           tags:
             - MagazineLightRiflePan
       gun_chamber:
-        name: Chamber
-        startingItem: CartridgePV762x39Ball
+        name: item-slot-component-slot-name-chamber
+        startingItem: CartridgeLightRifleSP
         priority: 1
         whitelist:
           tags:
@@ -102,10 +101,10 @@
     sprintModifier: 0.85
   - type: HeldSpeedModifier
   - type: Gun
-    minAngle: 20
-    maxAngle: 27
-    angleIncrease: 2
-    angleDecay: 10
+    minAngle: 24
+    maxAngle: 40
+    angleIncrease: 3
+    angleDecay: 12
     fireRate: 5
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/dp28.ogg

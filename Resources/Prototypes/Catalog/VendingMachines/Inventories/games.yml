@@ -16,11 +16,7 @@
     PaperCNCSheet: 6
     MysteryFigureBox: 2
     BooksBag: 3
-    # Moffstation - Start - Card Games added to Vending Machine
-    PlayingCardDeckBoxBlack: 2
-    NunoCardDeckBox: 1
-    GoFishCardDeckBox: 1
-    # Moffstation - End
+    Magic9Ball: 2
   contrabandInventory:
     Basketball: 1
     FoodSnackBoritos: 3

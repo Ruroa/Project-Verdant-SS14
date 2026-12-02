@@ -6,9 +6,9 @@ loadout-group-roboticist-gloves = Roboticist gloves
 loadout-group-roboticist-goggles = Roboticist eyewear
 loadout-group-roboticist-backpack = Roboticist backpack
 loadout-group-roboticist-shoes = Roboticist shoes
+loadout-group-roboticist-neck = Roboticist neck
 
 # Civilian
-loadout-group-assistant-glasses = Assistant glasses
 loadout-group-assistant-head = Assistant head
 loadout-group-assistant-backpack = Assistant backpack
 
@@ -21,8 +21,6 @@ loadout-group-assistantmanager-shoes = Assistant Manager shoes
 
 loadout-group-boxer-jumpsuit = Boxer jumpsuit
 loadout-group-boxer-gloves = Boxer gloves
-
-loadout-group-reporter-head = Reporter head
 
 loadout-group-musician-head = Musician head
 
@@ -68,9 +66,14 @@ loadout-group-dutyofficer-belt = Duty officer belt
 loadout-group-k9-variant = K9 coat
 loadout-group-k9-outerclothing = K9 armor
 loadout-group-k9-eyes = K9 eyewear
-loadout-group-k9-suitstorage = K9 oxygen tank
+loadout-group-k9-collar = K9 collar
 
 loadout-group-detective-lethal = Detective lethal sidearm
+
+loadout-group-gunnery-sergeant-head = Sergeant head
+loadout-group-gunnery-sergeant-jumpsuit = Sergeant jumpsuit
+loadout-group-gunnery-sergeant-outerclothing = Sergeant Outer Clothing
+loadout-group-gunnery-sergeant-neck = Sergeant Neck
 
 # Law
 loadout-group-magistrate-jumpsuit = Magistrate jumpsuit
@@ -101,10 +104,16 @@ loadout-group-mail-technician-trolley = Mail Technician trolley
 loadout-group-salvage-specialist-jumpsuit = Salvage Specialist jumpsuit
 loadout-group-salvage-lead-jumpsuit = Salvage Lead jumpsuit
 loadout-group-mining-specialist-jumpsuit = Mining Specialist jumpsuit
+loadout-group-mining-specialist-outerclothing = Mining Specialist outer clothing
+loadout-group-mining-specialist-shoes = Mining Specialist shoes
+loadout-group-mining-specialist-backpack = Mining Specialist backpack
 loadout-group-salvagelead-id = Salvage Lead ID
 loadout-group-mining-id = Mining Specialist ID
 loadout-group-salvage-id = Salvage Specialist ID
 loadout-group-salvage-lead-mantle = Salvage Lead mantle
+loadout-group-salvage-medic-id = Salvage Medic ID
+loadout-group-salvage-medic-jumpsuit = Salvage Medic jumpsuit
+loadout-group-salvage-medic-mantle = Salvage Medic mantle
 
 # Silicons
 loadout-group-borg-brain-type = Cyborg Brain Type
@@ -133,10 +142,14 @@ loadout-group-performer-outerclothing = Performer outer clothing
 
 loadout-group-lawyer-shoes = Lawyer shoes
 
+# Engineering
+loadout-group-atmospheric-technician-id = Atmospheric Technician ID
+
 # Other
 loadout-group-scarves = Scarf
 loadout-group-pins = Pins
 loadout-group-pens = Pen
+loadout-group-ties = Ties
 
 # Brighteye
 loadout-group-brighteye-jumpsuit = Brighteye jumpsuit
@@ -151,3 +164,4 @@ loadout-group-NanotrasenCareerTrainer-eyewear = NanoTrasen Career Trainer eyewea
 
 # Security
 loadout-group-warden-neck = Warden neck
+loadout-group-bartender-eyewear = Bartender eyewear

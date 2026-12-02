@@ -3,7 +3,8 @@ using Content.Server.Chat.Systems;
 using Content.Server.Interaction;
 using Content.Server.Popups;
 using Content.Server.Power.EntitySystems;
-using Content.Shared._Goobstation.StationRadio.Components;
+using Content.Shared._Starlight.StationRadio.Components;
+using Content.Shared._Starlight.Speech;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
@@ -14,12 +15,9 @@ using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Robust.Shared.Prototypes;
-using Content.Shared.Power.EntitySystems; // Goobstation - Radio Host
-using Content.Shared._Goobstation.StationRadio.Components; // Goobstation - Radio Host
-
-#region Starlight
-using Content.Server._Starlight.Language;
-#endregion Starlight
+using Content.Shared.Power.EntitySystems;
+using Content.Server._Starlight.StationRadio.Systems;
+using Robust.Shared.Random;
 
 namespace Content.Server.Radio.EntitySystems;
 
@@ -36,9 +34,10 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
     [Dependency] private SharedPowerReceiverSystem _power = default!; // Goobstation - Radio Host
+    [Dependency] private IRobustRandom _random = default!; // Starlight - Radio Host
 
     // Used to prevent a shitter from using a bunch of radios to spam chat.
-    private HashSet<(string, EntityUid, string)> _recentlySent = new(); // Starlight edit
+    private readonly HashSet<(string, EntityUid, string)> _recentlySent = []; // Starlight edit
 
     public override void Initialize()
     {
@@ -65,7 +64,6 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
         base.Update(frameTime);
         _recentlySent.Clear();
     }
-
 
     #region Component Init
     private void OnMicrophoneInit(EntityUid uid, RadioMicrophoneComponent component, ComponentInit args)
@@ -121,7 +119,6 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
         SetMicrophoneEnabled(uid, null, false, true, component);
     }
 
-
     public override void SetMicrophoneEnabled(EntityUid uid, EntityUid? user, bool enabled, bool quiet = false, RadioMicrophoneComponent? component = null)
     {
         if (!Resolve(uid, ref component, false))
@@ -135,7 +132,11 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
         if (!quiet && user != null)
         {
             var state = Loc.GetString(component.Enabled ? "handheld-radio-component-on-state" : "handheld-radio-component-off-state");
-            var message = Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight Start
+            var message = HasComp<StationRadioServerComponent>(uid)
+                ? Loc.GetString("station-radio-server-microphone-on-use", ("radioState", state))
+                : Loc.GetString("handheld-radio-component-on-use", ("radioState", state));
+            // Starlight End
             _popup.PopupEntity(message, user.Value, user.Value);
         }
 
@@ -179,7 +180,7 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
         //Starlight begin
         if (_protoMan.TryIndex<RadioChannelPrototype>(component.BroadcastChannel, out var channel) &&
             _recentlySent.Add((args.Message, args.Source, channel.ID)))
-            _radio.SendRadioMessage(args.Source, args.Message, channel, uid);
+            _radio.SendRadioMessage(args.Source, new SpeechMessage { Text = args.Message, Tts = args.Tts ?? args.Message, OriginalText = args.OriginalMessage }, channel, uid);
         else if (_chat.TryGetCustomChannel(uid, component.BroadcastChannel, out var customChannel) &&
                  _recentlySent.Add((args.Message, args.Source, customChannel.Id)))
             _radio.SendCustomRadioMessage(args.Source, args.Message, customChannel, uid);
@@ -213,17 +214,19 @@ public sealed partial class RadioDeviceSystem : SharedRadioDeviceSystem
         if (TryComp<StationRadioReceiverComponent>(uid, out var receiverComp))
         {
             transmitRange = ChatTransmitRange.HideChat; // Message hidden from chat if from a Station Radio.
-            chatType = receiverComp.LowVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
+            chatType = !receiverComp.BoostVolume ? InGameICChatType.Whisper : InGameICChatType.Speak; // Radios will talk loudly if at full volume.
         }
-        // Starlight - End
 
         // log to chat so people can identity the speaker/source, but avoid clogging ghost chat if there are many radios
-        var message = args.OriginalChatMsg.Message; // Starlight-edit: The chat system will handle the rest and re-obfuscate if needed.
+        var message = args.OriginalChatMsg.Message;
+        if (receiverComp != null)
+            message = StationRadioServerSystem.Garble(message, receiverComp.Interference, _random);
         _chat.TrySendInGameICMessage(uid, message,
-            chatType, // Starlight - Radio Host (InGameICChatType.Whisper -> chatType)
-            transmitRange,// Starlight - Radio Host (ChatTransmitRange.GhostRangeLimit -> transmitRange)
+            chatType,
+            transmitRange,
             nameOverride: name, checkRadioPrefix: false,
-            languageOverride: args.Language); // Starlight
+            languageOverride: args.Language);
+        // Starlight - End
     }
 
     private void OnIntercomEncryptionChannelsChanged(Entity<IntercomComponent> ent, ref EncryptionChannelsChangedEvent args)

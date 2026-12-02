@@ -1,0 +1,38 @@
+- type: !PartialOnly entity
+  id: SheetPlasma
+  components:
+  - type: Tag
+    tags:
+    # start inherited
+    - Sheet
+    - ConstructionMaterial
+    # end inherited
+    - SheetPlasma
+
+- type: !PartialOnly entity
+  id: SheetUranium
+  components:
+  - type: Tag
+    tags:
+    # start inherited
+    - Sheet
+    - ConstructionMaterial
+    # end inherited
+    - SheetUranium
+
+- type: !PartialOnly entity
+  id: SheetPlastic
+  components:
+  - type: ActivatableUI
+    inHandsOnly: true
+    singleUser: true
+    requireActiveHand: false
+    key: enum.QuickConstructionUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.StackCustomSplitUiKey.Key:
+        type: StackCustomSplitBoundUserInterface
+      enum.QuickConstructionUiKey.Key:
+        type: QuickConstructionBoundUserInterface
+  - type: QuickConstructable
+    category: Plastic

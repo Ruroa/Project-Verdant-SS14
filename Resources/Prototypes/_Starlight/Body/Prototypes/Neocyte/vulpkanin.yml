@@ -10,7 +10,7 @@
       organs:
         brain: OrganNeocyteBrain
         eyes: OrganNeocyteEyes
-        tongue: OrganNeocyteTongue
+        tongue: OrganNeoVulpkaninTongue
         eye_implant: null
         nose_implant: null # 🌟Starlight🌟
         brain_implant: null
@@ -45,14 +45,14 @@
       organs:
         hand_implant: null
     right leg:
-      part: RightLegProtoVulp
+      part: RightLegVulpkanin
       connections:
       - right foot
     left leg:
-      part: LeftLegProtoVulp
+      part: LeftLegVulpkanin
       connections:
       - left foot
     right foot:
-      part: RightFootProtoVulp
+      part: RightFootVulpkanin
     left foot:
-      part: LeftFootProtoVulp
+      part: LeftFootVulpkanin

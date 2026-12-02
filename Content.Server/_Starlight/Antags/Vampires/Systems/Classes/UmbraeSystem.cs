@@ -19,6 +19,7 @@ using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
+using Content.Shared._Starlight.Teleportation.Systems;
 using Content.Shared.Temperature.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -51,6 +52,7 @@ public sealed partial class UmbraeSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedUmbraeSystem _sharedUmbrae = default!;
+    [Dependency] private SharedTeleportSystem _teleports = default!;
 
     public override void Initialize()
     {
@@ -93,7 +95,7 @@ public sealed partial class UmbraeSystem : EntitySystem
 
     private void OnUmbraeMobStateChanged(EntityUid uid, UmbraeComponent umbrae, ref MobStateChangedEvent args)
     {
-        if (args.NewMobState != MobState.Critical)
+        if (args.NewMobState is not (MobState.SoftCritical or MobState.Critical))
             return;
 
         if (!umbrae.CloakOfDarknessActive)
@@ -164,7 +166,7 @@ public sealed partial class UmbraeSystem : EntitySystem
             }
         }
 
-        var snare = EntityManager.SpawnEntity(args.SnarePrototype, target);
+        var snare = Spawn(args.SnarePrototype, target);
         umbrae.PlacedSnares.Add(snare);
         Dirty(uid, umbrae);
 
@@ -195,12 +197,11 @@ public sealed partial class UmbraeSystem : EntitySystem
         if (!_vampire.CheckAndConsumeBloodCost(uid, comp, args.Action.Owner))
             return;
 
-        EntityManager.SpawnEntity(args.MistInPrototype, curXform.Coordinates);
+        Spawn(args.MistInPrototype, curXform.Coordinates);
 
-        _transform.SetCoordinates(uid, target);
-        _transform.AttachToGridOrMap(uid, curXform);
+        _teleports.Teleport((uid, curXform), target, new TeleportOptions());
 
-        EntityManager.SpawnEntity(args.MistOutPrototype, target);
+        Spawn(args.MistOutPrototype, target);
 
         _popup.PopupEntity(Loc.GetString("action-vampire-dark-passage-activated"), uid, uid);
         _audio.PlayPvs(args.Sound, uid, AudioParams.Default.WithVolume(-1f));
@@ -495,7 +496,7 @@ public sealed partial class UmbraeSystem : EntitySystem
             return;
 
         var coords = GetCoordinates(args.TargetCoordinates);
-        var newBeacon = EntityManager.SpawnEntity(args.BeaconPrototype, coords);
+        var newBeacon = Spawn(args.BeaconPrototype, coords);
         umbrae.SpawnedShadowAnchorBeacon = newBeacon;
         umbrae.ShadowAnchorLoopId++;
         umbrae.ShadowAnchorAutoReturnTime = _timing.CurTime + args.AutoReturnDelay;
@@ -541,9 +542,7 @@ public sealed partial class UmbraeSystem : EntitySystem
         }
 
         var beacon = umbrae.SpawnedShadowAnchorBeacon.Value;
-        var coords = Transform(beacon).Coordinates;
-        _transform.SetCoordinates(uid, coords);
-        _transform.AttachToGridOrMap(uid, Transform(uid));
+        _teleports.Teleport((uid, Transform(uid)), Transform(beacon).Coordinates, new TeleportOptions());
 
         QueueDel(beacon);
         umbrae.SpawnedShadowAnchorBeacon = null;

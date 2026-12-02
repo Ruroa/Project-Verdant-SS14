@@ -22,6 +22,56 @@ public sealed partial class TurfSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
 
+    [Dependency] private EntityQuery<FixturesComponent> _fixtureQuery = default!;
+
+    private bool[] _tileHasMapAtmosphere = [];
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        RegisterTileDefinitions();
+        RebuildTileAtmosphereCache();
+    }
+
+    [SubscribeLocalEvent]
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (!args.WasModified<ContentTileDefinition>())
+            return;
+
+        PreserveTileIds();
+        RebuildTileAtmosphereCache();
+    }
+
+    private void RebuildTileAtmosphereCache()
+    {
+        var maxTileId = 0;
+
+        foreach (var tileDef in _tileDefinitions)
+        {
+            maxTileId = Math.Max(maxTileId, tileDef.TileId);
+        }
+
+        var cache = new bool[maxTileId + 1];
+
+        foreach (var tileDef in _tileDefinitions)
+        {
+            if (tileDef is not ContentTileDefinition contentTile)
+                continue;
+
+            cache[contentTile.TileId] = contentTile.MapAtmosphere;
+        }
+
+        _tileHasMapAtmosphere = cache;
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        _tileHasMapAtmosphere = [];
+    }
 
     private bool[] _tileHasMapAtmosphere = [];
 
@@ -123,13 +173,13 @@ public sealed partial class TurfSystem : EntitySystem
         CollisionGroup mask,
         MapGridComponent? grid = null,
         TransformComponent? gridXform = null,
-        float minIntersectionArea = 0.1f)
+        float minIntersectionArea = 0.1f,
+        Predicate<EntityUid>? ignored = null) // Starlight
     {
         if (!Resolve(gridUid, ref grid, ref gridXform))
             return false;
 
-        var xformQuery = GetEntityQuery<TransformComponent>();
-        var (gridPos, gridRot, matrix) = _transform.GetWorldPositionRotationMatrix(gridXform, xformQuery);
+        var (gridPos, gridRot, matrix) = _transform.GetWorldPositionRotationMatrix(gridXform);
 
         var size = grid.TileSize;
         var localPos = new Vector2(indices.X * size + (size / 2f), indices.Y * size + (size / 2f));
@@ -141,14 +191,16 @@ public sealed partial class TurfSystem : EntitySystem
         tileAabb = tileAabb.Translated(localPos);
 
         var intersectionArea = 0f;
-        var fixtureQuery = GetEntityQuery<FixturesComponent>();
         foreach (var ent in _entityLookup.GetEntitiesIntersecting(gridUid, worldBox, LookupFlags.Dynamic | LookupFlags.Static))
         {
-            if (!fixtureQuery.TryGetComponent(ent, out var fixtures))
+            if (!_fixtureQuery.TryGetComponent(ent, out var fixtures))
+                continue;
+
+            if (ignored != null && ignored(ent)) // Starlight
                 continue;
 
             // get grid local coordinates
-            var (pos, rot) = _transform.GetWorldPositionRotation(xformQuery.GetComponent(ent), xformQuery);
+            var (pos, rot) = _transform.GetWorldPositionRotation(ent);
             rot -= gridRot;
             pos = (-gridRot).RotateVec(pos - gridPos);
 

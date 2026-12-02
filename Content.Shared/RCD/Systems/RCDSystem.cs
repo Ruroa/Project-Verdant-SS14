@@ -9,6 +9,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Maps;
+using Content.Shared.Movement.Components;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.RCD.Components;
@@ -26,10 +27,10 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using System.Linq;
 using Content.Shared._ES.Sparks;
-// Starlight Start
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Shared._Starlight.Atmos.EntitySystems;
+using Content.Shared._Starlight.Computers.RemoteControl;
 using Content.Shared.Hands.Components;
 using System.Numerics;
 using Content.Shared.Verbs;
@@ -41,7 +42,8 @@ using Content.Shared._Starlight.Atmos.Components;
 using Content.Shared.Prototypes;
 using Content.Shared._Starlight.Plumbing.Components;
 using Content.Shared.Doors.Components;
-// Starlight End
+using Content.Shared.Conveyor;
+using Content.Shared.Wall;
 
 namespace Content.Shared.RCD.Systems;
 
@@ -77,7 +79,10 @@ public sealed partial class RCDSystem : EntitySystem
     private readonly ProtoId<RCDPrototype> _deconstructTileProto = "DeconstructTile";
     private readonly ProtoId<RCDPrototype> _deconstructLatticeProto = "DeconstructLattice";
     private static readonly ProtoId<TagPrototype> CatwalkTag = "Catwalk";
-    private static readonly ProtoId<TagPrototype> _unstackableTag = "Unstackable"; // Starlight edit
+    #region Starlight
+    private static readonly ProtoId<TagPrototype> _unstackableTag = "Unstackable";
+    private static readonly ProtoId<TagPrototype> _wallTag = "Wall";
+    #endregion
 
     private HashSet<EntityUid> _intersectingEntities = new();
 
@@ -269,15 +274,13 @@ public sealed partial class RCDSystem : EntitySystem
         if (!location.IsValid(EntityManager))
             return;
 
-        if (component.IgnorePlanetRootGrid)
-        {
-            if (!TryGetNonRootGridCoordinates(location, out var gridLocation))
-                return;
-
-            location = gridLocation;
-        }
-
-        var gridUid = _transform.GetGrid(location);
+        // Get grid corresponding to user's click location.
+        // If that doesn't exist, try using the one they're standing on.
+        // In the future we might want to also check adjacent spaces for grids,
+        // in case the user is floating in space for whatever reason.
+        var clickGridUid = _transform.GetGrid(location);
+        var userGridUid = _transform.GetGrid(user);
+        var gridUid = clickGridUid.HasValue ? clickGridUid : userGridUid;
 
         if (!TryComp<MapGridComponent>(gridUid, out var mapGrid))
         {
@@ -389,10 +392,15 @@ public sealed partial class RCDSystem : EntitySystem
         #endregion
 
         // Try to start the do after
-        var effect = Spawn(effectPrototype, location);
+        var effect = Spawn(effectPrototype, _mapSystem.ToCenterCoordinates(tile, mapGrid));
         _adminLogger.Add(LogType.RCD, LogImpact.Low, $"{ToPrettyString(user):user} spawned {ToPrettyString(effect):effect} with {ToPrettyString(uid):rcd/rpd/rpld} at {location}"); // Starlight, effect logging
-        var ev = new RCDDoAfterEvent(GetNetCoordinates(location), component.ConstructionDirection, placementLayer, component.ProtoId, cost, GetNetEntity(effect));      // Starlight Edit: Include layer as well in snapshot at start so finalize uses consistent placement state.
-
+        var ev = new RCDDoAfterEvent(
+            GetNetCoordinates(location),
+            GetNetEntity(gridUid.Value),
+            component.ConstructionDirection,
+            placementLayer, component.ProtoId,
+            cost,
+            GetNetEntity(effect));      // Starlight Edit: Include layer as well in snapshot at start so finalize uses consistent placement state.
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, ev, uid, target: args.Target, used: uid)
         {
             BreakOnDamage = true,
@@ -422,20 +430,7 @@ public sealed partial class RCDSystem : EntitySystem
         }
 
         // Ensure the RCD operation is still valid
-        var location = GetCoordinates(args.Event.Location);
-
-        if (component.IgnorePlanetRootGrid)
-        {
-            if (!TryGetNonRootGridCoordinates(location, out var gridLocation))
-            {
-                args.Cancel();
-                return;
-            }
-
-            location = gridLocation;
-        }
-
-        var gridUid = _transform.GetGrid(location);
+        var gridUid = GetEntity(args.Event.TargetGridId);
 
         if (!TryComp<MapGridComponent>(gridUid, out var mapGrid))
         {
@@ -443,11 +438,11 @@ public sealed partial class RCDSystem : EntitySystem
             return;
         }
 
+        var location = GetCoordinates(args.Event.Location);
+        var tile = _mapSystem.GetTileRef(gridUid, mapGrid, location);
+        var position = _mapSystem.TileIndicesFor(gridUid, mapGrid, location);
 
-        var tile = _mapSystem.GetTileRef(gridUid.Value, mapGrid, location);
-        var position = _mapSystem.TileIndicesFor(gridUid.Value, mapGrid, location);
-
-        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Event.Direction, args.Event.Target, args.Event.User))
+        if (!IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, args.Event.Direction, args.Event.Target, args.Event.User))
             args.Cancel();
     }
 
@@ -466,33 +461,26 @@ public sealed partial class RCDSystem : EntitySystem
 
         args.Handled = true;
 
-        var location = GetCoordinates(args.Location);
-
-        if (component.IgnorePlanetRootGrid)
-        {
-            if (!TryGetNonRootGridCoordinates(location, out var gridLocation))
-                return;
-
-            location = gridLocation;
-        }
-
-        var gridUid = _transform.GetGrid(location);
+        var gridUid = GetEntity(args.TargetGridId);
 
         if (!TryComp<MapGridComponent>(gridUid, out var mapGrid))
             return;
 
-        var tile = _mapSystem.GetTileRef(gridUid.Value, mapGrid, location);
-        var position = _mapSystem.TileIndicesFor(gridUid.Value, mapGrid, location);
+        var location = GetCoordinates(args.Location);
+        var tile = _mapSystem.GetTileRef(gridUid, mapGrid, location);
+        var position = _mapSystem.TileIndicesFor(gridUid, mapGrid, location);
 
         // Ensure the RCD operation is still valid
-        if (!IsRCDOperationStillValid(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.Target, args.User))
+        if (!IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, args.Direction, args.Target, args.User))
+        {
             return;
+        }
 
         // Finalize the operation (this should handle prediction properly)
-        FinalizeRCDOperation(uid, component, gridUid.Value, mapGrid, tile, position, args.Direction, args.PipeLayer, args.Target, args.User);         // Starlight Edit: Include layer from do-after event to avoid finalize time drift.
+        FinalizeRCDOperation(uid, component, gridUid, mapGrid, tile, position, args.Direction, args.PipeLayer, args.Target, args.User); // Starlight edit: Use the layer captured by the do-after event.
 
         // Play audio and consume charges
-        _audio.PlayPredicted(component.SuccessSound, uid, args.User);
+        _audio.PlayPredicted(component.SuccessSound, uid, EntityManager.GetPredictedAudioUser(args.User)); // Starlight
         _sharedCharges.AddCharges(uid, -args.Cost);
     }
 
@@ -504,7 +492,14 @@ public sealed partial class RCDSystem : EntitySystem
         if (session.SenderSession.AttachedEntity is not { } player)
             return;
 
-        if (_hands.GetActiveItem(player) != uid)
+        // Starlight start
+        var handOwner = TryComp<RelayInputMoverComponent>(player, out var relay)
+            && relay.RelayEntity is { } relayEntity
+            ? relayEntity
+            : player;
+        // Starlight end
+
+        if (_hands.GetActiveItem(handOwner) != uid) // Starlight
             return;
 
         if (!TryComp<RCDComponent>(uid, out var rcd))
@@ -567,7 +562,7 @@ public sealed partial class RCDSystem : EntitySystem
         Dirty(uid, component);
 
         if (user != null)
-            _audio.PlayPredicted(component.SoundSwitchMode, uid, user.Value);
+            _audio.PlayPredicted(component.SoundSwitchMode, uid, EntityManager.GetPredictedAudioUser(user.Value)); // Starlight
         // Starlight End: RPD
     }
 
@@ -582,9 +577,6 @@ public sealed partial class RCDSystem : EntitySystem
 
     public bool IsRCDOperationStillValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid? target, EntityUid user, bool popMsgs = true)
     {
-        if (component.IgnorePlanetRootGrid && gridUid == _mapSystem.GetMapOrInvalid(Transform(gridUid).MapID))
-            return false;
-
         UpdateCachedPrototype(uid, component); // Starlight
 
         var prototype = component.CachedPrototype; // Starlight Edit: _protoManager.Index(component.ProtoId) -> component.CachedPrototype
@@ -622,7 +614,7 @@ public sealed partial class RCDSystem : EntitySystem
         {
             case RcdMode.ConstructTile:
             case RcdMode.ConstructObject:
-                return IsConstructionLocationValid(uid, component, gridUid, mapGrid, tile, position, direction, user, popMsgs);
+                return IsConstructionLocationValid(uid, component, gridUid, mapGrid, tile, position, direction, target, user, popMsgs); // Starlight
             case RcdMode.Deconstruct:
                 return IsDeconstructionStillValid(uid, component, tile, target, user, popMsgs); // Starlight Edit: Added ``component``
         }
@@ -630,42 +622,7 @@ public sealed partial class RCDSystem : EntitySystem
         return false;
     }
 
-    private bool TryGetNonRootGridCoordinates(EntityCoordinates location, out EntityCoordinates gridCoordinates)
-    {
-        gridCoordinates = default;
-        var mapId = _transform.GetMapId(location);
-        var mapUid = _mapSystem.GetMapOrInvalid(mapId);
-        var mapCoordinates = _transform.ToMapCoordinates(location);
-        EntityCoordinates? fallback = null;
-
-        foreach (var grid in _mapSystem.GetAllGrids(mapId))
-        {
-            if (grid.Owner == mapUid)
-                continue;
-
-            var localPosition = _mapSystem.WorldToLocal(grid.Owner, grid.Comp, mapCoordinates.Position);
-            // Include empty grid cells.
-            if (!grid.Comp.LocalAABB.Contains(localPosition))
-                continue;
-
-            var candidate = new EntityCoordinates(grid.Owner, localPosition);
-            if (HasComp<StationMemberComponent>(grid.Owner))
-            {
-                gridCoordinates = candidate;
-                return true;
-            }
-
-            fallback ??= candidate;
-        }
-
-        if (fallback is not { } fallbackCoordinates)
-            return false;
-
-        gridCoordinates = fallbackCoordinates;
-        return true;
-    }
-
-    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid user, bool popMsgs = true)
+    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid? target, EntityUid user, bool popMsgs = true) // Starlight
     {
         UpdateCachedPrototype(uid, component); // Starlight
 
@@ -778,19 +735,23 @@ public sealed partial class RCDSystem : EntitySystem
         var isCatwalk = prototype.ConstructionRules.Contains(RcdConstructionRule.IsCatwalk);
         var isAirlock = prototype.ConstructionRules.Contains(RcdConstructionRule.IsAirlock); // Starlight: airlocks can be built over firelocks
         var isFirelock = prototype.ConstructionRules.Contains(RcdConstructionRule.IsFirelock); // Starlight: firelocks can be built over airlocks
-        // Starlight Start: RPLD
+        // Starlight-start
         var isPlumbingMachinePlacement = component.IsRPLD
             && prototype.Prototype != null
             && _protoManager.TryIndex<EntityPrototype>(prototype.Prototype, out var constructionProto)
             && constructionProto.HasComponent<PlumbingConnectorAppearanceComponent>(_entityManager.ComponentFactory);
-        // Starlight End: RPLD
-        // Starlight Start: RPD
         var isUnstackablePlacement = prototype.Prototype != null
              && _protoManager.TryIndex<EntityPrototype>(prototype.Prototype, out var constructionRpdProto)
              && constructionRpdProto.TryGetComponent<TagComponent>(out var buildTags, _entityManager.ComponentFactory)
              && _tags.HasTag(buildTags, _unstackableTag);
         var usesLayeredPipePlacement = prototype.HasLayers && (component.IsRpd || component.IsRPLD);
-        // Starlight End: RPD
+        var isGrillePlacement = prototype.Prototype != null
+            && _protoManager.TryIndex<EntityPrototype>(prototype.Prototype, out var grilleProto)
+            && grilleProto.HasComponent<SharedCanBuildWindowOnTopComponent>(_entityManager.ComponentFactory);
+        var isWallMountPlacement = prototype.Prototype != null
+            && _protoManager.TryIndex<EntityPrototype>(prototype.Prototype, out var wallMountProto)
+            && wallMountProto.HasComponent<WallMountComponent>(_entityManager.ComponentFactory);
+        // Starlight-end
         _intersectingEntities.Clear();
         _lookup.GetLocalEntitiesIntersecting(gridUid, position, _intersectingEntities, -0.05f, LookupFlags.Uncontained);
 
@@ -821,13 +782,18 @@ public sealed partial class RCDSystem : EntitySystem
 
             if (isWindow && HasComp<SharedCanBuildWindowOnTopComponent>(ent))
                 continue;
-            // Starlight Start: Airlocks and Firelocks can be built on top of one another
+            // Starlight-start
             if (isAirlock && HasComp<FirelockComponent>(ent))
                 continue;
             if (isFirelock && HasComp<AirlockComponent>(ent))
                 continue;
-            // Starlight End
-            // Starlight Start: RPLD
+            if (isGrillePlacement && HasComp<ConveyorComponent>(ent))
+            {
+                if (popMsgs)
+                    _popup.PopupClient(Loc.GetString("rcd-component-cannot-build-on-occupied-tile-message"), uid, user);
+
+                return false;
+            }
             if (isPlumbingMachinePlacement && Transform(ent).Anchored && HasComp<PlumbingConnectorAppearanceComponent>(ent))
             {
                 if (popMsgs)
@@ -835,7 +801,7 @@ public sealed partial class RCDSystem : EntitySystem
 
                 return false;
             }
-            // Starlight End: RPLD
+            // Starlight-end
             if (isCatwalk && _tags.HasTag(ent, CatwalkTag))
             {
                 if (popMsgs)
@@ -853,6 +819,12 @@ public sealed partial class RCDSystem : EntitySystem
                 return false;
             }
             // Starlight End: RPD
+
+            // Starlight - start
+            // Allow the clicked support wall, but keep checking every other fixture.
+            if (isWallMountPlacement && target == ent && _tags.HasTag(ent, _wallTag))
+                continue;
+            // Starlight - end
 
             if (prototype.CollisionMask != CollisionGroup.None && TryComp<FixturesComponent>(ent, out var fixtures))
             {
@@ -1136,6 +1108,9 @@ public sealed partial class RCDDoAfterEvent : DoAfterEvent
     [DataField(required: true)]
     public NetCoordinates Location { get; private set; }
 
+    [DataField(required: true)]
+    public NetEntity TargetGridId {get ; private set; }
+
     [DataField]
     public Direction Direction { get; private set; }
 
@@ -1154,9 +1129,17 @@ public sealed partial class RCDDoAfterEvent : DoAfterEvent
     private RCDDoAfterEvent() { }
 
     // Starlight Edit: Constructor stores layer placement snapshot.
-    public RCDDoAfterEvent(NetCoordinates location, Direction direction, AtmosPipeLayer pipeLayer, ProtoId<RCDPrototype> startingProtoId, int cost, NetEntity? effect = null)
+    public RCDDoAfterEvent(
+        NetCoordinates location,
+        NetEntity targetGridId,
+        Direction direction,
+        AtmosPipeLayer pipeLayer, ProtoId<RCDPrototype>
+        startingProtoId,
+        int cost,
+        NetEntity? effect = null)
     {
         Location = location;
+        TargetGridId = targetGridId;
         Direction = direction;
         PipeLayer = pipeLayer;        // Starlight Edit
         StartingProtoId = startingProtoId;

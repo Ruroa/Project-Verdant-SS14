@@ -10,7 +10,7 @@ namespace Content.Shared.Humanoid;
 
 [DataDefinition]
 [Serializable, NetSerializable]
-public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, IEquatable<HumanoidCharacterAppearance>
+public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCharacterAppearance>
 {
     [DataField("hair")]
     public string HairStyleId { get; set; } = HairStyles.DefaultHairStyle;
@@ -163,7 +163,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         {
             SkinColorationStrategyInput.Unary => skinColoration.FromUnary(speciesPrototype.DefaultHumanSkinTone),
             SkinColorationStrategyInput.Color => skinColoration.ClosestSkinColor(speciesPrototype.DefaultSkinTone),
-            _ => skinColoration.ClosestSkinColor(speciesPrototype.DefaultSkinTone),
+            _ => skinColoration.ClosestSkinColor(speciesPrototype.DefaultSkinTone)
         };
 
         return new(
@@ -212,8 +212,6 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             .WithGreen(RandomizeColor(newHairColor.G))
             .WithBlue(RandomizeColor(newHairColor.B));
 
-        // TODO: Add random markings
-
         var eyeType = IoCManager.Resolve<IPrototypeManager>().Index<SpeciesPrototype>(species).EyeColoration; // Starlight
 
         var newEyeColor = random.Pick(_realisticEyeColors);
@@ -230,6 +228,9 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             case HumanoidEyeColor.FullWhite:
                 newEyeColor = Humanoid.EyeColor.MakeFullWhiteValid(newEyeColor);
                 break;
+            case HumanoidEyeColor.Sawian:
+                newEyeColor = Humanoid.EyeColor.ClosestSawianColor(Color.White);
+                break;
             default:
                 break;
 
@@ -243,18 +244,51 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             _ => strategy.ClosestSkinColor(new Color(random.NextFloat(1), random.NextFloat(1), random.NextFloat(1), 1)),
         };
 
-        //starlight start
+        // Starlight - start
+        var speciesMarkingPointsId = protoMan.Index<SpeciesPrototype>(species).MarkingPoints;
+        var speciesMarkingPoints = protoMan.Index(speciesMarkingPointsId);
+        var markingSet = new MarkingSet(speciesMarkingPointsId, markingManager, protoMan);
+        var availableMarkings = new List<(MarkingCategories Category, List<MarkingPrototype> Markings)>();
+
+        foreach (var (category, points) in speciesMarkingPoints.Points)
+        {
+            if (category is MarkingCategories.Hair or MarkingCategories.FacialHair || points.Points <= 0)
+                continue;
+
+            var candidates = markingManager.MarkingsByCategoryAndSpecies(category, species).Values
+                .Where(marking => markingManager.CanBeApplied(species, sex, marking, protoMan))
+                .ToList();
+
+            if (candidates.Count > 0)
+                availableMarkings.Add((category, candidates));
+        }
+
+        var markingCount = availableMarkings.Count == 0 ? 0 : random.Next(1, Math.Min(3, availableMarkings.Count) + 1);
+        for (var i = 0; i < markingCount; i++)
+        {
+            var categoryIndex = random.Next(availableMarkings.Count);
+            var (category, candidates) = availableMarkings[categoryIndex];
+            availableMarkings.RemoveAt(categoryIndex);
+
+            var marking = random.Pick(candidates);
+            var colors = MarkingColoring.GetMarkingLayerColors(marking, newSkinColor, newEyeColor, markingSet);
+            markingSet.AddBack(category, new Marking(marking.ID, colors, marking.ForcedGlowing));
+        }
+        // Starlight - end
+
+        #region Starlight
         var speciesPrototype = IoCManager.Resolve<IPrototypeManager>().Index<SpeciesPrototype>(species);
         var newWidth = random.NextFloat(speciesPrototype.MinWidth, speciesPrototype.MaxWidth);
         var newHeight = random.NextFloat(speciesPrototype.MinHeight, speciesPrototype.MaxHeight);
-        //starlight end
 
-        return new HumanoidCharacterAppearance(newHairStyle, newHairColor, false, newFacialHairStyle, newHairColor, false, newEyeColor, false, newSkinColor, new (), newWidth, newHeight); //starlight, glowing
+        return new HumanoidCharacterAppearance(newHairStyle, newHairColor, false, newFacialHairStyle, newHairColor, false, newEyeColor, false, newSkinColor, markingSet.GetForwardEnumerator().ToList(), newWidth, newHeight); // Starlight
 
+        // We still need randomize color since no visual nubody
         float RandomizeColor(float channel)
         {
             return MathHelper.Clamp01(channel + random.Next(-25, 25) / 100f);
         }
+        #endregion
     }
 
     public static Color ClampColor(Color color)
@@ -270,6 +304,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         var hairColor = ClampColor(appearance.HairColor);
         var facialHairColor = ClampColor(appearance.FacialHairColor);
         var eyeColor = ClampColor(appearance.EyeColor);
+        var eyeGlow = appearance.EyeGlowing; //starlight
 
         var width = appearance.Width; //starlight
         var height = appearance.Height; //starlight
@@ -312,9 +347,10 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             skinColor = strategy.EnsureVerified(skinColor);
 
             // Starlight - Start
-            if (!Humanoid.EyeColor.VerifyEyeColor(speciesProto.EyeColoration, eyeColor))
+            if (!Humanoid.EyeColor.VerifyEyeColor(speciesProto.EyeColoration, eyeColor, glow: eyeGlow))
             {
                 eyeColor = Humanoid.EyeColor.ValidEyeColor(speciesProto.EyeColoration, eyeColor);
+                eyeGlow = Humanoid.EyeColor.ValidEyeGlow(speciesProto.EyeColoration, eyeGlow) ?? eyeGlow;
             }
 
             // this isn't a clamp, it's a reset if either is out of range
@@ -336,14 +372,14 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             facialHairColor,
             appearance.FacialHairGlowing, //starlight
             eyeColor,
-            appearance.EyeGlowing, //starlight
+            eyeGlow, //starlight
             skinColor,
             markingSet.GetForwardEnumerator().ToList(),
             width, //starlight
             height); //starlight
     }
 
-    public bool MemberwiseEquals(ICharacterAppearance maybeOther)
+    public bool MemberwiseEquals(HumanoidCharacterAppearance maybeOther)
     {
         if (maybeOther is not HumanoidCharacterAppearance other) return false;
         if (HairStyleId != other.HairStyleId) return false;

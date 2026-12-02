@@ -179,20 +179,9 @@
 #    minCollectionSize: 7
 #    maxCollectionSize: 12
 #    verifyMapExistence: false
-#    checkStealAreas: false
-#  - type: Objective
+##  - type: Objective
 #    difficulty: 0.3
 # Starlight end
-
-- type: entity
-  parent: BaseThiefStealObjective
-  id: CyberneticMantleStealObjective
-  components:
-  - type: StealCondition
-    stealGroup: CyberneticMantles
-    verifyMapExistence: true
-  - type: Objective
-    difficulty: 1.2
 
 # steal item
 

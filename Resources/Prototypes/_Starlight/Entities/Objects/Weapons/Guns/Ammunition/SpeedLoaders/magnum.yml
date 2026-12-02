@@ -1,7 +1,7 @@
 - type: entity
   id: SpeedLoaderMagnumRubber
-  name: "speed loader (.45 ACP rubber)"
-  parent: [ BaseSpeedLoaderMagnum, BaseSecurityContraband ]
+  name: "speed loader (.45 magnum rubber)"
+  parent: [ BaseContrabandTier2, BaseSpeedLoaderMagnum, BaseSecurityContraband ] # Blimpuf
   components:
   - type: BallisticAmmoProvider
     proto: CartridgePV45ACPRubber

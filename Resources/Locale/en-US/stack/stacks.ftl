@@ -15,14 +15,14 @@ stack-reinforced-plasma-glass = reinforced plasma glass
 stack-reinforced-uranium-glass = reinforced uranium glass
 stack-gunpowder = gunpowder
 stack-cardboard = cardboard
+stack-cloth = cloth
+stack-silk = silk
+stack-cotton = cotton
+stack-durathread = durathread
 
 stack-bones = {$amount ->
     [1] bone
     *[other] bones
-}
-stack-cloth = {$amount ->
-    [1] cloth
-    *[other] cloths
 }
 stack-lv-cable = {$amount ->
     [1] lv cable
@@ -44,10 +44,6 @@ stack-wood-plank = {$amount ->
     [1] wood plank
     *[other] wood planks
 }
-stack-durathread = {$amount ->
-    [1] durathread
-    *[other] durathreads
-}
 stack-rods = {$amount ->
     [1] rod
     *[other] rods
@@ -67,14 +63,6 @@ stack-paper = {$amount ->
 stack-diamond = {$amount ->
     [1] diamond
     *[other] diamonds
-}
-stack-silk = {$amount ->
-    [1] silk
-    *[other] silks
-}
-stack-cotton = {$amount ->
-    [1] cotton
-    *[other] cottons
 }
 stack-artifact-fragment = artifact {$amount ->
     [1] fragment
@@ -135,28 +123,37 @@ stack-dark-tile = dark tile
 stack-dark-steel-diagonal-mini-tile = dark steel diagonal mini tile
 stack-dark-steel-diagonal-tile = dark steel diagonal tile
 stack-dark-steel-herringbone = dark steel herringbone
+stack-dark-steel-horizontal-slats-tile-bordered = dark steel bordered horizontal slat tile
 stack-dark-steel-mini-tile = dark steel mini tile
 stack-dark-steel-mono-tile = dark steel mono tile
 stack-dark-steel-pavement = dark steel pavement
 stack-dark-steel-vertical-pavement = dark steel vertical pavement
+stack-dark-steel-vertical-slats-tile-bordered = dark steel bordered vertical slat tile
+stack-dark-steel-slats-tile-continuous = dark steel continuous slat tile
 stack-offset-dark-steel-tile = offset dark steel tile
 stack-offset-steel-tile = offset steel tile
 stack-steel-diagonal-mini-tile = steel diagonal mini tile
 stack-steel-diagonal-tile = steel diagonal tile
 stack-steel-herringbone = steel herringbone
+stack-steel-horizontal-slats-tile-bordered = steel bordered horizontal slat tile
 stack-steel-mini-tile = steel mini tile
 stack-steel-mono-tile = steel mono tile
 stack-steel-pavement = steel pavement
 stack-steel-vertical-pavement = steel vertical pavement
+stack-steel-vertical-slats-tile-bordered = steel bordered vertical slat tile
+stack-steel-slats-tile-continuous = steel continuous slat tile
 stack-white-tile = white tile
 stack-offset-white-steel-tile = offset white steel tile
 stack-white-steel-diagonal-mini-tile = white steel diagonal mini tile
 stack-white-steel-diagonal-tile = white steel diagonal tile
 stack-white-steel-herringbone = white steel herringbone
+stack-white-steel-horizontal-slats-tile-bordered = white steel bordered horizontal slat tile
 stack-white-steel-mini-tile = white steel mini tile
 stack-white-steel-mono-tile = white steel mono tile
 stack-white-steel-pavement = white steel pavement
 stack-white-steel-vertical-pavement = white steel vertical pavement
+stack-white-steel-vertical-slats-tile-bordered = white steel bordered vertical slat tile
+stack-white-steel-slats-tile-continuous = white steel continuous slat tile
 stack-steel-dark-checker-tile = steel dark checker tile
 stack-steel-light-checker-tile = steel light checker tile
 stack-steel-tile = steel tile

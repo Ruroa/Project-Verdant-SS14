@@ -1,7 +1,7 @@
 - type: entity
   parent: [BaseSpeciesPickupable, BaseMobNeocyte]
   id: BaseMobNeoFelionoid
-  name: Urist McFelinster
+  name: Urist McMeowster
   abstract: true
   components:
   - type: LanguageKnowledge
@@ -25,17 +25,34 @@
     prototype: NeoFelionoid
     requiredLegs: 2
   - type: OwOAccent
+  - type: Tiredness
+    sleepRecoveryMultiplier: 15
+    severeTirednessMovementSpeedModifier: 0.95
+    maximumTirednessMovementSpeedModifier: 0.75
+  - type: RegenerativeSleep
+    updateInterval: 1s
+    healingPerUpdate:
+      mixmax:
+        value: 1
+        types:
+        - Heat
+        - Cold
+        - Blunt
+        - Slash
+        - Piercing
+        - Bloodloss
+    bleedHealPerUpdate: 0.25
+  - type: LightSleep
   - type: MobThresholds
     thresholds:
       0: Alive
       85: Critical
-      150: Dead
+      170: Dead
   - type: SlowOnDamage
     speedModifierThresholds:
       51: 0.7 # 60%
       68: 0.5 # 80%
   - type: Butcherable
-    butcheringType: Spike
     spawned:
     - id: FoodMeat
       amount: 3
@@ -70,10 +87,6 @@
         emote: Hisses
         showInChat: false
   - type: Vocal
-    sounds:
-      Male: NeoFelionoidMSounds
-      Female: NeoFelionoidFSounds
-      Unsexed: NeoFelionoidMSounds
   - type: Tag
     tags:
     - CanPilot
