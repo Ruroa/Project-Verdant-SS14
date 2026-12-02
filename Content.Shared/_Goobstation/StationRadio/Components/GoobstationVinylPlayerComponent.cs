@@ -4,7 +4,7 @@ using Robust.Shared.GameStates;
 namespace Content.Shared._Goobstation.StationRadio.Components; // Starlight - _Goob -> _Goobstation
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class VinylPlayerComponent : Component
+public sealed partial class GoobstationVinylPlayerComponent : Component
 {
     /// <summary>
     /// Should the vinyl player relay to radios around the station, should only be true for the radiostation vinyl player

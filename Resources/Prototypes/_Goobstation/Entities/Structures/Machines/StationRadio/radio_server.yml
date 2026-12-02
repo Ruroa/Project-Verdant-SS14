@@ -19,7 +19,7 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
-  - type: StationRadioServer
+  - type: GoobstationStationRadioServer
   - type: DeviceLinkSource
     ports:
     - StationRadioServerPort
@@ -65,4 +65,4 @@
   - type: Rotatable
   - type: Machine
     board: StationRadioRigCircuitboard
-  - type: RadioRig
+  - type: GoobstationRadioRig

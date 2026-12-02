@@ -45,12 +45,12 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<VinylPlayerComponent, VinylInsertedEvent>(OnVinylInserted);
-        SubscribeLocalEvent<VinylPlayerComponent, VinylRemovedEvent>(OnVinylRemoved);
-        SubscribeLocalEvent<VinylSummonRuleComponent, VinylFinishedEvent>(OnVinylFinished);//Starlight: Eventify vinyl finishing.
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, VinylInsertedEvent>(OnVinylInserted);
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, VinylRemovedEvent>(OnVinylRemoved);
+        SubscribeLocalEvent<GoobstationVinylSummonRuleComponent, VinylFinishedEvent>(OnVinylFinished);//Starlight: Eventify vinyl finishing.
     }
 
-    private void OnVinylInserted(EntityUid uid, VinylPlayerComponent player, ref VinylInsertedEvent args)
+    private void OnVinylInserted(EntityUid uid, GoobstationVinylPlayerComponent player, ref VinylInsertedEvent args)
     {
         var playerUid = uid;
         var vinylUid = args.Vinyl;
@@ -58,7 +58,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         void QueueSafeEject() => Timer.Spawn(0, () => EjectVinyl(playerUid, vinylUid)); //starlight edit: one-liner, and moved above the Validation
 
         // Check if the inserted entity has the summon rule component / A song
-        if (!TryComp<VinylComponent>(vinylUid, out var vinylComp) //starlight edit: Track any vinyl playing.
+        if (!TryComp<GoobstationVinylComponent>(vinylUid, out var vinylComp) //starlight edit: Track any vinyl playing.
             || vinylComp.Song == null)
         {
             QueueSafeEject();
@@ -98,7 +98,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
         _trackingVinyls[vinylUid] = new TrackingData(playerUid, endTime);
     }
 
-    private void OnVinylRemoved(EntityUid uid, VinylPlayerComponent player, ref VinylRemovedEvent args)
+    private void OnVinylRemoved(EntityUid uid, GoobstationVinylPlayerComponent player, ref VinylRemovedEvent args)
     {
         // Stop tracking if the vinyl is removed
         _trackingVinyls.Remove(args.Vinyl);
@@ -176,7 +176,7 @@ public sealed partial class VinylSummonRuleSystem : EntitySystem
     }
 
     #region Starlight: Eventify Vinyl finishing.
-    private void OnVinylFinished(Entity<VinylSummonRuleComponent> entity, ref VinylFinishedEvent _)
+    private void OnVinylFinished(Entity<GoobstationVinylSummonRuleComponent> entity, ref VinylFinishedEvent _)
     {
         // Resolve the game rule ID and get the threat prototype if available
         var ruleId = ResolveGameRule(entity.Comp.GameRule, out var threat);

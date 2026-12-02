@@ -5,7 +5,7 @@
   name: "CD: Bill Movie"
   description: A CD containing a prerecorded advertisement for an upcoming movie.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/bill_movie.ogg
 
@@ -15,7 +15,7 @@
   name: "CD: Captain Training"
   description: A CD containing a prerecorded advertisement for Captain Training.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/captain_training.ogg
 
@@ -25,7 +25,7 @@
   name: "CD: Cargonia Recruitment"
   description: A CD containing a prerecorded advertisement for Cargonia Recruitment.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/cargonia.ogg
 
@@ -35,7 +35,7 @@
   name: "CD: Chemistry Advertisement"
   description: A CD containing a prerecorded advertisement for the station's chemistry department.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/chemistry.ogg
 
@@ -45,7 +45,7 @@
   name: "CD: Cloning PSA"
   description: A CD containing a prerecorded public service announcement for the station's cloning facilities.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/cloning_psa.ogg
 
@@ -55,7 +55,7 @@
   name: "CD: Danito's Burritos"
   description: A CD containing a prerecorded advertisement for Danito's Burritos.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/danitos_burritos.ogg
 
@@ -65,7 +65,7 @@
   name: "CD: Dan's Golden Tickets"
   description: A CD containing a prerecorded advertisement for Dan's Golden Tickets. Coming to a station near you!
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/dans_tickets.ogg
 
@@ -75,7 +75,7 @@
   name: "CD: Pope Crunch Cereal"
   description: A CD containing a prerecorded advertisement for Pope Crunch Cereal.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/pope_crunch_cereal.ogg
 
@@ -85,7 +85,7 @@
   name: "CD: Dan's Quick Noodles"
   description: A CD containing a prerecorded advertisement for Dan's Quick Noodles.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/quick_noodles.ogg
 
@@ -95,7 +95,7 @@
   name: "CD: Become Silicon"
   description: A CD containing a prerecorded advertisement from your local silicon overlord.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/adverts/overlord.ogg
 
@@ -105,7 +105,7 @@
   name: "CD: Security PSA"
   description: A CD containing a prerecorded public service announcement for the station's security department.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/security_psa.ogg
 
@@ -116,7 +116,7 @@
   name: "CD: Amusing Duck"
   description: A CD containing a prerecorded message from an amusing duck.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/amusing_duck.ogg
 
@@ -129,7 +129,7 @@
   components:
   - type: Sprite
     state: jne-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/JNE.ogg
 
@@ -141,7 +141,7 @@
   components:
   - type: Sprite
     state: jne-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/NextUp.ogg
 
@@ -153,7 +153,7 @@
   components:
   - type: Sprite
     state: jne-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/Ninja.ogg
 
@@ -167,7 +167,7 @@
   components:
   - type: Sprite
     state: synd-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/syndicateFM.ogg
 
@@ -179,10 +179,10 @@
   components:
   - type: Sprite
     state: synd-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/numbersShort.ogg # Short version of numbers and takes 171 seconds to summon a threat.
-  - type: VinylSummonRule # This CD summons a random station threat from the following gamerule.
+  - type: GoobstationVinylSummonRule # This CD summons a random station threat from the following gamerule.
     gameRule: NumberStationThreats
 
 - type: entity
@@ -193,10 +193,10 @@
   components:
   - type: Sprite
     state: nt-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/numbers.ogg # This is the long version of numbers and takes 275 seconds to summon a threat.
-  - type: VinylSummonRule
+  - type: GoobstationVinylSummonRule
     gameRule: NumberStationThreats
 
 - type: entity
@@ -208,10 +208,10 @@
   components:
   - type: Sprite
     state: synd-cd
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/numbersAdmin.ogg # Super sped up version of numbers which will summon a threat in about 15 seconds.
-  - type: VinylSummonRule
+  - type: GoobstationVinylSummonRule
     gameRule: NumberStationThreats
 
 # Nuclear Operative Contraband CDs
@@ -221,7 +221,7 @@
   name: "CD: Commander Announcement"
   description: A CD containing an announcement from the Nuclear Operatives Commander, crashing out at the station's Captain.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/commander_announcement.ogg
 
@@ -231,7 +231,7 @@
   name: "CD: Commander Figurines"
   description: A CD containing a secret recording of the Nuclear Operatives Commander playing with figurines.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/commander_figurines.ogg
 
@@ -241,7 +241,7 @@
   name: "CD: Commander Resignation"
   description: A CD containing the Nuclear Operatives Commander's resignation.
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/commander_resignation.ogg
 
@@ -251,6 +251,6 @@
   name: "CD: Commander Support"
   description: A CD containing a recording of the Nuclear Operatives Commander complaining to the Syndicate customer support department!
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/CDs/misc/commander_support.ogg

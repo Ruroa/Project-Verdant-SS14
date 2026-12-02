@@ -41,7 +41,7 @@
   - type: Appearance
   - type: WiresPanel
   - type: WiresVisuals
-  - type: VinylPlayer
+  - type: GoobstationVinylPlayer
   - type: Machine
     board: VinylPlayerCircuitboard
   - type: ApcPowerReceiver

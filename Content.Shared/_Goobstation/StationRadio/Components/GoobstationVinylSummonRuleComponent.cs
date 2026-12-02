@@ -8,7 +8,7 @@ namespace Content.Shared._Goobstation.StationRadio.Components; // Starlight - _G
 /// Component that allows a vinyl disk to spawn a game rule when it finishes playing.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-public sealed partial class VinylSummonRuleComponent : Component
+public sealed partial class GoobstationVinylSummonRuleComponent : Component
 {
     /// <summary>
     /// The game rule prototype to spawn when the vinyl finishes playing.

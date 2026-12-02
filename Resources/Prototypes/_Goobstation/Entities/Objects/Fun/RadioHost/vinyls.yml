@@ -11,7 +11,7 @@
     - state: default
     - state: label
       color: "#7860cf"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/AirportLounge.ogg
 
@@ -27,7 +27,7 @@
     - state: default
     - state: label
       color: "#179682"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/BoogieParty.ogg
 
@@ -43,7 +43,7 @@
     - state: default
     - state: label
       color: "#623544"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/BurnTheWorldWaltz.ogg
 
@@ -59,7 +59,7 @@
     - state: default
     - state: label
       color: "#06e22b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/Corncob.ogg
 
@@ -75,7 +75,7 @@
     - state: default
     - state: label
       color: "#d4c0e7"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/DeadlyRoulette.ogg
 
@@ -91,7 +91,7 @@
     - state: default
     - state: label
       color: "#fe9c24"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/FeralAngelWaltz.ogg
 
@@ -107,7 +107,7 @@
     - state: default
     - state: label
       color: "#fc5442"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/JingleBells.ogg
 
@@ -123,7 +123,7 @@
     - state: default
     - state: label
       color: "#1c5121"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/LateNightRadio.ogg
 
@@ -139,7 +139,7 @@
     - state: default
     - state: label
       color: "#9515b8"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/MesmerizingGalaxyLoop.ogg
 
@@ -155,7 +155,7 @@
     - state: default
     - state: label
       color: "#20c4ea"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/NightInVenice.ogg
 
@@ -173,7 +173,7 @@
     - state: label
       color: "#67659e"
   # Starlight-end
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/SpaceJazz.ogg
 
@@ -189,7 +189,7 @@
     - state: default
     - state: label
       color: "#f2f0d7"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/KevinMacleod/VibingOverVenus.ogg
 
@@ -207,7 +207,7 @@
     - state: default
     - state: label
       color: "#9aca6a"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/christmassong.ogg
 
@@ -225,7 +225,7 @@
     - state: default
     - state: label
       color: "#fd99b8"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/AlsoSprachZarathustra.ogg
 
@@ -241,7 +241,7 @@
     - state: default
     - state: label
       color: "#393c39"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/RussianDance.ogg
 
@@ -257,7 +257,7 @@
     - state: default
     - state: label
       color: "#3383c4"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/TheFlowerDuet.ogg
 
@@ -273,7 +273,7 @@
     - state: default
     - state: label
       color: "#bfd3e2"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/WinterVivaldi.ogg
 
@@ -289,7 +289,7 @@
     - state: default
     - state: label
       color: "#07db3c"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/CelloSuite.ogg
 
@@ -305,7 +305,7 @@
     - state: default
     - state: label
       color: "#2202c6"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/RideOfTheValkyries.ogg
 
@@ -321,7 +321,7 @@
     - state: default
     - state: label
       color: "#638414"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/PMMusic/RomeoAndJuliet.ogg
 
@@ -333,7 +333,7 @@
   name: "vinyl: Maxi"
   description: "An exciting rock/metal song. By: Goonstation" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/maxi.ogg
 
@@ -343,7 +343,7 @@
   name: "vinyl: Xtra"
   description: "An exciting rock/metal song. By: Goonstation" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/xtra.ogg
 
@@ -353,7 +353,7 @@
   name: "vinyl: Giga"
   description: "An exciting rock/metal song. By: Goonstation" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/giga.ogg
 
@@ -369,7 +369,7 @@
     - state: default
     - state: label
       color: "#f048e1"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/everyone_is_so_alive.ogg
 
@@ -385,7 +385,7 @@
     - state: default
     - state: label
       color: "#a6f9ef"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/high_technologic_beat.ogg
 
@@ -401,7 +401,7 @@
     - state: default
     - state: label
       color: "#d9941c"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/after_party.ogg
 
@@ -417,7 +417,7 @@
     - state: default
     - state: label
       color: "#bbd0e1"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/it_feels_good_to_be_alive_too.ogg
 
@@ -433,7 +433,7 @@
     - state: default
     - state: label
       color: "#db6786"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/funkadelic.ogg
 
@@ -449,7 +449,7 @@
     - state: default
     - state: label
       color: "#c6a6e9"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/lunch.ogg
 
@@ -465,7 +465,7 @@
     - state: default
     - state: label
       color: "#45832f"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/groovy.ogg
 
@@ -484,7 +484,7 @@
     - state: default
     - state: label
       color: "#c6a6e9"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/anonymous.ogg
 
@@ -503,7 +503,7 @@
     - state: default
     - state: label
       color: "#cec55b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/distant_star.ogg
 
@@ -522,7 +522,7 @@
     - state: default
     - state: label
       color: "#cd5c04"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/EphedrineOverdose.ogg
 
@@ -538,7 +538,7 @@
     - state: default
     - state: label
       color: "#3b67b1"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/GetThatAntag.ogg
 
@@ -554,7 +554,7 @@
     - state: default
     - state: label
       color: "#b46929"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/GreytideSong.ogg
 
@@ -570,7 +570,7 @@
     - state: default
     - state: label
       color: "#6de56e"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/NUKIES_TRAP.ogg
 
@@ -586,7 +586,7 @@
     - state: default
     - state: label
       color: "#a69250"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/RunningOutCover.ogg
 
@@ -602,7 +602,7 @@
     - state: default
     - state: label
       color: "#c55ab3"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/SponsoredBySyndicate.ogg
 
@@ -618,7 +618,7 @@
     - state: default
     - state: label
       color: "#c1f6ed"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/TraitorousIntent.ogg
 
@@ -634,7 +634,7 @@
     - state: default
     - state: label
       color: "#22264b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/mrjajkes/violet.ogg
 
@@ -654,7 +654,7 @@
     - state: default
     - state: label
       color: "#c1f6ed"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/waystations.ogg
 
@@ -670,7 +670,7 @@
     - state: default
     - state: label
       color: "#5f5d70"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/upbeat_1.ogg
 
@@ -686,7 +686,7 @@
     - state: default
     - state: label
       color: "#06ad7b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/upbeat_2.ogg
 
@@ -702,7 +702,7 @@
     - state: default
     - state: label
       color: "#420d38"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/planets.ogg
 
@@ -718,7 +718,7 @@
     - state: default
     - state: label
       color: "#3fa890"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/chill_1.ogg
 
@@ -734,7 +734,7 @@
     - state: default
     - state: label
       color: "#363948"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/chill_2.ogg
 
@@ -750,7 +750,7 @@
     - state: default
     - state: label
       color: "#560b76"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/chill_3.ogg
 
@@ -766,7 +766,7 @@
     - state: default
     - state: label
       color: "#17b800"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/chill_4.ogg
 
@@ -782,7 +782,7 @@
     - state: default
     - state: label
       color: "#cbf456"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/beaches.ogg
 
@@ -798,7 +798,7 @@
     - state: default
     - state: label
       color: "#1b3c96"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/dance_on_a_space_volcano.ogg
 
@@ -808,7 +808,7 @@
   name: "vinyl: Floaty"
   description: "A slow pace hypnotic tune. By: aquariofury, Not Tom" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/floaty.ogg
 
@@ -824,7 +824,7 @@
     - state: default
     - state: label
       color: "#5e2daa"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/graveyard.ogg
 
@@ -840,7 +840,7 @@
     - state: default
     - state: label
       color: "#ff7e77"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/riverdancer.ogg
 
@@ -856,7 +856,7 @@
     - state: default
     - state: label
       color: "#b123dc"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/space_gardener.ogg
 
@@ -872,7 +872,7 @@
     - state: default
     - state: label
       color: "#6cbda3"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/key_lime.ogg
 
@@ -882,7 +882,7 @@
   name: "vinyl: Lay Egg Is True"
   description: "A face pace electronic tune. By: WyrdDoe" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/lay_egg_is_true.ogg
 
@@ -898,7 +898,7 @@
     - state: default
     - state: label
       color: "#526575"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/monkey_riot.ogg
 
@@ -914,7 +914,7 @@
     - state: default
     - state: label
       color: "#0a922b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/oh_no_evil_star.ogg
 
@@ -930,7 +930,7 @@
     - state: default
     - state: label
       color: "#cc2f54"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/repose.ogg
 
@@ -946,7 +946,7 @@
     - state: default
     - state: label
       color: "#2c5e0b"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/adventure_3.ogg
 
@@ -962,7 +962,7 @@
     - state: default
     - state: label
       color: "#8e54fa"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/adventure_4.ogg
 
@@ -978,7 +978,7 @@
     - state: default
     - state: label
       color: "#e20e8f"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/adventure_5.ogg
 
@@ -994,7 +994,7 @@
     - state: default
     - state: label
       color: "#831e30"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/atlas.ogg
 
@@ -1010,7 +1010,7 @@
     - state: default
     - state: label
       color: "#2c9040"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/atmosphere.ogg
 
@@ -1026,7 +1026,7 @@
     - state: default
     - state: label
       color: "#0fccb8"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/banjo1.ogg
 
@@ -1042,7 +1042,7 @@
     - state: default
     - state: label
       color: "#a68fd1"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/biodome.ogg
 
@@ -1058,7 +1058,7 @@
     - state: default
     - state: label
       color: "#025693"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/black_wing_interface.ogg
 
@@ -1074,7 +1074,7 @@
     - state: default
     - state: label
       color: "#3c4c3e"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/bumblebee.ogg
 
@@ -1090,7 +1090,7 @@
     - state: default
     - state: label
       color: "#c38cad"
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/cloudskymanguy.ogg
 
@@ -1100,7 +1100,7 @@
   name: "vinyl: Journey"
   description: "A upbeat electronic tune. By: OpenTTD" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/OpenTTDJourney.ogg
 
@@ -1110,7 +1110,7 @@
   name: "forgotten vinyl"
   description: "A song that we have all heard. Just not this bad... By: LuciferMkshelter" #SL  Addition
   components:
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/peakasshole.ogg
 
@@ -1127,7 +1127,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/buttris.ogg
 
@@ -1143,7 +1143,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/we_are_number_two.ogg
 
@@ -1159,7 +1159,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/uguu.ogg
 
@@ -1175,7 +1175,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/poo.ogg
 
@@ -1191,7 +1191,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/disco_poo.ogg
 
@@ -1207,7 +1207,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/core_of_poo.ogg
 
@@ -1223,7 +1223,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/fart_elise.ogg
 
@@ -1239,7 +1239,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/honkmas.ogg
 
@@ -1255,7 +1255,7 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/eggshell.ogg
 
@@ -1270,6 +1270,6 @@
     - state: default
     - state: label
       color: brown
-  - type: Vinyl
+  - type: GoobstationVinyl
     song:
       path: /Audio/_Goobstation/RadioStation/Vinyls/music/goonstation/Fart/warriors_honk.ogg

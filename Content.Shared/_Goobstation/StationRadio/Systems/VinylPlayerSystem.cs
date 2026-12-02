@@ -26,20 +26,20 @@ public sealed partial class VinylPlayerSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<VinylPlayerComponent, EntInsertedIntoContainerMessage>(OnVinylInserted);
-        SubscribeLocalEvent<VinylPlayerComponent, EntRemovedFromContainerMessage>(OnVinylRemove);
-        SubscribeLocalEvent<VinylPlayerComponent, DestructionEventArgs>(OnDestruction);
-        SubscribeLocalEvent<VinylPlayerComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, EntInsertedIntoContainerMessage>(OnVinylInserted);
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, EntRemovedFromContainerMessage>(OnVinylRemove);
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, DestructionEventArgs>(OnDestruction);
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, PowerChangedEvent>(OnPowerChanged);
 
-        SubscribeLocalEvent<VinylPlayerComponent, ExaminedEvent>(OnExamined); // Starlight - Shift Click to view what Vinyl is inserted.
+        SubscribeLocalEvent<GoobstationVinylPlayerComponent, ExaminedEvent>(OnExamined); // Starlight - Shift Click to view what Vinyl is inserted.
     }
 
-    private void OnPowerChanged(EntityUid uid, VinylPlayerComponent comp, PowerChangedEvent args)
+    private void OnPowerChanged(EntityUid uid, GoobstationVinylPlayerComponent comp, PowerChangedEvent args)
     {
         if (comp.SoundEntity != null && !args.Powered)
             comp.SoundEntity = _audio.Stop(comp.SoundEntity);
 
-        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<StationRadioServerComponent>(server, out var serverComp)) // Starlight - Add Station Radio Resume Play
+        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<GoobstationStationRadioServerComponent>(server, out var serverComp)) // Starlight - Add Station Radio Resume Play
             return;
 
         // Starlight - Start - Add Station Radio Resume Play
@@ -55,9 +55,9 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         }
     }
 
-    private void OnDestruction(EntityUid uid, VinylPlayerComponent comp, DestructionEventArgs args)
+    private void OnDestruction(EntityUid uid, GoobstationVinylPlayerComponent comp, DestructionEventArgs args)
     {
-        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<StationRadioServerComponent>(server, out var serverComp)) // Starlight - Add Station Radio Resume Play
+        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<GoobstationStationRadioServerComponent>(server, out var serverComp)) // Starlight - Add Station Radio Resume Play
             return;
 
         // Starlight - Start - Add Station Radio Resume Play
@@ -73,9 +73,9 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         }
     }
 
-    private void OnVinylInserted(EntityUid uid, VinylPlayerComponent comp, EntInsertedIntoContainerMessage args)
+    private void OnVinylInserted(EntityUid uid, GoobstationVinylPlayerComponent comp, EntInsertedIntoContainerMessage args)
     {
-        if (!TryComp(args.Entity, out VinylComponent? vinylcomp) || _net.IsClient || vinylcomp.Song == null || !_power.IsPowered(uid))
+        if (!TryComp(args.Entity, out GoobstationVinylComponent? vinylcomp) || _net.IsClient || vinylcomp.Song == null || !_power.IsPowered(uid))
             return;
 
         var audio = _audio.PlayPredicted(vinylcomp.Song, uid, uid, comp.DefaultParams); // Starlight - Dehardcode Params
@@ -86,7 +86,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         var ev = new VinylInsertedEvent(args.Entity);
         RaiseLocalEvent(uid, ref ev);
 
-        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<StationRadioServerComponent>(server, out var serverComp)) // Starlight - Start - Add Station Radio Resume Play
+        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<GoobstationStationRadioServerComponent>(server, out var serverComp)) // Starlight - Start - Add Station Radio Resume Play
             return;
 
         // Starlight - Start - Add Station Radio Resume Play
@@ -103,7 +103,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         }
     }
 
-    private void OnVinylRemove(EntityUid uid, VinylPlayerComponent comp, EntRemovedFromContainerMessage args)
+    private void OnVinylRemove(EntityUid uid, GoobstationVinylPlayerComponent comp, EntRemovedFromContainerMessage args)
     {
         if (comp.SoundEntity != null)
             comp.SoundEntity = _audio.Stop(comp.SoundEntity);
@@ -112,7 +112,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         var ev = new VinylRemovedEvent(args.Entity);
         RaiseLocalEvent(uid, ref ev);
 
-        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<StationRadioServerComponent>(server, out var serverComp)) // Starlight - Start - Add Station Radio Resume Play
+        if (!_stationRadio.TryGetLinkedPoweredServer(uid, out var server) || !TryComp<GoobstationStationRadioServerComponent>(server, out var serverComp)) // Starlight - Start - Add Station Radio Resume Play
             return;
 
         // Starlight - Start - Add Station Radio Resume Play
@@ -134,7 +134,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         {
             foreach (var linked in source.LinkedPorts.Keys)
             {
-                if (HasComp<RadioRigComponent>(linked) && CheckForRadioServer(linked))
+                if (HasComp<GoobstationRadioRigComponent>(linked) && CheckForRadioServer(linked))
                 {
                     return true;
                 }
@@ -149,7 +149,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
         {
             foreach (var linked in source.LinkedSources)
             {
-                if (HasComp<StationRadioServerComponent>(linked))
+                if (HasComp<GoobstationStationRadioServerComponent>(linked))
                 {
                     return true;
                 }
@@ -162,7 +162,7 @@ public sealed partial class VinylPlayerSystem : EntitySystem
     /// <summary>
     /// Show what vinyl is currently inserted when examined.
     /// </summary>
-    private void OnExamined(EntityUid uid, VinylPlayerComponent comp, ref ExaminedEvent args)
+    private void OnExamined(EntityUid uid, GoobstationVinylPlayerComponent comp, ref ExaminedEvent args)
     {
         if (!_container.TryGetContainer(uid, "vinyl", out var container) || container.ContainedEntities.Count == 0) // confirm actual container ID
         {

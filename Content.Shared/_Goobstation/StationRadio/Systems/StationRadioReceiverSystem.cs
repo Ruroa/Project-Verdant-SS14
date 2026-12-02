@@ -30,9 +30,9 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 
         SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, MapInitEvent>(OnReceiverMapInit); // Starlight - Add Radio Resume Play
 
-        SubscribeLocalEvent<StationRadioServerComponent, PowerChangedEvent>(OnServerPowerChanged); // Starlight - Fix Server Broadcasting Music with no power.
-        SubscribeLocalEvent<StationRadioServerComponent, EntityTerminatingEvent>(OnServerTerminating); // Starlight - When Server is destroyed, it should stop broadcasting.
-        SubscribeLocalEvent<RadioRigComponent, EntityTerminatingEvent>(OnRigTerminating); // Starlight - When Rig is destroyed, it should stop broadcasting.
+        SubscribeLocalEvent<GoobstationStationRadioServerComponent, PowerChangedEvent>(OnServerPowerChanged); // Starlight - Fix Server Broadcasting Music with no power.
+        SubscribeLocalEvent<GoobstationStationRadioServerComponent, EntityTerminatingEvent>(OnServerTerminating); // Starlight - When Server is destroyed, it should stop broadcasting.
+        SubscribeLocalEvent<GoobstationRadioRigComponent, EntityTerminatingEvent>(OnRigTerminating); // Starlight - When Rig is destroyed, it should stop broadcasting.
 
         SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs); // Starlight - Alt click to lower volume.
         SubscribeLocalEvent<GoobstationStationRadioReceiverComponent, ExaminedEvent>(OnExamined); // Starlight - Shift Click to view what volume the radio is at.
@@ -83,7 +83,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        if (!TryGetLinkedPoweredServer(uid, out var server) || !TryComp<StationRadioServerComponent>(server, out var serverComp))
+        if (!TryGetLinkedPoweredServer(uid, out var server) || !TryComp<GoobstationStationRadioServerComponent>(server, out var serverComp))
             return;
 
         if (serverComp.CurrentSong == null || serverComp.PlaybackStartTime == null)
@@ -97,7 +97,7 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// Stop broadcasting if the Radio Server loses power, despite the Vinyl Player and Rig still being powered.
     /// Resume play when the server power returns.
     /// </summary>
-    private void OnServerPowerChanged(EntityUid uid, StationRadioServerComponent comp, PowerChangedEvent args)
+    private void OnServerPowerChanged(EntityUid uid, GoobstationStationRadioServerComponent comp, PowerChangedEvent args)
     {
         if (_net.IsClient)
             return;
@@ -179,12 +179,12 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
 
         foreach (var linkedRig in source.LinkedPorts.Keys)
         {
-            if (!HasComp<RadioRigComponent>(linkedRig) || !TryComp<DeviceLinkSinkComponent>(linkedRig, out var sink))
+            if (!HasComp<GoobstationRadioRigComponent>(linkedRig) || !TryComp<DeviceLinkSinkComponent>(linkedRig, out var sink))
                 continue;
 
             foreach (var linkedServer in sink.LinkedSources)
             {
-                if (!HasComp<StationRadioServerComponent>(linkedServer))
+                if (!HasComp<GoobstationStationRadioServerComponent>(linkedServer))
                 continue;
 
                 server = linkedServer;
@@ -215,12 +215,12 @@ public sealed partial class StationRadioReceiverSystem : EntitySystem
     /// <summary>
     /// When the Radio Server is destroyed, stop all station radio receivers.
     /// </summary>
-    private void OnServerTerminating(EntityUid uid, StationRadioServerComponent comp, ref EntityTerminatingEvent args) => StopAllReceivers();
+    private void OnServerTerminating(EntityUid uid, GoobstationStationRadioServerComponent comp, ref EntityTerminatingEvent args) => StopAllReceivers();
 
     /// <summary>
     /// When the Radio Rig is destroyed, stop all station radio receivers.
     /// </summary>
-    private void OnRigTerminating(EntityUid uid, RadioRigComponent comp, ref EntityTerminatingEvent args) => StopAllReceivers();
+    private void OnRigTerminating(EntityUid uid, GoobstationRadioRigComponent comp, ref EntityTerminatingEvent args) => StopAllReceivers();
 
     /// <summary>
     /// Stop the broadcast on server destruction.
