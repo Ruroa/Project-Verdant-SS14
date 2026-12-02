@@ -46,7 +46,7 @@
 - type: entity
   id: LockerSurgeonFilled
   suffix: Filled
-  parent: LockerMedical
+  parent: LockerSurgeon
   components:
   - type: EntityTableContainerFill
     containers:
@@ -129,7 +129,7 @@
 - type: entity
   id: LockerCoronerFilled
   suffix: Filled
-  parent: LockerMedical
+  parent: LockerCoroner
   components:
   - type: EntityTableContainerFill
     containers:
@@ -174,7 +174,7 @@
 - type: entity
   id: LockerVirologistFilled
   suffix: Filled
-  parent: LockerMedical
+  parent: LockerVirologist
   components:
   - type: EntityTableContainerFill
     containers:
@@ -215,7 +215,7 @@
 - type: entity
   id: LockerGeneticistFilled
   suffix: Filled
-  parent: LockerMedical
+  parent: LockerGeneticist
   components:
   - type: EntityTableContainerFill
     containers:

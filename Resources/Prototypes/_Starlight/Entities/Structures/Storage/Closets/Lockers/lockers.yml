@@ -331,7 +331,34 @@
     - type: AccessReader
       access: [["Salvage"]]
 
-# Role lockers used by Starlight fill prototypes.
+# Large cargo and mail lockers
+- type: entity
+  id: LockerCargoLarge
+  name: large cargo technician's locker
+  parent: LockerLargeBaseSecure
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: cargo
+    stateDoorOpen: cargo_open
+    stateDoorClosed: cargo_door
+  - type: AccessReader
+    access: [["Cargo"]]
+
+- type: entity
+  id: LockerMailLarge
+  name: large mail technician's locker
+  parent: LockerLargeBaseSecure
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: mail
+    stateDoorOpen: mail_open
+    stateDoorClosed: mail_door
+  - type: AccessReader
+    access: [["Mail"]]
+
+# Role lockers used by Starlight loadouts and fill prototypes
 - type: entity
   id: LockerSurgeon
   name: surgeon's locker
