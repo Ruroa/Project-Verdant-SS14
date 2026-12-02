@@ -1,6 +1,6 @@
 - type: entity
   name: M1984 service pistol
-  parent: WeaponPistolM1911
+  parent: WeaponPistolN1984
   id: WeaponPistolM1984
   description: A .45 ACP service pistol.
   components:

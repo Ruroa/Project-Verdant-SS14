@@ -793,6 +793,15 @@
       containers:
         board: [ DoorElectronicsWizard ]
 
+# Blackstar
+- type: entity
+  parent: AirlockSecurityLocked
+  id: AirlockBlackstarLocked
+  suffix: Blackstar, Locked
+  components:
+  - type: Wires
+    layoutId: AirlockBlackstar
+
 # Neo-Eclipse
 - type: entity
   parent: Airlock

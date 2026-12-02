@@ -2,7 +2,7 @@
 - type: entity
   id: LockerRoboticistFilled
   suffix: Filled
-  parent: LockerRoboticist
+  parent: LockerScientist
   components:
   - type: EntityTableContainerFill
     containers:

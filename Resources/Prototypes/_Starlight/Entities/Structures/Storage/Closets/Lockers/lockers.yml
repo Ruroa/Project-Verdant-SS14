@@ -330,3 +330,29 @@
       stateDoorClosed: salvagemedic_door
     - type: AccessReader
       access: [["Salvage"]]
+
+# Role lockers used by Starlight fill prototypes.
+- type: entity
+  id: LockerSurgeon
+  name: surgeon's locker
+  parent: LockerMedical
+
+- type: entity
+  id: LockerCoroner
+  name: coroner's locker
+  parent: LockerMedical
+
+- type: entity
+  id: LockerVirologist
+  name: virologist's locker
+  parent: LockerMedical
+
+- type: entity
+  id: LockerGeneticist
+  name: geneticist's locker
+  parent: LockerMedical
+
+- type: entity
+  id: LockerRoboticist
+  name: roboticist's locker
+  parent: LockerScientist

@@ -208,7 +208,7 @@
 # Mercenary vulcan
 - type: entity
   name: H&W FCM-C Vulcan
-  parent: [BaseWeaponRifle, BaseGunWieldable, BaseSecuritySalvageContraband]
+  parent: [BaseWeaponRifle, BaseGunWieldable, BaseSecurityContraband, BaseSalvageContraband]
   id: WeaponRifleVulcan
   description: A civilian medium combat rifle from Hessler & Woch, sold primarily to private security firms and licensed expeditionary contractors. This model is limited to semi-automatic fire with a reduced cyclic rate to satisfy most corporate arms restrictions.
   components:

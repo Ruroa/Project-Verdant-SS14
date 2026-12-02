@@ -121,7 +121,6 @@
     - SolGovPDACrewCollarPDA
     - SolGovPDAMarineCollarPDA
     - SolGovPDASpecOpsCollarPDA
-    - BlackstarCollarPDA
     - CluwneBeastCollarPDA
     - CentCommServiceWorkerCollarPDA
     - CentCommChefCollarPDA
@@ -227,7 +226,6 @@
     - [ DogCollarMixin, SolGovPDACrew ]
     - [ DogCollarMixin, SolGovPDAMarine ]
     - [ DogCollarMixin, SolGovPDASpecOps ]
-    - [ DogCollarMixin, BlackstarPDA ]
     - [ DogCollarMixin, CluwneBeastPDA ]
     - [ DogCollarMixin, CentCommServiceWorkerPDA ]
     - [ DogCollarMixin, CentCommChefPDA ]
@@ -333,7 +331,6 @@
     - SolGov crew collar
     - SolGov marine collar
     - SolGov spec ops collar
-    - Blackstar collar
     - cluwne collar
     - CentComm service worker collar
     - CentComm chef collar

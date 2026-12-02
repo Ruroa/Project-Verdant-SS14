@@ -183,7 +183,7 @@
 - type: entity
   id: LockerCargoLargeFilled
   suffix: Filled
-  parent: LockerCargoLarge
+  parent: LockerCargo
   components:
   - type: EntityTableContainerFill
     containers:
@@ -282,7 +282,7 @@
 - type: entity
   id: LockerMailLargeFilled
   suffix: Filled
-  parent: LockerMailLarge
+  parent: LockerMail
   components:
   - type: EntityTableContainerFill
     containers:
