@@ -24,16 +24,3 @@ public sealed partial class SpeciesPrototype
     [DataField("weight")]
     public double Weight { get; private set; } = 0;
 }
-
-
-[DataDefinition]
-public sealed partial class SpeciesProfileMigration
-{
-    /// <summary>
-    /// Previous species prototype IDs that should be converted to this species.
-    /// Keep every historical ID here so profiles belonging to inactive players
-    /// can still be migrated in the future.
-    /// </summary>
-    [DataField]
-    public HashSet<string> OldSpecies { get; private set; } = [];
-}

@@ -73,55 +73,6 @@ public sealed partial class TurfSystem : EntitySystem
         _tileHasMapAtmosphere = [];
     }
 
-    private bool[] _tileHasMapAtmosphere = [];
-
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        RegisterTileDefinitions();
-        RebuildTileAtmosphereCache();
-    }
-
-    [SubscribeLocalEvent]
-    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
-    {
-        if (!args.WasModified<ContentTileDefinition>())
-            return;
-
-        PreserveTileIds();
-        RebuildTileAtmosphereCache();
-    }
-
-    private void RebuildTileAtmosphereCache()
-    {
-        var maxTileId = 0;
-
-        foreach (var tileDef in _tileDefinitions)
-        {
-            maxTileId = Math.Max(maxTileId, tileDef.TileId);
-        }
-
-        var cache = new bool[maxTileId + 1];
-
-        foreach (var tileDef in _tileDefinitions)
-        {
-            if (tileDef is not ContentTileDefinition contentTile)
-                continue;
-
-            cache[contentTile.TileId] = contentTile.MapAtmosphere;
-        }
-
-        _tileHasMapAtmosphere = cache;
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-
-        _tileHasMapAtmosphere = [];
-    }
-
     /// <summary>
     /// Attempts to get the turf at or under some given coordinates or null if no such turf exists.
     /// </summary>

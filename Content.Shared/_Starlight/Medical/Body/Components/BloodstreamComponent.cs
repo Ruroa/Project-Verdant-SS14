@@ -162,13 +162,6 @@ public sealed partial class BloodstreamComponent : Component
     public Color? BloodReagentColor;
 
     /// <summary>
-    /// Optional visual color for blood reagents from this entity.
-    /// This is stored on the reagent instance, so transferred blood keeps its color.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Color? BloodReagentColor;
-
-    /// <summary>
     /// Caches the blood data of an entity.
     /// This is modified by DNA on init so it's not savable.
     /// </summary>

@@ -8,8 +8,6 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
-using Content.Shared.Mech.Components;
-using Content.Shared.Mech.EntitySystems;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -43,12 +41,10 @@ public abstract class SharedSprintingSystem : EntitySystem
         SubscribeLocalEvent<SprinterComponent, SprintToggleEvent>(OnSprintToggle);
         SubscribeLocalEvent<SprinterComponent, MobStateChangedEvent>(OnMobStateChangedEvent);
         SubscribeLocalEvent<SprinterComponent, SleepStateChangedEvent>(OnSleep);
-        SubscribeLocalEvent<SprinterComponent, MechEntryEvent>(OnMechEntry);
         SubscribeLocalEvent<SprinterComponent, KnockedDownEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<SprinterComponent, StunnedEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<SprinterComponent, DownedEvent>(OnSprintDisablingEvent);
         SubscribeLocalEvent<CuffableComponent, SprintAttemptEvent>(OnCuffableSprintAttempt);
-        SubscribeLocalEvent<MechPilotComponent, SprintAttemptEvent>(OnMechPilotSprintAttempt);
         SubscribeLocalEvent<StandingStateComponent, SprintAttemptEvent>(OnStandingStateSprintAttempt);
         SubscribeLocalEvent<BuckleComponent, SprintAttemptEvent>(OnBuckleSprintAttempt);
         SubscribeLocalEvent<SprinterComponent, EntityZombifiedEvent>(OnZombified);
@@ -167,14 +163,6 @@ public abstract class SharedSprintingSystem : EntitySystem
         args.Cancel();
     }
 
-    private void OnMechPilotSprintAttempt(EntityUid uid, MechPilotComponent component, ref SprintAttemptEvent args)
-    {
-        if (!TryComp<SprinterComponent>(component.Mech, out var sprinter) || sprinter.IsSprinting)
-            return;
-
-        args.Cancel();
-    }
-
     private void OnMobStateChangedEvent(EntityUid uid, SprinterComponent component, MobStateChangedEvent args)
     {
         if (!component.IsSprinting || args.NewMobState is not (MobState.Critical or MobState.Dead))
@@ -187,12 +175,6 @@ public abstract class SharedSprintingSystem : EntitySystem
     {
         if (component.IsSprinting && args.FellAsleep)
             ToggleSprint(uid, component, false, gracefulStop: false);
-    }
-
-    private void OnMechEntry(EntityUid uid, SprinterComponent component, ref MechEntryEvent args)
-    {
-        if (component.IsSprinting)
-            ToggleSprint(uid, component, false);
     }
 
     private void OnSprintDisablingEvent<T>(EntityUid uid, SprinterComponent component, ref T args) where T : notnull
