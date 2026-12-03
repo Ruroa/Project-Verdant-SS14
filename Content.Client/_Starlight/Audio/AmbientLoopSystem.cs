@@ -35,6 +35,7 @@ public sealed partial class AmbientLoopSystem : EntitySystem
     private List<AmbientLoopPrototype> _loops = new();
     private AmbientLoopPrototype? _current;
     private EntityUid? _stream;
+    private readonly HashSet<EntityUid> _fadingOut = new();
     private TimeSpan _nextCheck;
     private float _volumeSlider;
 
@@ -145,11 +146,24 @@ public sealed partial class AmbientLoopSystem : EntitySystem
 
     private void Stop(float fadeTime)
     {
-        if (fadeTime > 0f)
-            _contentAudio.FadeOut(_stream, duration: fadeTime);
+        _fadingOut.RemoveWhere(s => !Exists(s));
+
+        if (_stream is { } stream && fadeTime > 0f)
+        {
+            _contentAudio.FadeOut(stream, duration: fadeTime);
+            _fadingOut.Add(stream);
+        }
         else
-            _audio.Stop(_stream);
+        {
+            DeleteStream(_stream);
+        }
 
         _stream = null;
+    }
+
+    private void DeleteStream(EntityUid? stream)
+    {
+        if (stream is { } uid && Exists(uid) && IsClientSide(uid))
+            QueueDel(uid);
     }
 }
