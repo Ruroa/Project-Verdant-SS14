@@ -1,7 +1,7 @@
 - type: entity
   name: Proto-Kinetic Shotgun
   id: WeaponProtoKineticShotgun
-  parent: [WeaponProtoKineticAcceleratorBase, BaseSalvageMiningContraband]
+  parent: [WeaponProtoKineticAcceleratorBase, BaseSalvageContraband, BaseMiningContraband]
   description: A modified variant of the Proto-Kinetic Accelerator, its bolt is fractured upon firing, resulting in a much more effective tool for mining and a potent weapon at close range.
   components:
   - type: Sprite

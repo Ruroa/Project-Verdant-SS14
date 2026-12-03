@@ -137,11 +137,11 @@
 - type: entity
   parent: [BaseVampireObjective, BaseLivingObjective]
   id: VampireEscapeObjective
-  name: Escape to CentComm alive and unrestrained.
-  description: I need to escape on the evacuation shuttle. Undercover.
+  name: Escape to Verdant Sector Control alive and unrestrained.
+  description: I need to escape to Verdant Sector Control on the evacuation shuttle. Undercover.
   components:
   - type: Objective
-    difficulty: 0
+    difficulty: 1.3
     icon:
       sprite: Structures/Furniture/chairs.rsi
       state: shuttle
@@ -152,12 +152,12 @@
 - type: entity
   parent: [BaseVampireObjective, BaseKillObjective]
   id: VampireKillRandomPersonObjective
-  description: Do it however you like, just make sure they don't make it to CentComm.
+  description: Do it however you like, just make sure they don't make it to Verdant Sector Control.
   components:
   - type: Objective
     hidden: true
     hiddenTitle: objective-picker-hidden-kill
-    difficulty: 0
+    difficulty: 1.75
     unique: true
   - type: TargetObjective
     title: objective-condition-kill-person-title
@@ -302,40 +302,6 @@
 # States
 
 # The original kill is forced and free; additional picker kills have a paid difficulty.
-- type: entity
-  parent: [BaseVampireObjective, BaseSurviveObjective]
-  id: VampireSurviveObjective
-  name: Survive
-  description: I must survive no matter what.
-  components:
-  - type: Objective
-    icon:
-      sprite: /Textures/_Starlight/Vampire/actions_vampire.rsi
-      state: survive_icon
-
-- type: entity
-  parent: [BaseVampireObjective, BaseLivingObjective]
-  id: VampireEscapeObjective
-  name: Escape to Verdant Sector Control alive and unrestrained.
-  description: I need to escape on the evacuation shuttle. Undercover.
-  components:
-  - type: Objective
-    difficulty: 1.3
-    icon:
-      sprite: Structures/Furniture/chairs.rsi
-      state: shuttle
-  - type: EscapeShuttleCondition
-
-# Kill
-
-- type: entity
-  parent: [BaseVampireObjective, BaseKillObjective]
-  id: VampireKillRandomPersonObjective
-  description: Do it however you like, just make sure they don't make it to Verdant Sector Control.
-  components:
-  - type: Objective
-    difficulty: 1.75
-
 - type: entity
   parent: VampirePickerKillObjective
   id: VampireKillRandomHeadObjective

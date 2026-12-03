@@ -345,7 +345,7 @@
 # resprite of the standard mantle with a medsec hud.
 - type: entity
   id: ClothingCyberneticBeastMantleCorpsman
-  parent: [ClothingCyberneticBeastMantle, BaseMedicalSecurityContraband]
+  parent: [ClothingCyberneticBeastMantle, BaseMedicalContraband, BaseSecurityContraband]
   name: cybernetic beast's corpsman mantle
   description: A modified version of the standard security mantle that comes with a medhud to help triage injured security officers in the heat of battle.
   components:
@@ -381,7 +381,7 @@
 # CORPSMAN IN SPACE
 - type: entity
   id: ClothingCyberneticBeastSpaceMantleCorpsman
-  parent: [ClothingCyberneticBeastMantleWorkResearch, BaseMedicalSecurityContraband]
+  parent: [ClothingCyberneticBeastMantleWorkResearch, BaseMedicalContraband, BaseSecurityContraband]
   name: cybernetic beast's space corpsman mantle
   description: An upgraded version of the corpsman mantle, fit for spacewalking.
   components:
