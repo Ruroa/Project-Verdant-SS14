@@ -4,6 +4,7 @@ using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
+using Content.Shared.SubFloor;
 using Content.Shared.Tools.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -21,6 +22,9 @@ public abstract partial class SharedToolSystem
         SubscribeLocalEvent<ToolTileCompatibleComponent, AfterInteractEvent>(OnToolTileAfterInteract);
         SubscribeLocalEvent<ToolTileCompatibleComponent, TileToolDoAfterEvent>(OnToolTileComplete);
     }
+
+    private bool IsSubfloorCovered(EntityUid uid)
+        => TryComp<SubFloorHideComponent>(uid, out var subfloor) && subfloor.IsUnderCover;
 
     private void OnToolTileAfterInteract(Entity<ToolTileCompatibleComponent> ent, ref AfterInteractEvent args)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Linq;
@@ -123,7 +124,8 @@ public sealed partial class TurfSystem : EntitySystem
         CollisionGroup mask,
         MapGridComponent? grid = null,
         TransformComponent? gridXform = null,
-        float minIntersectionArea = 0.1f)
+        float minIntersectionArea = 0.1f,
+        Func<EntityUid, bool>? ignored = null)
     {
         if (!Resolve(gridUid, ref grid, ref gridXform))
             return false;
@@ -144,7 +146,7 @@ public sealed partial class TurfSystem : EntitySystem
         var fixtureQuery = GetEntityQuery<FixturesComponent>();
         foreach (var ent in _entityLookup.GetEntitiesIntersecting(gridUid, worldBox, LookupFlags.Dynamic | LookupFlags.Static))
         {
-            if (!fixtureQuery.TryGetComponent(ent, out var fixtures))
+            if (ignored?.Invoke(ent) == true || !fixtureQuery.TryGetComponent(ent, out var fixtures))
                 continue;
 
             // get grid local coordinates

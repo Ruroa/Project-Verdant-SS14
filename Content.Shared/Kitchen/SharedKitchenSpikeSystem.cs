@@ -100,8 +100,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         if (ent.Comp.ButcheringTable)
         {
-            if (TryComp<ButcherableComponent>(args.EntityUid, out var tableButcherable) &&
-                tableButcherable.Type == ButcheringType.Knife &&
+            if (HasComp<ButcherableComponent>(args.EntityUid) &&
                 _mobStateSystem.IsDead(args.EntityUid))
                 return;
 
@@ -109,7 +108,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             return;
         }
 
-        if (TryComp<ButcherableComponent>(args.EntityUid, out var butcherable) && butcherable.Type == ButcheringType.Spike)
+        if (HasComp<ButcherableComponent>(args.EntityUid))
             return;
 
         args.Cancel();

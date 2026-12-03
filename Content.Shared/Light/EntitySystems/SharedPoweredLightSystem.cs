@@ -306,11 +306,6 @@ public abstract partial class SharedPoweredLightSystem : EntitySystem
         powerUse = (int) Math.Ceiling(lightLevelEv.PowerUse);
         lightColor = lightLevelEv.Color;
 
-        // Lets the fixture itself scale its light, whatever bulb is fitted.
-        var fixtureEv = new GetLightFixtureLevelEvent(lightEnergy, lightRadius);
-        RaiseLocalEvent(uid, ref fixtureEv);
-        lightEnergy = fixtureEv.LightEnergy;
-        lightRadius = fixtureEv.LightRadius;
         // Starlight END
 
         switch (lightBulb.State)

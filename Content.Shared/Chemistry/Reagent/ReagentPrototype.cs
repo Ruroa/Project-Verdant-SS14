@@ -156,6 +156,10 @@ namespace Content.Shared.Chemistry.Reagent
         [DataField]
         public float Viscosity;
 
+        /// <summary>Minimum puddle quantity required before this reagent applies its viscosity slowdown.</summary>
+        [DataField]
+        public FixedPoint2 ViscosityMin = FixedPoint2.Zero;
+
         /// <summary>
         /// Linear Friction Multiplier for a reagent
         /// 0 - frictionless, 1 - no effect on friction
