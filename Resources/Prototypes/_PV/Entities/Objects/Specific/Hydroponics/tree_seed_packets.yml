@@ -4,7 +4,7 @@
   id: OakTreeSeeds
   components:
   - type: Seed
-    seedId: oakTree
+    plantId: OakTreePlants
   - type: Sprite
     sprite: _PV/Objects/Specific/Hydroponics/Oak.rsi
 
@@ -14,7 +14,7 @@
   id: BirchTreeSeeds
   components:
   - type: Seed
-    seedId: birchTree
+    plantId: BirchTreePlants
   - type: Sprite
     sprite: _PV/Objects/Specific/Hydroponics/Birch.rsi
 
@@ -24,6 +24,6 @@
   id: SpruceTreeSeeds
   components:
   - type: Seed
-    seedId: spruceTree
+    plantId: SpruceTreePlants
   - type: Sprite
     sprite: _PV/Objects/Specific/Hydroponics/Spruce.rsi

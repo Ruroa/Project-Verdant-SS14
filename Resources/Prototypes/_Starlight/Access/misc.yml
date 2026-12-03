@@ -114,8 +114,3 @@
   id: Shuttle
   tags:
   - Shuttle
-
-- type: accessLevel
-  id: Blackstar
-  name: id-card-access-level-blackstar
-

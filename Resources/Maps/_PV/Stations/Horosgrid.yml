@@ -122796,7 +122796,7 @@ entities:
           showEnts: False
           occludes: True
           ent: null
-- proto: ComputerSalvageExpedition
+- proto: ComputerSalvageExpeditionITG
   entities:
   - uid: 21725
     components:

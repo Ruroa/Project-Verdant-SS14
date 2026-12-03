@@ -121,7 +121,7 @@
     - SolGovPDACrewCollarPDA
     - SolGovPDAMarineCollarPDA
     - SolGovPDASpecOpsCollarPDA
-    - BlackstarCollarPDA
+    - NeoEclipseCollarPDA
     - CluwneBeastCollarPDA
     - CentCommServiceWorkerCollarPDA
     - CentCommChefCollarPDA
@@ -227,7 +227,7 @@
     - [ DogCollarMixin, SolGovPDACrew ]
     - [ DogCollarMixin, SolGovPDAMarine ]
     - [ DogCollarMixin, SolGovPDASpecOps ]
-    - [ DogCollarMixin, BlackstarPDA ]
+    - [ DogCollarMixin, NeoEclipsePDA ]
     - [ DogCollarMixin, CluwneBeastPDA ]
     - [ DogCollarMixin, CentCommServiceWorkerPDA ]
     - [ DogCollarMixin, CentCommChefPDA ]
@@ -333,7 +333,7 @@
     - SolGov crew collar
     - SolGov marine collar
     - SolGov spec ops collar
-    - Blackstar collar
+    - Neo-Eclipse collar
     - cluwne collar
     - CentComm service worker collar
     - CentComm chef collar

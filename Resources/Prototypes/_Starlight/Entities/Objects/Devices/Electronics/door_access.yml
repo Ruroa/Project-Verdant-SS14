@@ -161,13 +161,3 @@
     - type: AccessReader
       access: [["Visitor"]]
 
-- type: entity
-  parent: DoorElectronics
-  id: DoorElectronicsBlackstar
-  suffix: Blackstar, Locked
-  components:
-    - type: AccessReader
-      access: [["Blackstar"]]
-
-#Visitor
-

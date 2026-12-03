@@ -232,9 +232,9 @@
     Uses 5.56x45mm ammo.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Rifles/XL8.rsi
+    sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Rifles/XL8.rsi
+    sprite: Objects/Weapons/Guns/Rifles/lecter.rsi
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
     maxOffset: 2

@@ -28,7 +28,7 @@
   - PrintedDocumentShuttleRegistrationRequestRecipe
   - PrintedDocumentRequestCallCentCommMembersRecipe
   - PrintedDocumentRequestRequestEstablishThreatLevelRecipe
-  - PrintedDocumentRequestChangeSalaryRecipe
+  - PrintedDocumentRequestSalaryModificationRecipe
   - PrintedDocumentRequestForNonlistedEmploymentRecipe
   - PrintedDocumentRequestForPromotionRecipe
   - PrintedDocumentRequestDocumentsRecipe

@@ -111,8 +111,3 @@
     - !type:AccessWireAction
     - !type:FirelockHeatAlertAction
     - !type:FirelockAirAlertAction
-
-- type: wireLayout
-  parent: Airlock
-  id: AirlockBlackstar
-

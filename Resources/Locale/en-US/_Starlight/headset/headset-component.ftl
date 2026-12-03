@@ -14,6 +14,3 @@ chat-radio-medtak-borg = MedTak Silicon
 chat-radio-gorlex = Gorlex Marauder
 headset-loud-mode-examine-active = The headset's loudmode speaker is [color=green]ACTIVE[/color].
 headset-loud-mode-examine-inactive = The headset's loudmode speaker is [color=red]INACTIVE[/color].
-
-chat-radio-blackstar = Blackstar
-

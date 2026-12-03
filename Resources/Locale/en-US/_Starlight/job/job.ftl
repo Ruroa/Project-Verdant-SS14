@@ -76,6 +76,3 @@ job-rules-itg-aligned = You are {role-type-itg-aligned-name}.
                               Remember, you do NOT serve the crew.
 
 job-name-makeshift-id = Makeshift ID Card
-
-job-name-blackstar = Blackstar Mercenary
-

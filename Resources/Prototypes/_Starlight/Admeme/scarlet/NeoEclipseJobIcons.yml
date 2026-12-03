@@ -1,5 +1,7 @@
 # Neo-Eclipse job icons
 
+# Neo-Eclipse role-specific job icons; the base member icon is in StatusIcon/job.yml.
+
 - type: jobIcon
   parent: JobIcon
   id: JobIconNeoEclipseCommander

@@ -25,14 +25,6 @@
 
 - type: entity
   parent: LockableButton
-  id: LockableButtonBlackstar
-  suffix: Blackstar
-  components:
-  - type: AccessReader
-    access: [["Blackstar"]]
-
-- type: entity
-  parent: LockableButton
   id: LockableButtonVisitor
   suffix: Visitor
   components:

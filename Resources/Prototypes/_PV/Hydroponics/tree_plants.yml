@@ -1,0 +1,65 @@
+- type: entity
+  parent: BasePlant
+  id: OakTreePlants
+  name: oak tree
+  components:
+  - type: Sprite
+    sprite: _PV/Objects/Specific/Hydroponics/Oak.rsi
+  - type: PlantData
+    name: seeds-oak-tree-name
+    packetPrototype: OakTreeSeeds
+    productPrototypes: [ OakSapling ]
+  - type: Plant
+    lifespan: 60
+    maturation: 8
+    production: 6
+    yield: 1
+    potency: 5
+    growthStages: 6
+  - type: PlantGrowth
+    waterConsumption: 0.6
+    nutrientConsumption: 0.4
+
+- type: entity
+  parent: BasePlant
+  id: BirchTreePlants
+  name: birch tree
+  components:
+  - type: Sprite
+    sprite: _PV/Objects/Specific/Hydroponics/Birch.rsi
+  - type: PlantData
+    name: seeds-birch-tree-name
+    packetPrototype: BirchTreeSeeds
+    productPrototypes: [ BirchSapling ]
+  - type: Plant
+    lifespan: 60
+    maturation: 8
+    production: 6
+    yield: 1
+    potency: 5
+    growthStages: 6
+  - type: PlantGrowth
+    waterConsumption: 0.6
+    nutrientConsumption: 0.4
+
+- type: entity
+  parent: BasePlant
+  id: SpruceTreePlants
+  name: spruce tree
+  components:
+  - type: Sprite
+    sprite: _PV/Objects/Specific/Hydroponics/Spruce.rsi
+  - type: PlantData
+    name: seeds-spruce-tree-name
+    packetPrototype: SpruceTreeSeeds
+    productPrototypes: [ SpruceSapling ]
+  - type: Plant
+    lifespan: 60
+    maturation: 8
+    production: 6
+    yield: 1
+    potency: 5
+    growthStages: 6
+  - type: PlantGrowth
+    waterConsumption: 0.6
+    nutrientConsumption: 0.4

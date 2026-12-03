@@ -126289,7 +126289,7 @@ entities:
     - type: Transform
       parent: 2
       pos: -36.5,45.5
-- proto: ComputerSalvageExpedition
+- proto: ComputerSalvageExpeditionITG
   entities:
   - uid: 21905
     components:

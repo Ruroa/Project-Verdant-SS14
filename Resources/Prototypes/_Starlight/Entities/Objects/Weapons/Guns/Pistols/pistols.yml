@@ -282,7 +282,7 @@
       soundGunshot:
         path: /Audio/_Starlight/Weapons/Guns/Gunshots/sp8ar.ogg
     - type: Sprite
-      sprite: _Starlight/Objects/Weapons/Guns/Pistols/sp8ar.rsi
+      sprite: _Starlight/Objects/Weapons/Guns/Pistols/sp8t.rsi
     - type: ChamberMagazineAmmoProvider
       availablePrefixes:
         - ""
@@ -426,14 +426,14 @@
   description: Little more than a space eoka. Very unreliable.
   components:
     - type: Sprite
-      sprite: _Starlight/Objects/Weapons/Guns/Pistols/makeshift_pistol_crafted.rsi
+      sprite: _Starlight/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
       layers:
         - state: base
           map: ["enum.GunVisualLayers.Base"]
         - state: mag-0
           map: ["enum.GunVisualLayers.Mag"]
     - type: Clothing
-      sprite: _Starlight/Objects/Weapons/Guns/Pistols/makeshift_pistol_crafted.rsi
+      sprite: _Starlight/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
     - type: Gun
       fireRate: 5 #Each bullet is manually loaded, no reason to impose a firerate limit.
       availableModes:
@@ -486,12 +486,12 @@
   description: A cobbled together pistol with an internal magazine. More reliable, but still liable to blow up in your face.
   components:
     - type: Sprite
-      sprite: _Starlight/Objects/Weapons/Guns/Pistols/improvised_pistol.rsi
+      sprite: _Starlight/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
       layers:
         - state: base
           map: ["enum.GunVisualLayers.Base"]
     - type: Clothing
-      sprite: _Starlight/Objects/Weapons/Guns/Pistols/improvised_pistol.rsi
+      sprite: _Starlight/Objects/Weapons/Guns/Pistols/forged_pistol.rsi
     - type: Gun
       fireRate: 3
       availableModes:

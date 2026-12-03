@@ -9232,7 +9232,7 @@ entities:
     - type: Transform
       pos: 50.5,59.5
       parent: 1
-- proto: ComputerSalvageExpedition
+- proto: ComputerSalvageExpeditionITG
   entities:
   - uid: 2868
     components:

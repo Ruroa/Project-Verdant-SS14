@@ -36300,7 +36300,7 @@ entities:
       parent: 14875
     - type: Physics
       canCollide: False
-- proto: EncryptionKeyBlackstar
+- proto: EncryptionKeyNeoEclipse
   entities:
   - uid: 14878
     components:

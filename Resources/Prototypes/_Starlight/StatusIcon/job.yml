@@ -495,16 +495,3 @@
   jobName: job-name-syndicate-scurret
   isCrewJob: false
 
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconBlackstar
-  icon:
-    sprite: *starlight-job-icon-rsi
-    state: Blackstar
-  jobName: job-name-blackstar
-  isCrewJob: false
-  tags:
-  - JobIconCentComm
-
-# Admeme
-

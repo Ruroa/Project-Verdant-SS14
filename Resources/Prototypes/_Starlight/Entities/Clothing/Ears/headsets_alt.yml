@@ -349,21 +349,5 @@
   components:
   - type: Unremoveable
 
-- type: entity
-  parent: ClothingHeadsetAlt
-  id: ClothingHeadsetAltBlackstar
-  name: Blackstar mercenary headset
-  description: A headset used by elite Blackstar mercenaries.
-  components:
-    - type: Headset
-    - type: ContainerFill
-      containers:
-        key_slots:
-          - EncryptionKeyBlackstar
-    - type: Sprite
-      sprite: _Starlight/Clothing/Ears/Headsets/merchant.rsi
-    - type: Clothing
-      sprite: _Starlight/Clothing/Ears/Headsets/merchant.rsi
-
   # literally just the same thing but has headset comp and uses the purple one because yes
 

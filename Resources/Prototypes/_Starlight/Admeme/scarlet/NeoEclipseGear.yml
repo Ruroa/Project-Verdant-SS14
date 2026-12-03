@@ -26,9 +26,9 @@
   description: A heavily armored combat suit issued to Neo-Eclipse Agents and Operatives. It is built to carry its wearer through an eradication directive, regardless of resistance.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/armor.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/wardlord.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/armor.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: StaminaResistance
@@ -72,9 +72,9 @@
   description: A reinforced combat helmet issued to Neo-Eclipse Agents and Operatives. It offers superior protection over standard combat gear.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/Blackmerc.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/helmet.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/Blackmerc.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/helmet.rsi
   - type: Pierceable
     level: Metal
   - type: Armor
@@ -164,11 +164,11 @@
   description: A reinforced helmet issued to Neo-Eclipse Handlers operating in the field.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/armor.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/armor.rsi
   - type: Item
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/armor.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: StaminaResistance
@@ -206,16 +206,16 @@
 
 - type: entity
   parent: [ClothingHeadHelmetArmoredBase, BaseMajorContraband]
-  id: ClothingHeadHelmetBlackstarAssault
-  name: Blackstar assault helmet
-  description: A reinforced black combat helmet with a low brow and armored neck guard, built to fit over a Blackstar assault respirator.
+  id: ClothingHeadHelmetNeoEclipseAssault
+  name: Neo-Eclipse assault helmet
+  description: A reinforced black combat helmet with a low brow and armored neck guard, built to fit over a Neo-Eclipse assault respirator.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/helmet.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/helmet.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/helmet.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/helmet.rsi
   - type: Item
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/helmet.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/helmet.rsi
   - type: Pierceable
     level: Metal
   - type: Armor
@@ -236,23 +236,23 @@
 # A fixed respirator: explicit layered clothing visuals do not support pull-down prefixes.
 - type: entity
   parent: [ClothingMaskBase, BaseMajorContraband]
-  id: ClothingMaskGasBlackstarAssault
-  name: Blackstar assault gas mask
+  id: ClothingMaskGasNeoEclipseAssault
+  name: Neo-Eclipse assault gas mask
   description: An armored respirator with a central filter and two crimson optical lenses that remain visible in darkness. Can be connected to an air supply.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/mask.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/mask.rsi
     layers:
     - state: icon
     - state: icon-unshaded
       shader: unshaded
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/mask.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/mask.rsi
     clothingVisuals:
       mask:
-      - sprite: _Starlight/Admeme/Scarlet/blackstar_assault/mask.rsi
+      - sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/mask.rsi
         state: equipped-MASK
-      - sprite: _Starlight/Admeme/Scarlet/blackstar_assault/mask.rsi
+      - sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/mask.rsi
         state: equipped-MASK-unshaded
         shader: unshaded
   - type: Item
@@ -278,14 +278,14 @@
 
 - type: entity
   parent: [ClothingUniformBase, BaseMajorContraband]
-  id: ClothingUniformJumpsuitBlackstarAssault
-  name: Blackstar padded combat fatigues
-  description: Brown quilted combat fatigues designed to cushion the joints and plates of Blackstar assault armor.
+  id: ClothingUniformJumpsuitNeoEclipseAssault
+  name: Neo-Eclipse padded combat fatigues
+  description: Brown quilted combat fatigues designed to cushion the joints and plates of Neo-Eclipse assault armor.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/uniform.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/uniform.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/uniform.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/uniform.rsi
   - type: Item
     inhandVisuals:
       left:
@@ -299,14 +299,14 @@
 
 - type: entity
   parent: [ClothingBackpackSatchel, BaseMajorContraband]
-  id: ClothingBackpackRadioBlackstar
-  name: Blackstar radio pack
-  description: A matte black field telephone pack with brown straps, a side handset and a long antenna, issued to Blackstar assault troops.
+  id: ClothingBackpackRadioNeoEclipse
+  name: Neo-Eclipse radio pack
+  description: A matte black field telephone pack with brown straps, a side handset and a long antenna, issued to Neo-Eclipse assault troops.
   components:
   - type: Sprite
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/backpack.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/backpack.rsi
   - type: Clothing
-    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/backpack.rsi
+    sprite: _Starlight/Admeme/Scarlet/neo_eclipse_assault/backpack.rsi
   - type: Item
     inhandVisuals:
       left:

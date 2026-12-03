@@ -57,6 +57,3 @@ id-card-access-level-medtak = MedTak
 id-card-access-level-visitor = Visitor
 
 id-card-access-level-itg = ITG
-
-id-card-access-level-blackstar = Blackstar
-

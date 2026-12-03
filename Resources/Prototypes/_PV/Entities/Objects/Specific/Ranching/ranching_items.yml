@@ -17,13 +17,6 @@
   - type: Edible
     transferAmount: 10
     delay: 0.5
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Flour
-          Quantity: 10
   - type: FlavorProfile
     flavors:
     - chalky
