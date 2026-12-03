@@ -54,7 +54,7 @@ public sealed class PlanetLayerTestCommand : IConsoleCommand
             for (var y = -24; y <= 24; y++)
             {
                 var tileDefinition = x < -12 || y < -17 ? desert : grass;
-                var variant = tileSystem.PickVariant(tileDefinition, random);
+                var variant = tileSystem.PickVariant(tileDefinition, random.Next());
                 terrain.Add((new Vector2i(x, y), new Tile(tileDefinition.TileId, variant: variant)));
             }
         }
@@ -70,7 +70,7 @@ public sealed class PlanetLayerTestCommand : IConsoleCommand
                 if (!mapSystem.TryGetTileRef(gridUid, grid, indices, out var tileRef))
                     continue;
 
-                tileSystem.ReplaceTile(tileRef, steel, gridUid, grid, tileSystem.PickVariant(steel, random));
+                tileSystem.ReplaceTile(tileRef, steel, gridUid, grid, tileSystem.PickVariant(steel, random.Next()));
             }
         }
 

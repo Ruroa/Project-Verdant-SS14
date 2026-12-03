@@ -66,7 +66,6 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     // Starlight-end
 
     [Dependency] private ChatSystem _chat = default!; // Starlight-edit
-    [Dependency] private BodySystem _bodySystem = default!;
 
     public override void Initialize()
     {
@@ -422,7 +421,11 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             parts.AddRange(_bodySystem.GetAllBodyPart(rootPart.Entity, rootPart.BodyPart));
             foreach (var part in parts)
             {
-                if (!TryComp<DamageableComponent>(part, out var partDamageable) || partDamageable.TotalDamage <= 0)
+                if (!TryComp<DamageableComponent>(part, out var partDamageable))
+                    continue;
+
+                var totalPartDamage = _damageableSystem.GetTotalDamage((part, partDamageable));
+                if (totalPartDamage <= 0)
                     continue;
 
                 var partName = part.Comp.Symmetry switch
@@ -431,8 +434,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                     BodyPartSymmetry.Right => "Right ",
                     _ => string.Empty,
                 } + part.Comp.PartType;
-                limbDamage.Add((partName, partDamageable.TotalDamage));
-                foreach (var (damageType, amount) in partDamageable.Damage.DamageDict)
+                limbDamage.Add((partName, totalPartDamage));
+                foreach (var (damageType, amount) in _damageableSystem.GetAllDamage((part, partDamageable)).DamageDict)
                 {
                     if (amount > 0)
                         limbDamageByType.Add((partName, damageType, amount));

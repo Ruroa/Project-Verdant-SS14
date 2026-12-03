@@ -90,7 +90,7 @@ public sealed class PlanetShuttleTestCommand : IConsoleCommand
         {
             for (var y = -3; y <= 3; y++)
             {
-                var variant = tileSystem.PickVariant(floor, random);
+                var variant = tileSystem.PickVariant(floor, random.Next());
                 tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: variant)));
             }
         }

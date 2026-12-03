@@ -169,7 +169,7 @@ namespace Content.Server.Decals
 
             foreach (var tile in _mapSystem.GetAllTiles(ev.Grid, newGridComp)) // Starlight Edit: Replaces enumerator and MoveNext loop.
             {
-                var newTileCenter = new EntityCoordinates(ev.Grid, (Vector2) tile.Value.GridIndices + new Vector2(0.5f, 0.5f));
+                var newTileCenter = new EntityCoordinates(ev.Grid, (Vector2) tile.GridIndices + new Vector2(0.5f, 0.5f));
                 var oldTileIndices = _mapSystem.LocalToTile(ev.OldGrid, oldGrid, newTileCenter);
                 var oldTilePos = (Vector2) oldTileIndices;
                 var oldChunkIndices = GetChunkIndices(oldTilePos);

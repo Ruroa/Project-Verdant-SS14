@@ -93,14 +93,6 @@
     allowedJobs: [ Zookeeper ]
 
 - type: entity
-  id: BaseReporterContraband
-  parent: BaseRestrictedContraband
-  abstract: true
-  components:
-  - type: Contraband
-    allowedJobs: [ Reporter ]
-
-- type: entity
   id: BaseCommandManagerContraband
   parent: BaseRestrictedContraband
   abstract: true

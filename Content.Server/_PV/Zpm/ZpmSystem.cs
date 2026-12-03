@@ -154,7 +154,7 @@ public sealed class ZpmSystem : EntitySystem
     private void OnShieldingCornerInteractUsing(EntityUid uid, ZpmShieldingCornerComponent component, InteractUsingEvent args)
     {
         if (args.Handled || !TryComp<DamageableComponent>(uid, out var damageable) ||
-            damageable.TotalDamage.Float() < 100f ||
+            _damageable.GetTotalDamage((uid, damageable)).Float() < 100f ||
             !TryComp<StackComponent>(args.Used, out var stack) || stack.StackTypeId != SteelStack)
             return;
 
@@ -168,7 +168,7 @@ public sealed class ZpmSystem : EntitySystem
 
     private void OnShieldingCornerCanRepair(EntityUid uid, ZpmShieldingCornerComponent component, ref CanRepairEvent args)
     {
-        if (!TryComp<DamageableComponent>(uid, out var damageable) || damageable.TotalDamage.Float() < 100f ||
+        if (!TryComp<DamageableComponent>(uid, out var damageable) || _damageable.GetTotalDamage((uid, damageable)).Float() < 100f ||
             component.SteelRepairReady)
             return;
 
@@ -687,7 +687,7 @@ public sealed class ZpmSystem : EntitySystem
                 continue;
             }
 
-            efficiency += Math.Clamp(1f - damageable.TotalDamage.Float() / 100f, 0f, 1f);
+            efficiency += Math.Clamp(1f - _damageable.GetTotalDamage((corner, damageable)).Float() / 100f, 0f, 1f);
         }
 
         // Absent corners count as lost shielding, so each of the four corners is
@@ -709,7 +709,7 @@ public sealed class ZpmSystem : EntitySystem
         var damage = new DamageSpecifier(_prototypes.Index<DamageTypePrototype>(StructuralDamageType), FixedPoint2.New(wear));
         foreach (var corner in corners)
         {
-            if (TryComp<DamageableComponent>(corner, out var damageable) && damageable.TotalDamage.Float() < 100f)
+            if (TryComp<DamageableComponent>(corner, out var damageable) && _damageable.GetTotalDamage((corner, damageable)).Float() < 100f)
                 _damageable.TryChangeDamage(corner, damage, ignoreResistances: true, origin: uid);
         }
     }
@@ -718,8 +718,8 @@ public sealed class ZpmSystem : EntitySystem
     {
         var spilling = reactor.Online && reactor.ShieldingEfficiency <= 0f;
         var source = EnsureComp<RadiationSourceComponent>(uid);
-        source.Intensity = 8f;
-        source.Slope = 0.5f;
+        _radiation.SetIntensity((uid, source), 8f);
+        _radiation.SetSlope((uid, source), 0.5f);
         _radiation.SetSourceEnabled((uid, source), spilling);
 
         if (spilling && !reactor.RadiationSpillWarningSent)

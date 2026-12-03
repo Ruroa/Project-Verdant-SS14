@@ -246,7 +246,7 @@ public sealed partial class LimbDamageSystem : EntitySystem
     private FixedPoint2 GetDamage(EntityUid entity, string damageType)
     {
         return TryComp<DamageableComponent>(entity, out var damageable) &&
-               damageable.Damage.DamageDict.TryGetValue(damageType, out var damage)
+               _damageable.GetAllDamage((entity, damageable)).DamageDict.TryGetValue(damageType, out var damage)
             ? damage
             : FixedPoint2.Zero;
     }

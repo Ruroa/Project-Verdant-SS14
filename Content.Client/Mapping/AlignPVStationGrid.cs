@@ -5,7 +5,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Mapping;
 
-public sealed class AlignPVStationGrid : PlacementMode
+public sealed partial class AlignPVStationGrid : PlacementMode
 {
     [Dependency] private IEntityManager _entities = default!;
 

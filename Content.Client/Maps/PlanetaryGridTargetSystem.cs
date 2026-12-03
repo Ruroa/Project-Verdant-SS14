@@ -8,7 +8,7 @@ using Robust.Shared.Map.Components;
 
 namespace Content.Client.Maps;
 
-public sealed class PlanetaryGridTargetSystem : EntitySystem
+public sealed partial class PlanetaryGridTargetSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;

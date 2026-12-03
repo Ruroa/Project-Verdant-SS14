@@ -2,7 +2,7 @@ using Robust.Client.Graphics;
 
 namespace Content.Client._PV.Parallax;
 
-public sealed class PlanetRiverWaterOverlaySystem : EntitySystem
+public sealed partial class PlanetRiverWaterOverlaySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlays = default!;
 

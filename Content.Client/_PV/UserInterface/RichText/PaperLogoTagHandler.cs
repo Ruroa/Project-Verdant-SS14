@@ -11,7 +11,7 @@ namespace Content.Client._PV.UserInterface.RichText;
 /// <summary>
 /// Paper logo tags
 /// </summary>
-public sealed class PaperLogoTagHandler : IMarkupTagHandler
+public sealed partial class PaperLogoTagHandler : IMarkupTagHandler
 {
     private static readonly Dictionary<string, ResPath> Logos = new(StringComparer.OrdinalIgnoreCase)
     {

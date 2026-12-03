@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
@@ -1174,9 +1175,9 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         }
 
-        var excludedTiles = _mapSystem.GetLocalTilesIntersecting(mapUid, planetGrid, worldBounds, false)
-            .Select(tile => tile.GridIndices)
-            .ToHashSet();
+        var excludedTiles = new HashSet<Vector2i>();
+        foreach (var tile in _mapSystem.GetLocalTilesIntersecting(mapUid, planetGrid, worldBounds, false))
+            excludedTiles.Add(tile.GridIndices);
 
         if (excludedTiles.Count == 0)
             return;
@@ -1218,25 +1219,31 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
         // Snapshot the station grids before editing tiles. SetTile can create or
         // remove chunks, invalidating the map grid enumerator.
-        var stationGrids = _mapSystem.GetAllGrids(mapId)
-            .Where(grid => grid.Owner != mapUid)
-            .ToList();
+        var stationGrids = new List<(EntityUid Owner, MapGridComponent Comp)>();
+        foreach (var grid in _mapSystem.GetAllGrids(mapId))
+        {
+            if (grid.Owner != mapUid)
+                stationGrids.Add((grid.Owner, grid.Comp));
+        }
         var clearance = new List<(EntityUid Grid, MapGridComponent Component, Vector2i Index, Vector2i PlanetIndex)>();
 
         foreach (var grid in stationGrids)
         {
-            var markers = _mapSystem.GetAllTiles(grid.Owner, grid.Comp)
-                .Where(tile => tile.Tile.TypeId == markerTile)
-                .ToList();
+            var markerIndices = new List<Vector2i>();
+            foreach (var tile in _mapSystem.GetAllTiles(grid.Owner, grid.Comp))
+            {
+                if (tile.Tile.TypeId == markerTile)
+                    markerIndices.Add(tile.GridIndices);
+            }
 
-            foreach (var marker in markers)
+            foreach (var markerIndex in markerIndices)
             {
                 // The marker is on the station layer. Translate its position into
                 // the planet grid so procedural biome loading can leave that cell
                 // empty too; otherwise rocks appear under the newly cleared tile.
-                var worldPosition = _mapSystem.GridTileToWorldPos(grid.Owner, grid.Comp, marker.GridIndices);
+                var worldPosition = _mapSystem.GridTileToWorldPos(grid.Owner, grid.Comp, markerIndex);
                 var planetIndex = _mapSystem.WorldToTile(mapUid, planetGrid, worldPosition);
-                clearance.Add((grid.Owner, grid.Comp, marker.GridIndices, planetIndex));
+                clearance.Add((grid.Owner, grid.Comp, markerIndex, planetIndex));
             }
         }
 

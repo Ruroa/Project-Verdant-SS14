@@ -111,7 +111,7 @@ public sealed class ZpmTestPlatformCommand : IConsoleCommand
         {
             for (var y = -PlatformHalfHeight; y <= PlatformHalfHeight; y++)
             {
-                tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: tileSystem.PickVariant(floor, random))));
+                tiles.Add((new Vector2i(x, y), new Tile(floor.TileId, variant: tileSystem.PickVariant(floor, random.Next()))));
             }
         }
 
