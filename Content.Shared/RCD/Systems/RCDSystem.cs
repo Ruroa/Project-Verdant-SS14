@@ -447,17 +447,16 @@ public sealed partial class RCDSystem : EntitySystem
 
         var gridUid = _transform.GetGrid(location);
 
-        if (!TryComp<MapGridComponent>(gridUid, out var mapGrid))
+        if (gridUid is not { } validGrid || !TryComp<MapGridComponent>(validGrid, out var mapGrid))
         {
             args.Cancel();
             return;
         }
 
-        var location = GetCoordinates(args.Event.Location);
-        var tile = _mapSystem.GetTileRef(gridUid, mapGrid, location);
-        var position = _mapSystem.TileIndicesFor(gridUid, mapGrid, location);
+        var tile = _mapSystem.GetTileRef(validGrid, mapGrid, location);
+        var position = _mapSystem.TileIndicesFor(validGrid, mapGrid, location);
 
-        if (!IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, args.Event.Direction, args.Event.Target, args.Event.User))
+        if (!IsRCDOperationStillValid(uid, component, validGrid, mapGrid, tile, position, args.Event.Direction, args.Event.Target, args.Event.User))
             args.Cancel();
     }
 
@@ -488,21 +487,20 @@ public sealed partial class RCDSystem : EntitySystem
 
         var gridUid = _transform.GetGrid(location);
 
-        if (!TryComp<MapGridComponent>(gridUid, out var mapGrid))
+        if (gridUid is not { } validGrid || !TryComp<MapGridComponent>(validGrid, out var mapGrid))
             return;
 
-        var location = GetCoordinates(args.Location);
-        var tile = _mapSystem.GetTileRef(gridUid, mapGrid, location);
-        var position = _mapSystem.TileIndicesFor(gridUid, mapGrid, location);
+        var tile = _mapSystem.GetTileRef(validGrid, mapGrid, location);
+        var position = _mapSystem.TileIndicesFor(validGrid, mapGrid, location);
 
         // Ensure the RCD operation is still valid
-        if (!IsRCDOperationStillValid(uid, component, gridUid, mapGrid, tile, position, args.Direction, args.Target, args.User))
+        if (!IsRCDOperationStillValid(uid, component, validGrid, mapGrid, tile, position, args.Direction, args.Target, args.User))
         {
             return;
         }
 
         // Finalize the operation (this should handle prediction properly)
-        FinalizeRCDOperation(uid, component, gridUid, mapGrid, tile, position, args.Direction, args.PipeLayer, args.Target, args.User); // Starlight edit: Use the layer captured by the do-after event.
+        FinalizeRCDOperation(uid, component, validGrid, mapGrid, tile, position, args.Direction, args.PipeLayer, args.Target, args.User); // Starlight edit: Use the layer captured by the do-after event.
 
         // Play audio and consume charges
         _audio.PlayPredicted(component.SuccessSound, uid, EntityManager.GetPredictedAudioUser(args.User)); // Starlight
@@ -685,7 +683,7 @@ public sealed partial class RCDSystem : EntitySystem
         return true;
     }
 
-    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid user, bool popMsgs = true)
+    private bool IsConstructionLocationValid(EntityUid uid, RCDComponent component, EntityUid gridUid, MapGridComponent mapGrid, TileRef tile, Vector2i position, Direction direction, EntityUid? target, EntityUid user, bool popMsgs = true)
     {
         UpdateCachedPrototype(uid, component); // Starlight
 

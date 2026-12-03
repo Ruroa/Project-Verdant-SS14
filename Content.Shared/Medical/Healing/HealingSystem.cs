@@ -45,6 +45,7 @@ public sealed partial class HealingSystem : EntitySystem
     [Dependency] private ConditionalHealingSystem _conditionalHealing = default!; // Far Horizons
     [Dependency] private BlindableSystem _blindable = default!; // Far Horizons
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // Starlight
 
     public override void Initialize()
     {
@@ -233,7 +234,7 @@ public sealed partial class HealingSystem : EntitySystem
         bool HasDamage(EntityUid entity)
         {
             return TryComp<DamageableComponent>(entity, out var damageable) &&
-                   damageable.Damage.DamageDict.TryGetValue(damageType, out var damage) &&
+                   _damageable.GetAllDamage((entity, damageable)).DamageDict.TryGetValue(damageType, out var damage) &&
                    damage > 0;
         }
     }
@@ -258,7 +259,7 @@ public sealed partial class HealingSystem : EntitySystem
 
             foreach (var (type, amount) in healing.DamageDict)
             {
-                if (amount >= FixedPoint2.Zero || !damageable.Damage.DamageDict.TryGetValue(type, out var damage))
+                if (amount >= FixedPoint2.Zero || !_damageable.GetAllDamage((entity, damageable)).DamageDict.TryGetValue(type, out var damage))
                     continue;
 
                 total += damage;

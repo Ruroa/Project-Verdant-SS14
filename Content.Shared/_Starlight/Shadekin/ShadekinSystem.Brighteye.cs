@@ -53,7 +53,7 @@ public sealed partial class ShadekinSystem
         if (TryComp<BodyComponent>(ent.Owner, out var body))
             foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((ent.Owner, body)))
             {
-                if (!component.AdminGranted)
+                if (!ent.Comp.AdminGranted)
                 {
                     core.Comp1.Damaged = false;
 
@@ -77,23 +77,23 @@ public sealed partial class ShadekinSystem
                 }
             }
 
-        if (component.AdminGranted)
+        if (ent.Comp.AdminGranted)
         {
-            component.Energy = component.MaxEnergy;
-            Dirty(uid, component);
+            ent.Comp.Energy = ent.Comp.MaxEnergy;
+            Dirty(ent.Owner, ent.Comp);
         }
 
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (TryComp<HumanoidAppearanceComponent>(ent.Owner, out var humanoid))
         {
-            if (component.AdminGranted)
+            if (ent.Comp.AdminGranted)
             {
                 humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
                 humanoid.EyeGlowing = true;
-                Dirty(uid, humanoid);
+                Dirty(ent.Owner, humanoid);
             }
             else
             {
-                SetBrighteyes(uid, humanoid);
+                SetBrighteyes(ent.Owner, humanoid);
             }
         }
     }
@@ -101,22 +101,22 @@ public sealed partial class ShadekinSystem
     [SubscribeLocalEvent]
     private void ForcedPrototypeDoSpecial(Entity<BrighteyeComponent> ent, ref ForcedPrototypeDoSpecialEvent args)
     {
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (TryComp<HumanoidAppearanceComponent>(ent.Owner, out var humanoid))
         {
-            if (component.AdminGranted)
+            if (ent.Comp.AdminGranted)
             {
                 humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
                 humanoid.EyeGlowing = true;
-                Dirty(uid, humanoid);
+                Dirty(ent.Owner, humanoid);
             }
             else
             {
-                SetBrighteyes(uid, humanoid);
+                SetBrighteyes(ent.Owner, humanoid);
             }
         }
 
-        if (!component.AdminGranted && TryComp<BodyComponent>(uid, out var body))
-            foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((uid, body)))
+        if (!ent.Comp.AdminGranted && TryComp<BodyComponent>(ent.Owner, out var body))
+            foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((ent.Owner, body)))
             {
                 core.Comp1.Damaged = false;
                 _tag.AddTag(core, _coreTag);
@@ -178,8 +178,8 @@ public sealed partial class ShadekinSystem
             PredictedQueueDel(ent.Comp.Portal.Value);
         }
 
-        if (!component.AdminGranted && TryComp<BodyComponent>(uid, out var body))
-            foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((uid, body)))
+        if (!ent.Comp.AdminGranted && TryComp<BodyComponent>(ent.Owner, out var body))
+            foreach (var core in _bodySystem.GetBodyOrganEntityComps<OrganShadekinCoreComponent>((ent.Owner, body)))
             {
                 core.Comp1.Damaged = true;
 
@@ -190,17 +190,17 @@ public sealed partial class ShadekinSystem
                     price.Price = core.Comp1.DmagedPrice;
             }
 
-        if (TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+        if (TryComp<HumanoidAppearanceComponent>(ent.Owner, out var humanoid))
         {
-            if (component.AdminGranted)
+            if (ent.Comp.AdminGranted)
             {
                 humanoid.EyeColor = EyeColor.MakeFullWhiteValid(humanoid.EyeColor);
                 humanoid.EyeGlowing = false;
-                Dirty(uid, humanoid);
+                Dirty(ent.Owner, humanoid);
             }
             else
             {
-                SetBlackeyes(uid, humanoid);
+                SetBlackeyes(ent.Owner, humanoid);
             }
         }
     }

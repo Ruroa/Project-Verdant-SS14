@@ -9,12 +9,12 @@ using Robust.Shared.Timing;
 namespace Content.Shared._Omu.Clothing.EntitySystems;
 
 /// <summary>Reserves inventory slots for garments that cover multiple areas.</summary>
-public sealed class ClothingTakesUpExtraSlotsSystem : EntitySystem
+public sealed partial class ClothingTakesUpExtraSlotsSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedVirtualItemSystem _virtualItems = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedVirtualItemSystem _virtualItems = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {

@@ -99,9 +99,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         if (ent.Comp.ButcheringTable)
         {
-            if (TryComp<ButcherableComponent>(args.EntityUid, out var tableButcherable) &&
-                tableButcherable.Type == ButcheringType.Knife &&
-                _mobStateSystem.IsDead(args.EntityUid))
+            if (HasComp<ButcherableComponent>(args.EntityUid) && _mobStateSystem.IsDead(args.EntityUid))
             {
                 return;
             }
@@ -110,7 +108,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             return;
         }
 
-        if (TryComp<ButcherableComponent>(args.EntityUid, out var butcherable) && butcherable.Type == ButcheringType.Spike)
+        if (HasComp<ButcherableComponent>(args.EntityUid))
             return;
 
         args.Cancel();
@@ -208,8 +206,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
             PopupType.MediumCaution);
 
         var delay = ent.Comp.ButcheringTable
-            ? TimeSpan.FromSeconds(sharp.ButcherDelayModifier * ent.Comp.TableButcherDelay.TotalSeconds)
-            : TimeSpan.FromSeconds(sharp.ButcherDelayModifier * butcherable.ButcherDelay);
+            ? TimeSpan.FromSeconds(ent.Comp.TableButcherDelay.TotalSeconds / tool.SpeedModifier)
+            : TimeSpan.FromSeconds(butcherable.ButcherDelay / tool.SpeedModifier);
 
         if (!ent.Comp.ButcheringTable)
         {

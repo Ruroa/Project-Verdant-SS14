@@ -119,7 +119,7 @@ public sealed partial class ESSparksSystem : EntitySystem
 
             // Moff start - Guard against intermittent test failure where throwing `throw`s :^) because of a lack of
             // transform component on the sparks. I have no idea how a newly spawned entity can sometimes have a transform and sometimes not.
-            if (!TryComp<TransformComponent>(sparks, out _))
+            if (!TryComp(sparks, out TransformComponent? _))
             {
                 Log.Warning($"Skipping throwing sparks for {ToPrettyString(sparks)}, as it lacks a {nameof(TransformComponent)}");
                 continue;
