@@ -115,7 +115,7 @@ namespace Content.Client.Sandbox
                     TileType = 0,
                     PlacementOption = _gridTargeting.IgnoreMapRootGrid
                         ? nameof(AlignPVStationGrid)
-                        : comp.EntityPrototype.PlacementMode
+                        : entProto.PlacementMode
                 });
                 return true;
             }

@@ -11,11 +11,11 @@ using Robust.Shared.Prototypes;
 namespace Content.Client._FarHorizons.LimbDamage.UI;
 
 [UsedImplicitly]
-public sealed class LimbTargettingUIController : UIController, IOnSystemLoaded<LimbTargettingSystem>
+public sealed partial class LimbTargettingUIController : UIController, IOnSystemLoaded<LimbTargettingSystem>
 {
-    [Dependency] private readonly IEntityManager _entities = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IPlayerManager _player = default!;
 
     private LimbTargettingSystem? _targettingSystem;
     private SpriteSystem? _sprites;

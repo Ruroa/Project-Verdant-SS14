@@ -16,7 +16,7 @@ namespace Content.Client._PV.Terraforming.UI;
 [GenerateTypedNameReferences]
 public sealed partial class TerraformerConsoleWindow : DefaultWindow
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     private readonly SpriteSystem _spriteSystem;
     private Texture? _blipTexture;

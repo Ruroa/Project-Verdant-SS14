@@ -4,7 +4,7 @@ using Robust.Shared.Maths;
 
 namespace Content.Client._PV.Rovers;
 
-public sealed class RoverWheelVisualsSystem : EntitySystem
+public sealed partial class RoverWheelVisualsSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 
