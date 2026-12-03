@@ -238,7 +238,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
         // Check other role requirements
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(job);
-        if (!CheckRoleRequirements(reqs, player, profile, out reason))
+        if (!CheckRoleRequirements(reqs, player, profile, job.ID, out reason))
             return false;
 
         return true;
@@ -269,7 +269,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
         // Check other role requirements
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(antag);
-        if (!CheckRoleRequirements(reqs, player, profile, out reason))
+        if (!CheckRoleRequirements(reqs, player, profile, antag.ID, out reason))
             return false;
 
         return true;
@@ -280,11 +280,11 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     /// </summary>
     public bool CheckRequirementsForNonRole(HashSet<JobRequirement>? requirements, ICommonSession? player, HumanoidCharacterProfile? profile, out FormattedMessage reason) // Starlight: Always return reason
     {
-        return CheckRoleRequirements(requirements, player, profile, out reason);
+        return CheckRoleRequirements(requirements, player, profile, "non-role requirement", out reason);
     }
 
     // This must be private so code paths can't accidentally skip requirement overrides. Call this through IsAllowed()
-    private bool CheckRoleRequirements(HashSet<JobRequirement>? requirements, ICommonSession? player, HumanoidCharacterProfile? profile, out FormattedMessage reason) // Starlight: Always return reason
+    private bool CheckRoleRequirements(HashSet<JobRequirement>? requirements, ICommonSession? player, HumanoidCharacterProfile? profile, string roleId, out FormattedMessage reason) // Starlight: Always return reason
     {
         reason = new FormattedMessage(); // Starlight
 
@@ -294,7 +294,33 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         var success = true; // Starlight
         foreach (var requirement in requirements)
         {
-            if (!requirement.Check(_entManager, player, _prototypes, profile, _mergedRoles, out var checkDetails))
+            // A malformed requirement should not take down the lobby or character editor.
+            // Keep the role unavailable and report the bad prototype so it can be corrected.
+            if (requirement is null)
+            {
+                _sawmill.Error($"Role {roleId} has a null requirement entry.");
+                success = false;
+                if (!reason.IsEmpty)
+                    reason.PushNewline();
+                reason.AddMessage(FormattedMessage.FromUnformatted("This role has a configuration error. Please contact an administrator."));
+                continue;
+            }
+
+            FormattedMessage checkDetails;
+            bool requirementMet;
+            try
+            {
+                requirementMet = requirement.Check(_entManager, player, _prototypes, profile, _mergedRoles, out checkDetails);
+            }
+            catch (NullReferenceException exception)
+            {
+                _sawmill.Error($"Null reference while checking requirement {requirement.GetType().Name} for role {roleId}: {exception}");
+                success = false;
+                requirementMet = false;
+                checkDetails = FormattedMessage.FromUnformatted("This role has a configuration error. Please contact an administrator.");
+            }
+
+            if (!requirementMet)
                 success = false; // Starlight
 
             if (!reason.IsEmpty) // Starlight BEGIN
