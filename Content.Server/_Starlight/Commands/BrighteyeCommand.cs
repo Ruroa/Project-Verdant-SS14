@@ -9,7 +9,7 @@ using Robust.Shared.Network;
 namespace Content.Server._Starlight.Commands;
 
 [AdminCommand(AdminFlags.Admin)]
-public sealed class BrighteyeCommand : IConsoleCommand
+public sealed partial class BrighteyeCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IPlayerManager _players = default!;

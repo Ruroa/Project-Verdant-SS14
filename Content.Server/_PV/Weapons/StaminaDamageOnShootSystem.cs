@@ -4,9 +4,9 @@ using Content.Shared.Weapons.Ranged.Events;
 
 namespace Content.Server._PV.Weapons;
 
-public sealed class StaminaDamageOnShootSystem : EntitySystem
+public sealed partial class StaminaDamageOnShootSystem : EntitySystem
 {
-    [Dependency] private readonly StaminaSystem _stamina = default!;
+    [Dependency] private StaminaSystem _stamina = default!;
 
     public override void Initialize()
     {

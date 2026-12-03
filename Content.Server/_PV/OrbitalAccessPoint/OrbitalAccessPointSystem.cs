@@ -11,7 +11,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server._PV.OrbitalAccessPoint;
 
-public sealed class OrbitalAccessPointSystem : EntitySystem
+public sealed partial class OrbitalAccessPointSystem : EntitySystem
 {
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;

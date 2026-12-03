@@ -14,7 +14,7 @@ using Robust.Shared.Maths;
 namespace Content.Server._PV.PlanetaryLayer;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class PlanetShuttleTestCommand : IConsoleCommand
+public sealed partial class PlanetShuttleTestCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;

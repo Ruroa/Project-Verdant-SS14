@@ -15,7 +15,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._PV.Weather.Systems;
 
-public sealed class ThunderstormLightningSystem : EntitySystem
+public sealed partial class ThunderstormLightningSystem : EntitySystem
 {
     private const string LightningPrototype = "PVWeatherLightning";
     private const string MarkerPrototype = "PVWeatherLightningMarker";

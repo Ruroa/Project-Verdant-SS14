@@ -41,7 +41,7 @@ using Robust.Server.GameObjects;
 
 namespace Content.Server._PV.Zpm;
 
-public sealed class ZpmSystem : EntitySystem
+public sealed partial class ZpmSystem : EntitySystem
 {
     private const string CoreSlotId = "coreSlot";
     private const string PipeNodeId = "pipe";
@@ -67,23 +67,24 @@ public sealed class ZpmSystem : EntitySystem
     private static readonly ProtoId<StackPrototype> SteelStack = "Steel";
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private static readonly ProtoId<RadioChannelPrototype> EngineeringRadioChannel = "Engineering";
 
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly DeviceLinkSystem _deviceLink = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly StationSystem _station = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly DamageableSystem _damageable = default!;
-    [Dependency] private readonly RadiationSystem _radiation = default!;
-    [Dependency] private readonly SharedStackSystem _stacks = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DeviceLinkSystem _deviceLink = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private StationSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private RadiationSystem _radiation = default!;
+    [Dependency] private SharedStackSystem _stacks = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private TagSystem _tags = default!;
     private readonly HashSet<EntityUid> _nearbyEntities = new();
 
     public override void Initialize()
@@ -424,7 +425,7 @@ public sealed class ZpmSystem : EntitySystem
     {
         component.BreachFinalized = true;
         SetOnline(uid, component, false);
-        if (TryComp<TransformComponent>(uid, out var xform))
+        if (TryComp(uid, out TransformComponent? xform))
             Spawn("Singularity", xform.Coordinates);
         QueueDel(uid);
     }
@@ -649,7 +650,7 @@ public sealed class ZpmSystem : EntitySystem
     private List<EntityUid> GetShieldingCorners(EntityUid reactorUid)
     {
         var corners = new List<EntityUid>();
-        if (!TryComp<TransformComponent>(reactorUid, out var reactorXform) ||
+        if (!TryComp(reactorUid, out TransformComponent? reactorXform) ||
             reactorXform.GridUid is not { } gridUid ||
             !TryComp<MapGridComponent>(gridUid, out var grid))
             return corners;
@@ -662,7 +663,7 @@ public sealed class ZpmSystem : EntitySystem
         foreach (var entity in _nearbyEntities)
         {
             if (!HasComp<ZpmShieldingCornerComponent>(entity) ||
-                !TryComp<TransformComponent>(entity, out var cornerXform) ||
+                !TryComp(entity, out TransformComponent? cornerXform) ||
                 cornerXform.GridUid != gridUid ||
                 !cornerXform.Anchored)
                 continue;
@@ -736,7 +737,7 @@ public sealed class ZpmSystem : EntitySystem
 
     private void DamageChamber(EntityUid reactorUid)
     {
-        if (!TryComp<TransformComponent>(reactorUid, out var reactorXform) || reactorXform.GridUid is not { } reactorGrid)
+        if (!TryComp(reactorUid, out TransformComponent? reactorXform) || reactorXform.GridUid is not { } reactorGrid)
             return;
 
         _nearbyEntities.Clear();
@@ -745,7 +746,7 @@ public sealed class ZpmSystem : EntitySystem
         var walls = new List<EntityUid>();
         foreach (var entity in _nearbyEntities)
         {
-            if (entity == reactorUid || !TryComp<TransformComponent>(entity, out var xform) ||
+            if (entity == reactorUid || !TryComp(entity, out TransformComponent? xform) ||
                 xform.GridUid != reactorGrid || !xform.Anchored || !HasComp<DamageableComponent>(entity))
                 continue;
 
@@ -902,7 +903,7 @@ public sealed class ZpmSystem : EntitySystem
 
     private void SendEngineeringMessage(EntityUid source, string message)
     {
-        var channel = _prototypes.Index<RadioChannelPrototype>("Engineering");
+        var channel = _prototypes.Index<RadioChannelPrototype>(EngineeringRadioChannel);
         _radio.SendRadioMessage(source, message, channel, source);
     }
 }

@@ -12,10 +12,10 @@ namespace Content.Server._Goobstation.Sprinting;
 /// <summary>
 /// Sprint stamina drain
 /// </summary>
-public sealed class SprintStaminaSystem : EntitySystem
+public sealed partial class SprintStaminaSystem : EntitySystem
 {
-    [Dependency] private readonly SharedStaminaSystem _stamina = default!;
-    [Dependency] private readonly SharedMoverController _moverController = default!;
+    [Dependency] private SharedStaminaSystem _stamina = default!;
+    [Dependency] private SharedMoverController _moverController = default!;
 
     public override void Update(float frameTime)
     {

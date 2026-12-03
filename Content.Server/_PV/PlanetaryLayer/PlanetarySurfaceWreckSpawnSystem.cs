@@ -15,7 +15,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._PV.PlanetaryLayer;
 
-public sealed class PlanetarySurfaceWreckSpawnSystem : EntitySystem
+public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
 {
     [Dependency] private BiomeSystem _biome = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;

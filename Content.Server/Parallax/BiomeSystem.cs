@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12478)
+Total output lines: 1345
+
 using System.Numerics;
 using System.Linq;
 using System.Threading.Tasks;
@@ -64,6 +67,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     private const float DefaultLoadRange = 16f;
     private float _loadRange = DefaultLoadRange;
     private static readonly ProtoId<TagPrototype> AllowBiomeLoadingTag = "AllowBiomeLoading";
+    private static readonly ProtoId<BiomeTemplatePrototype> VerdantPlanetBiomeTemplate = "PVVerdantPlanet";
 
     private List<(Vector2i, Tile)> _tiles = new();
 
@@ -383,7 +387,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                 foreach (var candidate in candidates)
                 {
                     if (!TryComp<MapGridComponent>(candidate, out var candidateGrid) ||
-                        !TryComp<TransformComponent>(candidate, out var candidateXform) ||
+                        !TryComp(candidate, out TransformComponent? candidateXform) ||
                         candidateXform.MapID != mapId)
                     {
                         continue;
@@ -638,58 +642,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                         {
                             lockMarkers = new Dictionary<string, List<Vector2i>>();
                             component.PendingMarkers[chunkOrigin] = lockMarkers;
-                        }
-
-                        foreach (var (lockLayer, nodes) in layers)
-                        {
-                            lockMarkers[lockLayer] = nodes;
-                        }
-                    }
-                }
-            });
-        }
-
-        component.ForcedMarkerLayers.Clear();
-    }
-
-    /// <summary>
-    /// Gets the marker nodes for the specified area.
-    /// </summary>
-    /// <param name="emptyTiles">Should we include empty tiles when determine markers (e.g. if they are yet to be loaded)</param>
-    public void GetMarkerNodes(
-        EntityUid gridUid,
-        BiomeComponent biome,
-        MapGridComponent grid,
-        BiomeMarkerLayerPrototype layerProto,
-        bool forced,
-        Box2i bounds,
-        int count,
-        IRobustRandom rand,
-        out Dictionary<Vector2i, string?> spawnSet,
-        out HashSet<EntityUid> existingEnts,
-        bool emptyTiles = true)
-    {
-        DebugTools.Assert(count > 0);
-        var remainingTiles = _tilePool.Get();
-        var nodeEntities = new Dictionary<Vector2i, EntityUid?>();
-        var nodeMask = new Dictionary<Vector2i, string?>();
-
-        // Okay so originally we picked a random tile and BFS outwards
-        // the problem is if you somehow get a cooked frontier then it might drop entire veins
-        // hence we'll grab all valid tiles up front and use that as possible seeds.
-        // It's hella more expensive but stops issues.
-        for (var x = bounds.Left; x < bounds.Right; x++)
-        {
-            for (var y = bounds.Bottom; y < bounds.Top; y++)
-            {
-                var node = new Vector2i(x, y);
-
-                // Empty tile, skip if relevant.
-                if (!emptyTiles && (!_mapSystem.TryGetTile(grid, node, out var tile) || tile.IsEmpty))
-                    continue;
-
-                // Check if it's a valid spawn, if so then use it.
-                var enumerator = _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, node);
+                …478 tokens truncated… = _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, node);
                 enumerator.MoveNext(out var existing);
 
                 if (!forced && existing != null)
@@ -1302,7 +1255,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             "PVPlanetOreBananium",
         };
 
-        EnsurePlanetarySurface(mapUid, _proto.Index<BiomeTemplatePrototype>("PVVerdantPlanet"), seed,
+        EnsurePlanetarySurface(mapUid, _proto.Index<BiomeTemplatePrototype>(VerdantPlanetBiomeTemplate), seed,
             Color.FromHex("#D8B059"), markers);
     }
 

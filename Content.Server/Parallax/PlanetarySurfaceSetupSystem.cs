@@ -3,7 +3,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server.Parallax;
 
-public sealed class PlanetarySurfaceSetupSystem : EntitySystem
+public sealed partial class PlanetarySurfaceSetupSystem : EntitySystem
 {
     [Dependency] private BiomeSystem _biome = default!;
 
@@ -15,7 +15,7 @@ public sealed class PlanetarySurfaceSetupSystem : EntitySystem
 
     public void Configure(EntityUid mapUid)
     {
-        EntityManager.EnsureComponent<PlanetarySurfaceSetupComponent>(mapUid);
+        EnsureComp<PlanetarySurfaceSetupComponent>(mapUid);
         _biome.EnsureVerdantPlanet(mapUid);
     }
 

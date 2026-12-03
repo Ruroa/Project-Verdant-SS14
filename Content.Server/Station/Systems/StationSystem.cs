@@ -455,7 +455,7 @@ public sealed partial class StationSystem : SharedStationSystem
         foreach (var grid in data.Grids)
         {
             if (!TryComp<MapGridComponent>(grid, out _) ||
-                !TryComp<TransformComponent>(grid, out var gridXform) ||
+                !TryComp(grid, out TransformComponent? gridXform) ||
                 gridXform.MapID != mainCoordinates.MapId)
                 continue;
 

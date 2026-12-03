@@ -10,7 +10,7 @@ using Robust.Shared.Map.Components;
 namespace Content.Server._PV.PlanetaryLayer;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class PlanetLayerTestCommand : IConsoleCommand
+public sealed partial class PlanetLayerTestCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;

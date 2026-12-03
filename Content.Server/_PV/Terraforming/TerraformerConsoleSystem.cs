@@ -10,12 +10,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._PV.Terraforming;
 
-public sealed class TerraformerConsoleSystem : EntitySystem
+public sealed partial class TerraformerConsoleSystem : EntitySystem
 {
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly TimeSpan UiRefreshInterval = TimeSpan.FromSeconds(1);
     private readonly Dictionary<EntityUid, TimeSpan> _nextUiRefresh = new();
@@ -70,7 +70,7 @@ public sealed class TerraformerConsoleSystem : EntitySystem
 
         _nextUiRefresh[consoleUid] = now + UiRefreshInterval;
 
-        if (!TryComp<TransformComponent>(consoleUid, out var consoleXform))
+        if (!TryComp(consoleUid, out TransformComponent? consoleXform))
             return;
 
         var entries = BuildTerraformerEntries(consoleXform);

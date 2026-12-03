@@ -17,7 +17,7 @@ using Robust.Shared.Maths;
 namespace Content.Server._PV.Zpm;
 
 [AdminCommand(AdminFlags.Mapping)]
-public sealed class ZpmTestPlatformCommand : IConsoleCommand
+public sealed partial class ZpmTestPlatformCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private ITileDefinitionManager _tileDefinitions = default!;

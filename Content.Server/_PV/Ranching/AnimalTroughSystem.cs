@@ -8,12 +8,12 @@ namespace Content.Server._PV.Ranching;
 /// <summary>
 /// Animal feed storage
 /// </summary>
-public sealed class AnimalTroughSystem : EntitySystem
+public sealed partial class AnimalTroughSystem : EntitySystem
 {
     private const string NutrimentReagent = "Nutriment";
 
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
