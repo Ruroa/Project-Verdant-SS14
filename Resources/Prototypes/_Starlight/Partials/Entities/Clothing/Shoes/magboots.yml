@@ -24,4 +24,3 @@
 - type: !PartialOnly entity
   id: ClothingShoesBootsMagERT
   description: Upgraded magnetic boots utilized by NanoTrasen's Emergency Response Teams, they have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
-
