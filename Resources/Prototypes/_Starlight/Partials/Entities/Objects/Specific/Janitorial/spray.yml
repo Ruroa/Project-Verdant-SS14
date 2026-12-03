@@ -7,10 +7,8 @@
 - type: !PartialOnly entity
   id: MegaSprayBottle
   components:
-<<<<<<< HEAD
   - type: Spray
     transferAmount: 8 # 15 sprays per 120u bottle
-=======
   - type: Solution
     solution:
       maxVol: 240
@@ -78,4 +76,3 @@
   - type: EmitSoundOnLand
     sound:
       path: /Audio/_Starlight/Items/Handling/pepper_spray_drop.ogg
->>>>>>> fcdaa0af1d0 (Sound improvements 1.0 && Zones improvements (#6463))

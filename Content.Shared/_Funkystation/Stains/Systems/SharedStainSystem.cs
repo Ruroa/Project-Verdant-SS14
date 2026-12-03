@@ -1,5 +1,6 @@
 ﻿using Content.Shared._Funkystation.Fluids;
 using Content.Shared._Funkystation.Stains.Components;
+using Content.Shared._Starlight.CCVar;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -13,6 +14,7 @@ using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
@@ -29,6 +31,7 @@ public enum StainVisuals : byte
 
 public abstract partial class SharedStainSystem : EntitySystem
 {
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = null!;
     [Dependency] private SharedItemSystem _item = null!;
     [Dependency] private SharedAppearanceSystem _appearance = null!;
@@ -62,6 +65,9 @@ public abstract partial class SharedStainSystem : EntitySystem
     // Moff start - we basically rewrote this whole function
     private void OnSpilledOn(Entity<StainableComponent> ent, ref SpilledOnEvent args)
     {
+        if (!_cfg.GetCVar(StarlightCCVars.ClothingStainsEnabled))
+            return;
+
         if (IsStainBlocked(ent))
             return;
 

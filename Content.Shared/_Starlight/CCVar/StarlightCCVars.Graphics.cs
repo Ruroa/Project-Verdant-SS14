@@ -42,16 +42,6 @@ public enum FootprintVisibilityMode
 }
 
 /// <summary>
-/// Client-side footprint and drag-mark visibility.
-/// </summary>
-public enum FootprintVisibilityMode
-{
-    All = 0,
-    Half = 1,
-    None = 2,
-}
-
-/// <summary>
 /// Client-side interaction particle visibility.
 /// </summary>
 public enum InteractionParticleMode
