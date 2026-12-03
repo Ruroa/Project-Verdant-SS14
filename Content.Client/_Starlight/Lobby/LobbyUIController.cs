@@ -65,6 +65,11 @@ public sealed partial class LobbyUIController
 
             _characterSetupWindow = null;
             _characterSetupPoppedOut = false;
+
+            // Closing the separate editor window does not pass through
+            // CloseProfileEditor(), so restore the regular lobby screen here.
+            if (_stateManager.CurrentState is LobbyState lobbyState)
+                lobbyState.SwitchState(LobbyGui.LobbyGuiState.Default);
         };
 
         window.OnPopout += () =>
