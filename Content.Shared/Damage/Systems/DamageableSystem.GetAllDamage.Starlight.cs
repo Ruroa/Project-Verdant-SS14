@@ -11,6 +11,6 @@ public sealed partial class DamageableSystem
         if (!_damageableQuery.Resolve(ent, ref ent.Comp))
             return new();
 
-        return ent.Comp.Damage.Clone();
+        return new DamageSpecifier(ent.Comp.Damage);
     }
 }
