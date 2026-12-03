@@ -196,13 +196,5 @@
   longRange: true
   autoTranslate: Spore
 
-- type: radioChannel
-  id: Blackstar
-  name: chat-radio-blackstar
-  keycode: "r"
-  frequency: 1452
-  color: "#896e14"
-  longRange: true
-
 # For WIZARDS & Magic in general
 
