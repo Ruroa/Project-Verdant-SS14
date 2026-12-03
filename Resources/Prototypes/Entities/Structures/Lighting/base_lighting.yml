@@ -32,10 +32,12 @@
       shader: unshaded
     state: base
   - type: PointLight
-    color: "#FFE4CE" # 5000K color temp
-    energy: 0.8
-    radius: 10
-    softness: 1
+    color: "#FFE2C8" # Starlight warmer wall light profile
+    energy: 0.6
+    radius: 7
+    softness: 1.5
+    falloff: 8
+    curveFactor: 1
     offset: "0, -0.495" # Starlight - reverts Upstream #44843, which made wall mounted lights look extremely sharp
   - type: Damageable
     damageContainer: Inorganic

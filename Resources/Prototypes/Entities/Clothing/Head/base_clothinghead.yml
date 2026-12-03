@@ -259,6 +259,15 @@
   - type: Appearance
   - type: HandheldLight
     wattage: 0.50 # Starlight-edit: Decreased from 0.8 to 0.50 to reduce power cell drain. Works 25 mins on medium cell.
+    turnOnSound:
+      path: /Audio/Machines/machine_switch.ogg
+      params:
+        volume: -4
+    turnOffSound:
+      path: /Audio/Machines/machine_switch.ogg
+      params:
+        volume: -4
+        pitch: 0.85
     addPrefix: true
     blinkingBehaviourId: blinking
     radiatingBehaviourId: radiating

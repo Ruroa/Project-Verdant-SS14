@@ -48,15 +48,6 @@
   - /Audio/_Starlight/Effects/Footsteps/concrete9.ogg
 
 - type: soundCollection
-  id: FootstepHeavy
-  files:
-  - /Audio/_Starlight/Effects/Footsteps/suitstep1.ogg
-  - /Audio/_Starlight/Effects/Footsteps/suitstep2.ogg
-  - /Audio/_Starlight/Effects/Footsteps/suitstep3.ogg
-  - /Audio/_Starlight/Effects/Footsteps/suitstep4.ogg
-  - /Audio/_Starlight/Effects/Footsteps/suitstep5.ogg
-
-- type: soundCollection
   id: BarestepMetal
   files:
   - /Audio/_Starlight/Effects/Footsteps/baremetal1.ogg

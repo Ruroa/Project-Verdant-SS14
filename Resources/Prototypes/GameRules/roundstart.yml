@@ -225,6 +225,11 @@
     sets:
     - groups: TraitorObjectiveGroups
     maxDifficulty: 6 # Starlight. Ultrapop + ton of new targets means some objectives become really easy in the chaos.
+    traitorForcedObjectiveGroup: TraitorObjectiveGroupFate
+    storyObjectiveGroup: TraitorObjectiveGroupStory
+    excludedObjectives:
+    - EscapeShuttleObjective
+    - DieObjective
   - type: AntagSelection
     agentName: traitor-round-end-agent-name
   - type: DynamicRuleCost

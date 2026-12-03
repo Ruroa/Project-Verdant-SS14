@@ -1,9 +1,4 @@
-﻿- type: !PartialOnly entity
+- type: !PartialOnly entity
   id: BaseAPC
   components:
-  - type: Setup
   - type: ApcLighting
-  - type: UserInterface
-    interfaces:
-      enum.SetupUiKey.Key:
-        type: SetupMenuBoundUi
