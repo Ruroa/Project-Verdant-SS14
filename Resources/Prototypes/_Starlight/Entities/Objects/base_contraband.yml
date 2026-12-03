@@ -195,6 +195,14 @@
   - type: Contraband
     allowedDepartments: [ Medical, Security ]
 
+- type: entity
+  id: BaseAtmosContraband
+  parent: BaseRestrictedContraband
+  abstract: true
+  components:
+  - type: Contraband
+    allowedJobs: [ AtmosphericTechnician ]
+
 # Roboticist
 - type: entity
   id: BaseRoboticistContraband

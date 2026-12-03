@@ -43,3 +43,12 @@
     coldDamageThreshold: 230
   - type: TemperatureProtection
     coolingCoefficient: 0.8
+
+# Shared identity used by dogs such as corgis, foxes, and McGriff.
+- type: entity
+  abstract: true
+  id: MobDogIdentity
+  components:
+  - type: Identity
+  - type: IdExaminable
+  - type: AnimalIdentity

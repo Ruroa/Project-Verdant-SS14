@@ -1,0 +1,24 @@
+# Shared temperature protection for warm and winter outer clothing.
+- type: entity
+  abstract: true
+  parent: ClothingOuterBase
+  id: ClothingOuterBaseWinter
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.10
+    coolingCoefficient: 0.35
+  - type: Armor
+    modifiers:
+      coefficients:
+        Cold: 0.85
+  - type: ZombificationResistance
+    zombificationResistanceCoefficient: 0.75
+
+- type: entity
+  abstract: true
+  parent: ClothingOuterBase
+  id: ClothingOuterBaseWarm
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.05
+    coolingCoefficient: 0.95

@@ -11,6 +11,7 @@
                     <BoxContainer Orientation="Vertical" Margin="10 6" SeparationOverride="4">
                         <CheckBox Name="VSyncCheckBox" Text="{Loc 'ui-options-vsync'}" />
                         <CheckBox Name="FullscreenCheckBox" Text="{Loc 'ui-options-fullscreen'}" />
+                        <sui:OptionDropDown Name="DropDownUIScale" Title="{Loc 'ui-options-scale-label'}" />
                     </BoxContainer>
                 </PanelContainer>
                 <Label Text="{Loc 'ui-options-quality-label'}" StyleClasses="LabelKeyText" Margin="0 0 0 4" />
