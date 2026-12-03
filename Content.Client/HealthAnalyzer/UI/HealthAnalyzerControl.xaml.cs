@@ -184,11 +184,11 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             });
 
         // Damage Groups
-        /* Starlight begin - old damage group sorting by highest damage
+        // Starlight begin - old damage group sorting by highest damage
         var damageSortedGroups =
             damageable.DamagePerGroup.OrderByDescending(damage => damage.Value)
                 .ToDictionary(x => x.Key, x => x.Value);
-         Starlight end */
+         Starlight end
         _wholeBodyDamagePerType.Clear();
         foreach (var (type, amount) in damageable.Damage.DamageDict)
             _wholeBodyDamagePerType[type] = amount;
