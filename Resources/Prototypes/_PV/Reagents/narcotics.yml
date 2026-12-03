@@ -11,11 +11,11 @@
     Bloodstream:
       metabolismRate: 0.25
       effects:
-      # Gunsawians have the inverted response associated with Expies.
+      # Expies have a stimulating rather than sedating response to fentanyl.
       - !type:MovementSpeedModifier
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
         walkSpeedModifier: 1.40
         sprintSpeedModifier: 1.40
         time: 60
@@ -29,7 +29,7 @@
       - !type:PopupMessage
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
         type: Local
         visualType: Medium
         messages:
@@ -42,47 +42,47 @@
       - !type:MovementSpeedModifier
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
           inverted: true
         walkSpeedModifier: 0.85
         sprintSpeedModifier: 0.85
       - !type:ModifyStatusEffect
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
           inverted: true
         effectProto: StatusEffectPainNumbness
         time: 2
       - !type:ModifyStatusEffect
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
           inverted: true
         effectProto: StatusEffectDrowsiness
         time: 2
 
-      # Everyone except Gunsawians overdoses at 5u.
+      # Everyone except Expies overdoses at 5u.
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
           reagent: Fentanyl
           min: 5
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
           inverted: true
         damage:
           types:
             Asphyxiation: 1.5
             Poison: 0.5
 
-      # Gunsawians tolerate fentanyl until 15u.
+      # Expies tolerate fentanyl until 15u.
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition
           reagent: Fentanyl
           min: 15
         - !type:MetabolizerTypeCondition
-          type: [ Gunsawian ]
+          type: [ Experiment ]
         damage:
           types:
             Asphyxiation: 1.5

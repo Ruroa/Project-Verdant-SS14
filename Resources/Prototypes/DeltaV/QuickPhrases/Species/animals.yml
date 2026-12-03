@@ -100,11 +100,6 @@
   text: phrase-species-carp
 
 - type: quickPhrase
-  id: SpeciesXenoPhrase
-  parent: BaseAnimalSpeciesPhrase
-  text: phrase-species-xeno
-
-- type: quickPhrase
   id: SpeciesHamsterPhrase
   parent: BaseAnimalSpeciesPhrase
   text: phrase-species-hamster

@@ -339,6 +339,6 @@
   description: flavor-complex-vox-ice-cream
 
 - type: flavor
-  id: sawianBlood
+  id: experimentBlood
   flavorType: Complex
-  description: flavor-complex-sawian-blood
+  description: flavor-complex-experiment-blood

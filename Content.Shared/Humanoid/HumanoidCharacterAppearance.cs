@@ -228,8 +228,8 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             case HumanoidEyeColor.FullWhite:
                 newEyeColor = Humanoid.EyeColor.MakeFullWhiteValid(newEyeColor);
                 break;
-            case HumanoidEyeColor.Sawian:
-                newEyeColor = Humanoid.EyeColor.ClosestSawianColor(Color.White);
+            case HumanoidEyeColor.Experiment:
+                newEyeColor = Humanoid.EyeColor.ClosestExperimentColor(Color.White);
                 break;
             default:
                 break;

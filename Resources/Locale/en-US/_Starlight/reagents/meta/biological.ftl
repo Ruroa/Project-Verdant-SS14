@@ -31,5 +31,5 @@ reagent-desc-pseudoceramic-platelets = Coarse, crunchy and slimy...
 reagent-name-doll-blood = anomalous blood
 reagent-desc-doll-blood = It's like a thick meat soup...
 
-reagent-name-sawian-blood = sawian blood
-reagent-desc-sawian-blood = Artificially created blood as a result of old bio-engineering technologies.
+reagent-name-experiment-blood = Expy blood
+reagent-desc-experiment-blood = Artificially created blood as a result of old bio-engineering technologies.

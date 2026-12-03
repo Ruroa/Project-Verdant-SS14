@@ -21,6 +21,5 @@
 - { type: !PartialOnly species, id: Diona, weight: 6 }
 - { type: !PartialOnly species, id: Rodentia, weight: 6 }
 - { type: !PartialOnly species, id: SlimePerson, weight: 4 }
-- { type: !PartialOnly species, id: Xeno, weight: 4 }
 - { type: !PartialOnly species, id: Arachnid, weight: 2 }
 - { type: !PartialOnly species, id: Vox, weight: 2 }

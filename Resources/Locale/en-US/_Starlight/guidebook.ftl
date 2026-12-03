@@ -372,7 +372,6 @@ guidebook-search-keywords-lagomorph = rabbit; bunny; rabbit people; character sp
 guidebook-search-keywords-rodentia = rodent; rat; mouse; mice; character species
 guidebook-search-keywords-doll = dolls; doll species; character species
 guidebook-search-keywords-neocyte = neocytes; neocyte species; character species
-guidebook-search-keywords-sawians = sawian; sawian species; character species
 guidebook-search-keywords-experiment = experiments; experiment species; character species
 
 # IPC species

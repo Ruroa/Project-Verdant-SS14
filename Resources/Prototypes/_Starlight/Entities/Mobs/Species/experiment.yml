@@ -21,7 +21,7 @@
     - GalacticCommon
     - SolCommon
   - type: TypingIndicator
-    proto: sawian
+    proto: experiment
   - type: InventorySlotMovementSpeedModifier # Wearing all six pieces of hindering clothing will drop the speed to ~90% of normal species
     slotData:
       - flags: OUTERCLOTHING, HEAD
@@ -109,7 +109,7 @@
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
-      - ReagentId: SawianBlood
+      - ReagentId: ExperimentBlood
         Quantity: 300
   - type: MeleeWeapon
     soundHit:

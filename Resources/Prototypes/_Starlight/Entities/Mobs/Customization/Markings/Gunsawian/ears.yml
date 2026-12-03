@@ -1,8 +1,0 @@
-- type: marking
-  id: GunsawianEarsBasic
-  bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [ Gunsawian ]
-  sprites:
-  - sprite: _PV/Mobs/Customization/Gunsawian/ears.rsi
-    state: ear_basic

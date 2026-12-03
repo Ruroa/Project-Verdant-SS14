@@ -4,7 +4,7 @@ namespace Content.Shared.Humanoid;
 public static class EyeColor
 {
     public const float ShadekinBrightness = 1.0f;
-    public const float MinSawianBrightness = 1f;
+    public const float MinExperimentBrightness = 1f;
     public const float BrighteyeBrightness = 1;
 
     public static bool VerifyBrighteye(Color color)
@@ -55,16 +55,16 @@ public static class EyeColor
         return Color.White;
     }
 
-    public static bool VerifySawianColor(Color color, bool? glow) =>
-        color.R >= MinSawianBrightness &&
-        color.G >= MinSawianBrightness &&
-        color.B >= MinSawianBrightness &&
+    public static bool VerifyExperimentColor(Color color, bool? glow) =>
+        color.R >= MinExperimentBrightness &&
+        color.G >= MinExperimentBrightness &&
+        color.B >= MinExperimentBrightness &&
         (glow ?? false);
 
-    public static Color ClosestSawianColor(Color color) =>
-        new( MathF.Max(color.R, MinSawianBrightness),
-            MathF.Max(color.G, MinSawianBrightness),
-            MathF.Max(color.B, MinSawianBrightness));
+    public static Color ClosestExperimentColor(Color color) =>
+        new( MathF.Max(color.R, MinExperimentBrightness),
+            MathF.Max(color.G, MinExperimentBrightness),
+            MathF.Max(color.B, MinExperimentBrightness));
 
     public static bool VerifyEyeColor(HumanoidEyeColor type, Color color, bool? glow = null)
     {
@@ -72,7 +72,7 @@ public static class EyeColor
         {
             HumanoidEyeColor.Shadekin => VerifyShadekin(color),
             HumanoidEyeColor.FullWhite => VerifyFullWhite(color),
-            HumanoidEyeColor.Sawian => VerifySawianColor(color, glow),
+            HumanoidEyeColor.Experiment => VerifyExperimentColor(color, glow),
             _ => false,
         };
     }
@@ -83,7 +83,7 @@ public static class EyeColor
         {
             HumanoidEyeColor.Shadekin => MakeShadekinValid(color),
             HumanoidEyeColor.FullWhite => MakeFullWhiteValid(color),
-            HumanoidEyeColor.Sawian => ClosestSawianColor(color),
+            HumanoidEyeColor.Experiment => ClosestExperimentColor(color),
             _ => color
         };
     }
@@ -92,7 +92,7 @@ public static class EyeColor
     {
         return type switch
         {
-            HumanoidEyeColor.Sawian => true,
+            HumanoidEyeColor.Experiment => true,
             _ => glow
         };
     }
@@ -103,7 +103,7 @@ public enum HumanoidEyeColor : byte
     Standard,
     Shadekin,
     FullWhite,
-    Sawian,
+    Experiment,
 }
 
 [ByRefEvent]
