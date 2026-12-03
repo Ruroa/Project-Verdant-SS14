@@ -5,7 +5,6 @@
   name: job-name-station-ai
   description: job-description-station-ai
   playTimeTracker: JobStationAi
-  requirements:
   weight: 10
   displayWeight: 1 # Starlight, we're reordering things
   icon: JobIconStationAi
