@@ -14,7 +14,7 @@ public sealed class FeedingTroughSystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<FeedingTroughComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<FeedingTroughComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
+        SubscribeLocalEvent<FeedingTroughComponent, SolutionChangedEvent>(OnSolutionChanged);
         SubscribeLocalEvent<FeedingTroughComponent, IngestedEvent>(OnFeedingTroughIngested,
             after: [typeof(IngestionSystem)]);
         SubscribeLocalEvent<WaterTroughComponent, IngestedEvent>(OnWaterTroughIngested,
@@ -26,9 +26,9 @@ public sealed class FeedingTroughSystem : EntitySystem
         UpdateVisuals(ent.Owner);
     }
 
-    private void OnSolutionChanged(Entity<FeedingTroughComponent> ent, ref SolutionContainerChangedEvent args)
+    private void OnSolutionChanged(Entity<FeedingTroughComponent> ent, ref SolutionChangedEvent args)
     {
-        if (args.SolutionId == FeedingTroughComponent.SolutionName)
+        if (args.Solution.Comp.Id == FeedingTroughComponent.SolutionName)
             UpdateVisuals(ent.Owner);
     }
 
