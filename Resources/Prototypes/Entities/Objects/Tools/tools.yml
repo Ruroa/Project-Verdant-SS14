@@ -360,6 +360,11 @@
     - WallSolid
     - FloorSteel
     - Plating
+    - PlanetaryFloorSteel
+    - PlanetaryPlating
+    - PlanetaryWall
+    - BuildRoof
+    - RemoveRoof
     - Catwalk
     - Grille
     - Window

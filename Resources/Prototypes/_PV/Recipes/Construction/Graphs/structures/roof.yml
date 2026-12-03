@@ -1,0 +1,15 @@
+- type: constructionGraph
+  id: PVRoof
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: roof
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: MetalRod
+        amount: 1
+
+  - node: roof
+    entity: PVRoof

@@ -8,7 +8,7 @@
     whitelist:
       tags:
         - CartridgeMagnum
-    proto: CartridgeMagnumSP
+    proto: CartridgePV45ACPBall
     capacity: 12
   - type: Item
     size: Small
@@ -19,7 +19,7 @@
     sprite: Objects/Weapons/Guns/Ammunition/Boxes/magnum.rsi
   - type: MagazineVisuals
     magState: mag
-    steps: 4
+    steps: 3
     zeroVisible: false
   - type: Appearance
 
@@ -27,10 +27,10 @@
 - type: entity
   parent: BaseMagazineBoxMagnum
   id: MagazineBoxMagnumSP
-  name: ammunition box (.45 magnum SP)
+  name: ammunition box (.45 ACP SP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumSP
+    proto: CartridgePV45ACPBall
   - type: Sprite
     layers:
     - state: base
@@ -42,10 +42,10 @@
 - type: entity
   parent: BaseMagazineBoxMagnum
   id: MagazineBoxMagnumHP
-  name: ammunition box (.45 magnum HP)
+  name: ammunition box (.45 ACP HP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumHP
+    proto: CartridgePV45ACPHP
   - type: Sprite
     layers:
     - state: base
@@ -56,27 +56,25 @@
 - type: entity
   parent: BaseMagazineBoxMagnum
   id: MagazineBoxMagnumPractice
-  name: ammunition box (.45 magnum practice)
-  description: A cardboard box of .45 magnum rounds. Intended to hold harmless practice ammunition.
+  name: ammunition box (.45 ACP practice)
+  description: A cardboard box of .45 ACP rounds. Intended to hold harmless practice ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumPractice
+    proto: CartridgePV45ACPPractice
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: practice
-
 - type: entity
   id: MagazineBoxMagnumIncendiary
   parent: BaseMagazineBoxMagnum
-  name: ammunition box (.45 magnum incendiary)
-  description: A cardboard box of .45 magnum rounds. Intended to hold self-igniting incendiary ammunition.
+  name: ammunition box (.45 ACP incendiary)
+  description: A cardboard box of .45 ACP rounds. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumIncendiary
+    proto: CartridgePV45ACPIncendiary
   - type: Sprite
     layers:
     - state: base
@@ -88,11 +86,11 @@
 - type: entity
   id: MagazineBoxMagnumUranium
   parent: BaseMagazineBoxMagnum
-  name: ammunition box (.45 magnum uranium)
-  description: A cardboard box of .45 magnum rounds. Intended to hold exotic uranium-core ammunition.
+  name: ammunition box (.45 ACP uranium)
+  description: A cardboard box of .45 ACP rounds. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumUranium
+    proto: CartridgePV45ACPUranium
   - type: Sprite
     layers:
     - state: base
@@ -104,11 +102,11 @@
 - type: entity
   id: MagazineBoxMagnumAP
   parent: BaseMagazineBoxMagnum
-  name: ammunition box (.45 magnum AP)
-  description: A cardboard box of .45 magnum rounds. Intended to hold specialized armor-piercing ammunition.
+  name: ammunition box (.45 ACP AP)
+  description: A cardboard box of .45 ACP rounds. Intended to hold specialized armor-piercing ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMagnumAP
+    proto: CartridgePV45ACPAP
   - type: Sprite
     layers:
     - state: base

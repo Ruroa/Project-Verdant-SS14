@@ -1,5 +1,7 @@
 using Content.Client._CD.Records.UI;
 using Content.Shared._CD.Records;
+using Content.Shared.CCVar;
+using Content.Shared._Starlight.CCVar;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
 
@@ -57,6 +59,15 @@ public sealed partial class HumanoidProfileEditor
 
     public void RefreshCharacterInfo()
     {
+        // Refresh live settings as Project Verdant may change these while the editor is open.
+        _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
+        _allowCharacterSecrets = _cfgManager.GetCVar(StarlightCCVars.ICSecrets);
+        _allowExploitables = _cfgManager.GetCVar(StarlightCCVars.ExploitableSecrets);
+        _allowRPNotes = _cfgManager.GetCVar(StarlightCCVars.OOCNotes);
+
+        TabContainer.SetTabVisible(ICInfoTab, _allowFlavorText || _allowExploitables || _allowCharacterSecrets);
+        TabContainer.SetTabVisible(OOCInfoTab, _allowRPNotes);
+
         ICInfoEditor.Physical.Visible = _allowFlavorText;
         ICInfoEditor.Personality.Visible = _allowFlavorText;
         ICInfoEditor.Secrets.Visible = _allowCharacterSecrets;

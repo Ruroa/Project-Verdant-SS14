@@ -5,6 +5,7 @@ using Content.Server.Procedural;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Systems;
 using Content.Server.Stunnable;
+using Content.Server._PV.PlanetaryLayer;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Gibbing;
@@ -28,6 +29,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Shared.Maps;
+using Content.Shared._Starlight.Shuttles.Components;
+using Content.Shared.Physics;
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -60,6 +63,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     [Dependency] private StunSystem _stuns = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private ThrusterSystem _thruster = default!;
+    [Dependency] private PlanetaryWallCollisionSystem _planetaryWallCollision = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private TurfSystem _turf = default!;
 
@@ -81,6 +85,8 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         InitializeGridFills();
         InitializeIFF();
         InitializeImpact();
+        SubscribeLocalEvent<ShuttleComponent, GridFixtureChangeEvent>(OnPlanetaryShuttleGridFixtureChange);
+        SubscribeLocalEvent<PlanetarySurfaceComponent, ComponentStartup>(OnPlanetarySurfaceStartup);
 
         SubscribeLocalEvent<ShuttleComponent, ComponentStartup>(OnShuttleStartup);
         SubscribeLocalEvent<ShuttleComponent, ComponentShutdown>(OnShuttleShutdown);
@@ -102,7 +108,23 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         if (HasComp<MapComponent>(ev.EntityUid))
             return;
 
+        if (HasComp<PlanetaryWallCollisionGridComponent>(ev.EntityUid))
+            return;
+
         EnsureComp<ShuttleComponent>(ev.EntityUid);
+
+        if (HasComp<PlanetarySurfaceComponent>(ev.EntityUid))
+        {
+            RemComp<ImplicitRoofComponent>(ev.EntityUid);
+
+            if (TryComp<ShuttleComponent>(ev.EntityUid, out var surfaceShuttle))
+            {
+                surfaceShuttle.Enabled = false;
+                Disable(ev.EntityUid);
+            }
+
+            return;
+        }
 
         // This and RoofComponent should be mutually exclusive, so ImplicitRoof should be removed if the grid has RoofComponent
         if (HasComp<RoofComponent>(ev.EntityUid))
@@ -129,6 +151,75 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         }
 
         component.DampingModifier = component.BodyModifier;
+        ApplyPlanetaryShuttleWallCollision(uid);
+    }
+
+    private void OnPlanetaryShuttleGridFixtureChange(EntityUid uid, ShuttleComponent component, GridFixtureChangeEvent args)
+    {
+        if (HasComp<PlanetarySurfaceComponent>(uid) || HasComp<PlanetaryWallCollisionGridComponent>(uid))
+            return;
+
+        if (!IsOnPlanetaryMap(uid) ||
+            !TryComp(uid, out FixturesComponent? fixtures))
+            return;
+
+        foreach (var (fixtureId, fixture) in args.NewFixtures)
+        {
+            _physics.SetCollisionLayer(uid, fixtureId, fixture, (int) CollisionGroup.PlanetaryShuttle, fixtures);
+            _physics.SetCollisionMask(uid, fixtureId, fixture, (int) CollisionGroup.PlanetaryWall, fixtures);
+        }
+    }
+
+    private void ApplyPlanetaryShuttleWallCollision(EntityUid uid)
+    {
+        if (HasComp<PlanetarySurfaceComponent>(uid) ||
+            !TryComp(uid, out FixturesComponent? fixtures))
+            return;
+
+        var planetaryMap = IsOnPlanetaryMap(uid);
+
+        // Planet generation can temporarily make round-start grids static. Restore enabled shuttles
+        // when the planetary surface is ready so they remain piloted grids after collision refresh.
+        if (planetaryMap && TryComp(uid, out ShuttleComponent? shuttle) && shuttle.Enabled)
+            Enable(uid, shuttle: shuttle);
+
+        foreach (var (fixtureId, fixture) in fixtures.Fixtures)
+        {
+            var layer = planetaryMap ? (int) CollisionGroup.PlanetaryShuttle : (int) CollisionGroup.MapGrid;
+            var mask = planetaryMap ? (int) CollisionGroup.PlanetaryWall : (int) CollisionGroup.MapGrid;
+            _physics.SetCollisionLayer(uid, fixtureId, fixture, layer, fixtures);
+            _physics.SetCollisionMask(uid, fixtureId, fixture, mask, fixtures);
+        }
+    }
+
+    private void OnPlanetarySurfaceStartup(EntityUid uid, PlanetarySurfaceComponent component, ComponentStartup args)
+    {
+        _planetaryWallCollision.RefreshGrid(uid);
+
+        var mapId = Transform(uid).MapID;
+        var query = EntityQueryEnumerator<ShuttleComponent, TransformComponent>();
+        while (query.MoveNext(out var shuttle, out _, out var xform))
+        {
+            if (xform.MapID == mapId)
+                ApplyPlanetaryShuttleWallCollision(shuttle);
+        }
+    }
+
+    private bool IsOnPlanetaryMap(EntityUid uid)
+    {
+        if (!TryComp(uid, out TransformComponent? xform) || xform.MapUid is not { } mapUid)
+            return false;
+
+        if (HasComp<PlanetarySurfaceComponent>(mapUid))
+            return true;
+
+        foreach (var grid in _mapManager.GetAllGrids(xform.MapID))
+        {
+            if (HasComp<PlanetarySurfaceComponent>(grid.Owner))
+                return true;
+        }
+
+        return false;
     }
 
     public void Toggle(EntityUid uid, ShuttleComponent component)
@@ -190,5 +281,6 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
     private void OnFTLCompleted(Entity<ShuttleComponent> ent, ref FTLCompletedEvent args)
     {
         ent.Comp.DampingModifier = ent.Comp.BodyModifier;
+        ApplyPlanetaryShuttleWallCollision(ent.Owner);
     }
 }

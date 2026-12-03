@@ -1,4 +1,100 @@
-# Senior Time
+#Head
+- type: loadout
+  id: TSFOBeret
+  equipment:
+    head: ClothingHeadHatBeretTSF
+
+- type: loadout
+  id: TSFOCap
+  equipment:
+    head: ClothingHeadHatRetroOfficer
+#Backpack  
+- type: loadout
+  id: TSFOBackpack
+  equipment:
+    back: ClothingBackpackTSF
+
+- type: loadout
+  id: TSFODuffel
+  equipment:
+    back: ClothingBackpackDuffelBlueShield
+
+- type: loadout
+  id: TSFOSatchel
+  equipment:
+    back: ClothingBackpackSatchelBlueShield
+#Uniform
+- type: loadout
+  id: TSFMCUniform
+  equipment:
+    jumpsuit: ClothingUniformTSFMC
+
+- type: loadout
+  id: TSFMCDesertUniform
+  equipment:
+    jumpsuit: ClothingUniformTSFMCDesert
+
+- type: loadout
+  id: TSFOJumpsuit
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTSF
+
+
+- type: loadout
+  id: TSFOglasses
+  equipment:
+    eyes: ClothingEyesGlassesBlueShield
+
+- type: loadout
+  id: TSFOhud
+  equipment:
+    eyes: ClothingEyesHudBlueShield
+
+- type: loadout
+  id: TSFOEyePatchHud
+  equipment:
+    eyes: ClothingEyesEyepatchHudBlueShield
+
+- type: loadout
+  id: TSFOBadge
+  equipment:
+    Neck: ClothingNeckTSFBadge
+
+- type: loadout
+  id: TSFOvest
+  equipment:
+    outerClothing: ClothingOuterVestRetroOfficer
+
+- type: loadout
+  id: TSFOCloak
+  equipment:
+    neck: ClothingNeckCloakBsoCape
+
+- type: loadout
+  id: TSFOEliteCloak
+  equipment:
+    neck: ClothingNeckCloakBsoElite
+
+- type: loadout
+  id: TSFOPoncho
+  equipment:
+    neck: ClothingNeckCloakBsoPoncho
+
+- type: loadout
+  id: TSFWebbing
+  equipment:
+    belt: ClothingBeltTSFMarineWebbing
+
+- type: loadout
+  id: TSFOMedicalBelt
+  equipment:
+    belt: ClothingBeltBlueShieldMedicalBeltFilled
+    
+- type: loadout
+  id: TSFOPDA
+  equipment:
+    id: SolGovPDA
+
 - type: loadoutEffectGroup
   id: VeteranBlueshield
   effects:
@@ -135,3 +231,4 @@
         proto: VeteranBlueshield
   equipment:
     id: VeteranBlueShieldPDA
+

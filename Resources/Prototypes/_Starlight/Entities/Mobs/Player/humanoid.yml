@@ -923,10 +923,10 @@
         - FreedomImplant
 
 # CentComm
-## Greenshield Officer
+## Aegis Security Officer
 
 - type: entity
-  name: Greenshield Officer
+  name: Aegis Security Officer
   suffix: Basic
   id: RandomHumanoidCCGreenshieldSpawnerBasic
   components:
@@ -937,7 +937,7 @@
       settings: CCGreenshieldBasic
 
 - type: entity
-  name: Greenshield Officer
+  name: Aegis Security Officer
   suffix: EVA
   id: RandomHumanoidCCGreenshieldSpawnerEVA
   components:
@@ -1036,7 +1036,7 @@
 
 - type: entity
   id: RandomHumanoidCCServiceWorker
-  name: CentComm service worker ghost role
+  name: VSC service worker ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1059,7 +1059,7 @@
 
 - type: entity
   id: RandomHumanoidCCChef
-  name: CentComm chef ghost role
+  name: VSC chef ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1082,7 +1082,7 @@
 
 - type: entity
   id: RandomHumanoidCCBartender
-  name: CentComm bartender ghost role
+  name: VSC bartender ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1105,7 +1105,7 @@
 
 - type: entity
   id: RandomHumanoidCCJanitor
-  name: CentComm janitor ghost role
+  name: VSC janitor ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1126,7 +1126,6 @@
     - type: AntagImmune
     - type: NoObjectiveTarget
 
-# Blacklist for Neocyte variants, as they otherwise overwhelm the randomizer due to technically counting as separate species
 - type: randomHumanoidSettings
   id: NeocyteVariantBlacklist
   speciesBlacklist:
@@ -1147,3 +1146,4 @@
     - NeoKin
     - NeoElf
     - NeoLagomorph
+

@@ -492,7 +492,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, ClothingUniformSkirtBase ] # Blimpuf
   id: ClothingUniformJumpskirtCentcomFormalDress
-  name: central command formal dress
+  name: VSC formal dress
   description: A dress for special occasions.
   components:
   - type: Sprite

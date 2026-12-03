@@ -25,7 +25,7 @@
 - type: entity
   parent: [ IDCardStandard, BaseCentcommContraband ]
   id: CentcomIDCardOperator
-  name: CentComm operator ID card
+  name: VSC operator ID card
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Misc/id_cards.rsi
@@ -177,7 +177,7 @@
   parent: [ BaseCentcommContraband, IDCardStandard ] # Blimpuf
   categories: [ DoNotMap ]
   id: CCGreenShieldIDCard
-  name: greenshield ID card
+  name: ASO ID card
   description: Why are you looking at this instead of the person you're supposed to protect?
   components:
     - type: Sprite
@@ -592,7 +592,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, IDCardStandard ] # Blimpuf
   id: CentCommIDCardServiceWorker
-  name: CentComm service worker ID card
+  name: VSC service worker ID card
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Misc/id_cards.rsi
@@ -618,7 +618,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, IDCardStandard ] # Blimpuf
   id: CentCommIDCardChef
-  name: CentComm chef ID card
+  name: VSC chef ID card
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Misc/id_cards.rsi
@@ -644,7 +644,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, IDCardStandard ] # Blimpuf
   id: CentCommIDCardBartender
-  name: CentComm bartender ID card
+  name: VSC bartender ID card
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Misc/id_cards.rsi
@@ -670,7 +670,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, IDCardStandard ] # Blimpuf
   id: CentCommIDCardJanitor
-  name: CentComm janitor ID card
+  name: VSC janitor ID card
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Misc/id_cards.rsi

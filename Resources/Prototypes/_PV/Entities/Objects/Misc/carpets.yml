@@ -1,0 +1,19 @@
+# Project Verdant
+- type: entity
+  parent: FloorCarpetItemRed
+  id: FloorCarpetItemTeal
+  categories: [ HideSpawnMenu ]
+  suffix: Teal
+  components:
+  - type: Sprite
+    sprite: Objects/Tiles/tile.rsi
+    state: carpet-teal
+  - type: Item
+    sprite: Objects/Tiles/tile.rsi
+    heldPrefix: carpet-teal
+  - type: Stack
+    stackType: FloorCarpetTeal
+  - type: SpawnAfterInteract
+    prototype: CarpetTeal
+    doAfter: 0.5
+    removeOnInteract: true

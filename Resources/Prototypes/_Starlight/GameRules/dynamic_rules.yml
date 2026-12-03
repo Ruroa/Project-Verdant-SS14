@@ -155,11 +155,21 @@
             - Zombie # Wizards don't lose their abilities in Zombie games, so they can't be allowed together
           - !type:PlayerCountCondition
             min: 40
-        - id: Devil
-          prob: 0.10
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Devil removed from automatic dynamic rolls.
+        # - id: Devil
+        #   prob: 0.05
+        #   conditions:
+        #   - !type:HasBudgetCondition
+        #   - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic rolls.
+        #- id: SubBrighteye
+        #  prob: 0.05
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
       # Dynamic Multiantag, can spawn at the start, or midround. This is the actual intended purpose of Dynamic. Exciting, no? Run across the sky!
       - !type:GroupSelector
         children:
@@ -269,12 +279,23 @@
             - Zombie # Wizards don't lose their abilities in Zombie games, so they can't be allowed together
           - !type:PlayerCountCondition
             min: 40
-        - id: Devil
-          weight: 5
-          prob: 0.50
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Devil removed from automatic dynamic rolls.
+        # - id: Devil
+        #   weight: 5
+        #   prob: 0.50
+        #   conditions:
+        #   - !type:HasBudgetCondition
+        #   - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic rolls.
+        #- id: SubBrighteye
+        #  weight: 5
+        #  prob: 0.50
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
       # Midround rules
       - !type:GroupSelector
         conditions:
@@ -350,15 +371,17 @@
             min: 10
           - !type:RoundDurationCondition
             min: 1200 # 20 minutes
-        - id: EeepEvent
-          weight: 1
-          prob: 0.85
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:PlayerCountCondition
-            min: 30
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic mid-round rolls.
+        #- id: BrighteyeSpawn
+        #  weight: 1
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
+        #  - !type:RoundDurationCondition
+        #    min: 1200 # 20 minutes
         - id: ColossusSpawn
           weight: 4.5
           prob: 0.85
@@ -526,11 +549,21 @@
             - Zombie # Wizards don't lose their abilities in Zombie games, so they can't be allowed together
           - !type:PlayerCountCondition
             min: 40
-        - id: Devil
-          prob: 0.10
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Devil removed from automatic dynamic rolls.
+        # - id: Devil
+        #   prob: 0.05
+        #   conditions:
+        #   - !type:HasBudgetCondition
+        #   - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic rolls.
+        #- id: SubBrighteye
+        #  prob: 0.05
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
       # Dynamic Multiantag, can spawn at the start, or midround. This is the actual intended purpose of Dynamic. Exciting, no? Run across the sky! Beta edition.
       - !type:GroupSelector
         children:
@@ -638,12 +671,23 @@
             - Zombie # Wizards don't lose their abilities in Zombie games, so they can't be allowed together
           - !type:PlayerCountCondition
             min: 40
-        - id: Devil
-          weight: 5
-          prob: 0.50
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Devil removed from automatic dynamic rolls.
+        # - id: Devil
+        #   weight: 5
+        #   prob: 0.50
+        #   conditions:
+        #   - !type:HasBudgetCondition
+        #   - !type:MaxRuleOccurenceCondition
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic rolls.
+        #- id: SubBrighteye
+        #  weight: 5
+        #  prob: 0.50
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
       # Midround rules, same as Alpha, because Beta has no differences on these normally anyways
       - !type:GroupSelector
         conditions:
@@ -719,15 +763,17 @@
             min: 10
           - !type:RoundDurationCondition
             min: 1200 # 20 minutes
-        - id: EeepEvent
-          weight: 1
-          prob: 0.85
-          conditions:
-          - !type:HasBudgetCondition
-          - !type:PlayerCountCondition
-            min: 30
-          - !type:RoundDurationCondition
-            min: 1200 # 20 minutes
+        # Legacy-disabled: Brighteye remains available for manual/admin use, not automatic mid-round rolls.
+        #- id: BrighteyeSpawn
+        #  weight: 1
+        #  conditions:
+        #  - !type:HasBudgetCondition
+        #  - !type:MaxRuleOccurenceCondition
+        #    max: 1 # it lags the game when making more maps
+        #  - !type:PlayerCountCondition
+        #    min: 20
+        #  - !type:RoundDurationCondition
+        #    min: 1200 # 20 minutes
         - id: ColossusSpawn
           weight: 4.5
           prob: 0.85

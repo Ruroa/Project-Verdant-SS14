@@ -5,7 +5,7 @@ id-card-access-level-debrief = Debrief
 id-card-access-level-ntpersonnel = NT Personnel
 id-card-access-level-magistrate = Magistrate
 id-card-access-level-ntrep = NanoTrasen Representative
-id-card-access-level-blueshield = BlueShield
+id-card-access-level-blueshield = TSFO
 id-card-access-level-iaa = Internal Affairs
 
 # Cargo
@@ -52,8 +52,11 @@ id-card-access-level-communist = Communist
 id-card-access-level-solgov = SolGov
 
 id-card-access-level-pirate = Pirate
-id-card-access-level-blackstar = Blackstar
+id-card-access-level-neo-eclipse = Neo-Eclipse
 id-card-access-level-medtak = MedTak
 id-card-access-level-visitor = Visitor
 
 id-card-access-level-itg = ITG
+
+id-card-access-level-blackstar = Blackstar
+

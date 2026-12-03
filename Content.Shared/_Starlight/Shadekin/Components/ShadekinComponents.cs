@@ -68,6 +68,13 @@ public sealed partial class OrganShadekinCoreComponent : Component
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class BrighteyeComponent : Component
 {
+    /// <summary>
+    /// Set when this Brighteye state was granted by an admin command rather than a core.
+    /// This prevents toggling the command from changing the Shadekin core's condition.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool AdminGranted;
+
     [DataField]
     public ProtoId<AlertPrototype> BrighteyeAlert { get; set; } = "ShadekinEnergy";
 

@@ -4,7 +4,9 @@ using Content.Server._Starlight.Radio.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Power.Components;
-using Content.Shared._Starlight.Chat;
+using Content.Server.Station.Systems;
+using Content.Server.VoiceMask;
+using Content.Shared;
 using Content.Shared._Starlight.Language;
 using Content.Shared._Starlight.Silicons.Borgs;
 using Content.Shared._Starlight.Speech;
@@ -49,6 +51,7 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private RadioChimeSystem _chime = default!; //🌟Starlight🌟
     [Dependency] private LanguageSystem _language = default!; // Starlight
+    [Dependency] private StationSystem _station = default!;
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -189,7 +192,7 @@ public sealed partial class RadioSystem : EntitySystem
         var canSend = !sendAttemptEv.Cancelled;
 
         var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
+        var hasActiveServer = HasActiveServer(radioSource, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
         // Starlight - Start - Languages - Radio
@@ -230,7 +233,8 @@ public sealed partial class RadioSystem : EntitySystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive &&
+                !BelongsToSameStation(radioSource, receiver))
                 continue;
 
             // don't need telecom server for long range channels or handheld radios and intercoms
@@ -337,7 +341,7 @@ public sealed partial class RadioSystem : EntitySystem
         var canSend = !sendAttemptEv.Cancelled;
 
         var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.Id);
+        var hasActiveServer = HasActiveServer(radioSource, channel.Id);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
@@ -351,7 +355,8 @@ public sealed partial class RadioSystem : EntitySystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive &&
+                !BelongsToSameStation(radioSource, receiver))
                 continue;
 
             var needServer = !channel.LongRange && !sourceServerExempt;
@@ -439,7 +444,7 @@ public sealed partial class RadioSystem : EntitySystem
 
         jobName ??= "";
 
-        jobName = FormattedMessage.EscapeStringParameter(jobName); // Starlight: Prevent markup injection
+        jobName = FormattedMessage.EscapeText(jobName).Replace("\"", "\\\""); // Starlight: Prevent markup injection
 
         return (iconId, jobName);
     }
@@ -535,12 +540,13 @@ public sealed partial class RadioSystem : EntitySystem
     // Starlight - End
 
     /// <inheritdoc cref="TelecomServerComponent"/>
-    private bool HasActiveServer(MapId mapId, string channelId)
+    private bool HasActiveServer(EntityUid radioSource, string channelId)
     {
-        var servers = EntityQuery<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
-        foreach (var (_, keys, power, transform) in servers)
+        var sourceMapId = Transform(radioSource).MapID;
+        var servers = EntityQueryEnumerator<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
+        while (servers.MoveNext(out var server, out _, out var keys, out var power, out var transform))
         {
-            if (transform.MapID == mapId &&
+            if ((transform.MapID == sourceMapId || BelongsToSameStation(radioSource, server)) &&
                 power.Powered &&
                 (keys.Channels.Contains(channelId) || keys.CustomChannels.Any(channel => channel.Id == channelId))) //Starlight edit
             {
@@ -548,6 +554,16 @@ public sealed partial class RadioSystem : EntitySystem
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// Station-owned grids can live on separate maps (for example, the orbital access point).
+    /// Treat those grids as one radio network while leaving unrelated maps isolated.
+    /// </summary>
+    private bool BelongsToSameStation(EntityUid first, EntityUid second)
+    {
+        var firstStation = _station.GetOwningStation(first);
+        return firstStation != null && firstStation == _station.GetOwningStation(second);
     }
 
     #region Starlight

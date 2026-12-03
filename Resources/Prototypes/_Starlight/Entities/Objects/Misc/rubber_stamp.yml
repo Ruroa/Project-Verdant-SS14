@@ -33,7 +33,7 @@
   name: internal affairs agent's rubber stamp
   parent: [ BaseContrabandTier2, RubberStampBase, BaseLawContraband ] # Blimpuf
   id: RubberStampIAA
-  description: A rubber stamp for stamping important documents. For when you want your fax to CC to have that bit more authority.
+  description: A rubber stamp for stamping important documents. For when you want your fax to VSC to have that bit more authority.
   suffix: DO NOT MAP
   components:
     - type: Stamp
@@ -45,14 +45,14 @@
       state: stamp-iaa
 
 - type: entity
-  name: blueshield rubber stamp
-  parent: [ BaseContrabandTier2, RubberStampBase, BaseBlueShieldContraband ] # Blimpuf
+  name: TSFO rubber stamp
+  parent: [ RubberStampBase, BaseBlueShieldContraband ]
   id: RubberStampBSO
   description: A rubber stamp for stamping important documents. While you are stamping a document, the captain is getting his shoes stolen AGAIN.
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-bso
+    stampedName: "TSF Officer"
     stampedColor: "#004281"
     stampState: "paper_stamp-bso"
   - type: Sprite
@@ -128,114 +128,114 @@
       sprite: _Starlight/Objects/Misc/stamps.rsi
       state: stamp-assistant
 
-# CC Division Stamps
+# VSC Division Stamps
 - type: entity
-  name: central administration division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control administration division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCAD
   description: A rubber stamp for stamping important documents. Somebody is getting fired.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cad
+    stampedName: "Verdant Sector Control - Administration Division"
     stampedColor: "#1155CC"
     stampState: "paper_stamp-cap"
   - type: Sprite
     state: stamp-cap
 
 - type: entity
-  name: central cargo division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control cargo division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCCD
   description: A rubber stamp for stamping important documents. Used to deny the urgent medical supplies request and send over a pizza party instead.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-ccd
+    stampedName: "Verdant Sector Control - Cargo Division"
     stampedColor: "#9e794a"
     stampState: "paper_stamp-qm"
   - type: Sprite
     state: stamp-detective
 
 - type: entity
-  name: central engineering division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control engineering division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCED
   description: A rubber stamp for stamping important documents. Use when another multi-trillion dollar station was lost.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-ced
+    stampedName: "Verdant Sector Control - Engineering Division"
     stampedColor: "#e39919"
     stampState: "paper_stamp-ntrep"
   - type: Sprite
     state: stamp-ce
 
 - type: entity
-  name: central intelligence division rubber stamp
+  name: Verdant Sector Control intelligence division rubber stamp
   parent: RubberStampBase
   id: RubberStampCID
-  description: A rubber stamp for stamping important documents. NT-ISD will always be scarier.
+  description: A rubber stamp for stamping important documents. The VID sees more than it says.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cid
+    stampedName: "Verdant Sector Control - Intelligence Division"
     stampedColor: "#660089"
     stampState: "paper_stamp-rd"
   - type: Sprite
     state: stamp-rd
 
 - type: entity
-  name: central medical division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control medical division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCMD
   description: A rubber stamp for stamping important documents. For when the REAL doctor is in.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cmd
+    stampedName: "Verdant Sector Control - Medical Division"
     stampedColor: "#0AAFC3"
     stampState: "paper_stamp-cmo"
   - type: Sprite
     state: stamp-cmo
 
 - type: entity
-  name: central research division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control research division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCRD
-  description: A rubber stamp for stamping important documents. Every bit as exploded as it's non-CC counterpart.
+  description: A rubber stamp for stamping important documents. Every bit as exploded as its station-side counterpart.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-crd
+    stampedName: "Verdant Sector Control - Research Division"
     stampedColor: "#9900FF"
     stampState: "paper_stamp-rd"
   - type: Sprite
     state: stamp-wizard
 
 - type: entity
-  name: central domestic division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control domestic division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCDD
   description: A rubber stamp for stamping important documents. What do you even do again?
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-cdd
+    stampedName: "Verdant Sector Control - Domestic Division"
     stampedColor: "#6AA84F"
     stampState: "paper_stamp-centcom"
   - type: Sprite
     state: stamp-centcom
 
 - type: entity
-  name: central special operations division rubber stamp
+  name: Verdant Sector Control special operations division rubber stamp
   parent: RubberStampBase
   id: RubberStampCSOD
-  description: A rubber stamp for stamping important documents. For when something is too hot for CSD.
+  description: A rubber stamp for stamping important documents. For when something is too hot for VSD.
   suffix: DO NOT MAP
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-csod
+    stampedName: "Verdant Sector Control - Special Operations Division"
     stampedColor: "#741B47"
     stampState: "paper_stamp-magistrate"
   - type: Sprite
@@ -243,22 +243,22 @@
     state: stamp-magistrate
 
 - type: entity
-  name: central security division rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control security division rubber stamp
+  parent: RubberStampBase
   id: RubberStampCSD
   description: A rubber stamp for stamping important documents. They fought the law, and the law won.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
-    stampedName: stamp-component-stamped-name-rubber-stamp-csd
+    stampedName: "Verdant Sector Control - Security Division"
     stampedColor: "#cc0000"
     stampState: "paper_stamp-hos"
   - type: Sprite
     state: stamp-hos
 
 - type: entity
-  name: cc department stamps box
-  parent: [ BoxCardboard, BaseCentcommContraband ] # Blimpuf
+  name: Verdant Sector Control division stamps box
+  parent: BoxCardboard
   id: BoxStampsCCDepartments
   description: A small box containing stamps. You would think by the 26th century there would be something more sophisticated than a rubber stamp.
   components:
@@ -384,7 +384,7 @@
   name: DEFER TO COMMAND rubber stamp
   parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
   id: RubberStampDeferToCommand
-  description: A rubber stamp for stamping important documents. Passing the buck, the CC way.
+  description: A rubber stamp for stamping important documents. Passing the buck, the VSC way.
   suffix: DO NOT MAP
   components:
   - type: Stamp
@@ -411,8 +411,8 @@
     state: stamp-standby
 
 - type: entity
-  name: cc administrative stamps box
-  parent: [ BoxCardboard, BaseCentcommContraband ] # Blimpuf
+  name: VSC administrative stamps box
+  parent: BoxCardboard
   id: BoxStampsCCAdministrative
   description: A small box containing stamps. You would think by the 26th century there would be something more sophisticated than a rubber stamp.
   components:
@@ -509,7 +509,7 @@
   name: solgov representative rubber stamp
   parent: [ BaseContrabandTier3, RubberStampBase, BaseTSFContraband ] # Blimpuf
   id: RubberStampSolgovRep
-  description: A rubber stamp for stamping important documents. Reminds people that CC and NT answer to somebody.
+  description: A rubber stamp for stamping important documents. Reminds people that VSC and NT answer to somebody.
   categories: [ DoNotMap ]
   components:
   - type: Stamp
@@ -546,10 +546,7 @@
       stampState: "paper_stamp-psychologist"
     - type: Sprite
       state: stamp-hop
-    - type: Contraband # Blimpuf
-      tier: Tier2
-      allowedJobs: [ Reporter ]
-# ITG stamp
+
 - type: entity
   name: ITG stamp
   parent: RubberStampBase
@@ -564,3 +561,4 @@
   - type: Sprite
     sprite: _Starlight/Objects/Misc/stamps.rsi
     state: stamp-senttoATS
+

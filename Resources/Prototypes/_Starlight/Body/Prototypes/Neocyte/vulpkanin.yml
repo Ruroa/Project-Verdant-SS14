@@ -45,14 +45,14 @@
       organs:
         hand_implant: null
     right leg:
-      part: RightLegVulpkanin
+      part: RightLegProtoVulp
       connections:
       - right foot
     left leg:
-      part: LeftLegVulpkanin
+      part: LeftLegProtoVulp
       connections:
       - left foot
     right foot:
-      part: RightFootVulpkanin
+      part: RightFootProtoVulp
     left foot:
-      part: LeftFootVulpkanin
+      part: LeftFootProtoVulp

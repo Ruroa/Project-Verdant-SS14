@@ -1,8 +1,8 @@
 - type: entity
   name: M492 Smart LMG
   id: WeaponLightMachineGunM492
-  parent: [ BaseContrabandTier3, BaseWeaponLightMachineGun, BaseSecurityContraband ] # Blimpuf
-  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses .30 ammo.
+  parent: [BaseWeaponLightMachineGun, BaseSecurityContraband]
+  description: A high tech non-traditional LMG built specifically for combating the big threats among us. Uses 5.56x45mm ammunition.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/M492.rsi
@@ -31,12 +31,12 @@
   - type: ItemSlots
     slots:
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
-        startingItem: CartridgeLightRifleSP
+        name: Chamber
+        startingItem: CartridgePV556Ball
         priority: 1
         whitelist:
           tags:
-            - CartridgeLightRifle
+            - CartridgeRifle
       gun_magazine:
         name: item-slot-component-slot-name-magazine
         startingItem: LightRifleHeavyMagazineSP
@@ -58,8 +58,8 @@
 - type: entity
   name: DP-28 LMG
   id: WeaponLightMachineGunDP28
-  parent: [ BaseContrabandTier3, BaseWeaponLightMachineGun, BaseSovietContraband ] # Blimpuf
-  description: From RA-TA-TA-TA with love. Uses .30 ammo.
+  parent: [BaseWeaponLightMachineGun, BaseSovietContraband]
+  description: From RA-TA-TA-TA with love. Uses 7.62x39mm ammunition.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/LMGs/DP28.rsi
@@ -90,8 +90,8 @@
           tags:
             - MagazineLightRiflePan
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
-        startingItem: CartridgeLightRifleSP
+        name: Chamber
+        startingItem: CartridgePV762x39Ball
         priority: 1
         whitelist:
           tags:

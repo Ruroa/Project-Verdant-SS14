@@ -24,8 +24,8 @@
 - type: entity
   parent: RehydratableAnimalCube
   id: CCMoproachCube
-  name: cc moproach cube
-  description: Just add water! *chitters!*
+  name: VSC moproach cube
+  description: Just add water! *chitters*
   components:
     - type: Rehydratable
       possibleSpawns:

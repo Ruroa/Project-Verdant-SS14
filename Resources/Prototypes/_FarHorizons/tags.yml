@@ -51,9 +51,12 @@
 
 - type: Tag
   id: SiliconEmotesFH
+- type: Tag
+  id: PKSUpgrade
 
 - type: Tag
   id: VehicleLightArmor
 
 - type: Tag
   id: VehicleKey
+

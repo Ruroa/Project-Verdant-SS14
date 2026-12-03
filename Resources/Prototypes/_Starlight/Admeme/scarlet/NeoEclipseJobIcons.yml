@@ -1,0 +1,64 @@
+# Neo-Eclipse job icons
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseCommander
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER - replace when sprite ready
+  jobName: job-name-neo-eclipse-commander
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseOverseer
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-overseer
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseHandler
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-handler
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseAgent
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-agent
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseOperative
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-operative
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseEnforcer
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-enforcer
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconNeoEclipseInitiate
+  icon:
+    sprite: /Textures/_Starlight/Interface/Misc/job_icons.rsi
+    state: NeoEclipse # PLACEHOLDER
+  jobName: job-name-neo-eclipse-initiate
+  allowSelection: false

@@ -65,12 +65,10 @@
   keycode: "d"
   frequency: 1882
   color: "#ffce2e"
-  # For Blackstar mercenaries
-
-# Mercenary
+  # For Neo-Eclipse operations
 - type: radioChannel
-  id: Blackstar
-  name: chat-radio-blackstar
+  id: NeoEclipse
+  name: chat-radio-neo-eclipse
   keycode: "r"
   frequency: 1452
   color: "#896e14"
@@ -197,3 +195,14 @@
   color: "#b2c21f"
   longRange: true
   autoTranslate: Spore
+
+- type: radioChannel
+  id: Blackstar
+  name: chat-radio-blackstar
+  keycode: "r"
+  frequency: 1452
+  color: "#896e14"
+  longRange: true
+
+# For WIZARDS & Magic in general
+

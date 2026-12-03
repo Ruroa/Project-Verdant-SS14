@@ -171725,6 +171725,47 @@ entities:
     - type: Transform
       parent: 2
       pos: -26.588593,-16.354053
+- proto: PaperOffice
+  entities:
+  - uid: 23622
+    components:
+    - type: Transform
+      parent: 2
+      rot: -3.141592653589793 rad
+      pos: 33.181713,-38.531757
+    - type: Paper
+      stampState: paper_stamp-qm
+      stampedBy:
+      - type: RubberStamp
+        stampedName: Verdant Sector Control - Cargo Division
+        stampedColor: '#A23E3EFF'
+        font: /Fonts/NotoSans/NotoSans-Regular.ttf
+      content: >
+        [head=1][color=#009100]───────────────[/color][/head]
+
+        [color=#b45f06]█▀▀ █▀▀ █▀▀▄[/color] [head=3]   [color=#b45f06]CENTRAL CARGO DIVISION[/color][/head]
+
+        [color=#b45f06]█░░ █░░ █░░█[/color][bolditalic]   [color=#b45f06]Moving freights and supply everyone[/color][/bolditalic]
+
+        [color=#b45f06]▀▀▀ ▀▀▀ ▀▀▀░[/color]   [color=#aaaaaa][italic]OFFICIAL CCD OFFICE DOCUMENT[/italic][/color]
+
+        [head=1][color=#009100]───────────────[/color][/head]
+              [mono][bold]Cargo Objective Notice[/bold][/mono]
+
+        [italic][mono]Your attention.
+
+
+        The showoffs in CRD have recently stocked the 'Science Department' half of your station's museum with numerous exhibits.
+
+
+        Your directive is simple: Have your Salvagers keep an eye out for anything that would make a good display, and fill your half of the museum. We refuse to let the nerds at CRD look cooler than us.
+
+
+        [/mono][/italic]
+
+
+        [head=1]───────────────[/head]
+                                                         [italic]Stamps[/italic]
 - proto: ParcelWrap
   entities:
   - uid: 23751

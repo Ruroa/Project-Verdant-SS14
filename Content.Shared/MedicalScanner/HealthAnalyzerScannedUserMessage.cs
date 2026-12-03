@@ -39,12 +39,28 @@ public struct HealthAnalyzerUiState
     public bool? ScanMode;
     public bool? Bleeding;
     public bool? Unrevivable;
-    public List<(string ReagentId, FixedPoint2 Quantity, FixedPoint2 StomachQuantity)>? Chemicals; // Starlight - merged bloodstream and stomach reagents
-    public HealthAnalyzerExtensions? Extensions; // Starlight-edit - Health analyzer extensions
+    public List<(string ReagentId, FixedPoint2 Quantity, FixedPoint2 StomachQuantity)>? Chemicals;
+    public HealthAnalyzerExtensions? Extensions;
+    public List<(string ReagentId, FixedPoint2 Quantity)>? MetabolizingReagents; // Starlight - list of metabolizing reagents inside scanned user
+    public List<(string PartName, FixedPoint2 Damage)>? LimbDamage;
+    public List<(string PartName, string DamageType, FixedPoint2 Damage)>? LimbDamageByType;
 
     public HealthAnalyzerUiState() {}
 
-    public HealthAnalyzerUiState(NetEntity? targetEntity, float temperature, float bloodLevel, bool? canPrint, bool? enablePrint, bool? scanMode, bool? bleeding, bool? unrevivable, List<(string ReagentId, FixedPoint2 Quantity, FixedPoint2 StomachQuantity)>? chemicals = null, HealthAnalyzerExtensions? extensions = null) // Starlight - merged chemicals parameter + analyzer extensions
+    public HealthAnalyzerUiState(
+        NetEntity? targetEntity,
+        float temperature,
+        float bloodLevel,
+        bool? canPrint,
+        bool? enablePrint,
+        bool? scanMode,
+        bool? bleeding,
+        bool? unrevivable,
+        List<(string ReagentId, FixedPoint2 Quantity, FixedPoint2 StomachQuantity)>? chemicals = null,
+        HealthAnalyzerExtensions? extensions = null,
+        List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null,
+        List<(string PartName, FixedPoint2 Damage)>? limbDamage = null,
+        List<(string PartName, string DamageType, FixedPoint2 Damage)>? limbDamageByType = null)
     {
         TargetEntity = targetEntity;
         Temperature = temperature;
@@ -54,7 +70,10 @@ public struct HealthAnalyzerUiState
         ScanMode = scanMode;
         Bleeding = bleeding;
         Unrevivable = unrevivable;
-        Chemicals = chemicals; // Starlight
-        Extensions = extensions; // Starlight-edit
+        Chemicals = chemicals;
+        Extensions = extensions;
+        MetabolizingReagents = metabolizingReagents; // Starlight
+        LimbDamage = limbDamage;
+        LimbDamageByType = limbDamageByType;
     }
 }

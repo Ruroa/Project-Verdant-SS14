@@ -2,6 +2,9 @@ using System.Linq;
 using Content.Server.Chat.Systems;
 using Content.Server.Medical.Components;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Part;
+using Content.Shared.Body.Systems;
+using Content.Shared._Starlight.Medical.Body.Part;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Components;
@@ -63,6 +66,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     // Starlight-end
 
     [Dependency] private ChatSystem _chat = default!; // Starlight-edit
+    [Dependency] private BodySystem _bodySystem = default!;
 
     public override void Initialize()
     {
@@ -391,6 +395,14 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                 chemicals.Add((reagentId, amounts.Blood, amounts.Stomach));
         }
 
+        List<(string ReagentId, FixedPoint2 Quantity)>? metabolizingReagents = null;
+        if (chemicals is { Count: > 0 })
+        {
+            metabolizingReagents = new List<(string, FixedPoint2)>(chemicals.Count);
+            foreach (var (reagentId, bloodQuantity, stomachQuantity) in chemicals)
+                metabolizingReagents.Add((reagentId, bloodQuantity + stomachQuantity));
+        }
+
         // Analyzer extensions
         var extensionsEv = new CollectHealthAnalyzerExtensionsEvent();
         RaiseLocalEvent(entity, ref extensionsEv);
@@ -402,18 +414,46 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         // Starlight end
 
+        var limbDamage = new List<(string PartName, FixedPoint2 Damage)>();
+        var limbDamageByType = new List<(string PartName, string DamageType, FixedPoint2 Damage)>();
+        if (_bodySystem.GetRootPartOrNull(entity) is { } rootPart)
+        {
+            var parts = new List<Entity<BodyPartComponent>> { (rootPart.Entity, rootPart.BodyPart) };
+            parts.AddRange(_bodySystem.GetAllBodyPart(rootPart.Entity, rootPart.BodyPart));
+            foreach (var part in parts)
+            {
+                if (!TryComp<DamageableComponent>(part, out var partDamageable) || partDamageable.TotalDamage <= 0)
+                    continue;
+
+                var partName = part.Comp.Symmetry switch
+                {
+                    BodyPartSymmetry.Left => "Left ",
+                    BodyPartSymmetry.Right => "Right ",
+                    _ => string.Empty,
+                } + part.Comp.PartType;
+                limbDamage.Add((partName, partDamageable.TotalDamage));
+                foreach (var (damageType, amount) in partDamageable.Damage.DamageDict)
+                {
+                    if (amount > 0)
+                        limbDamageByType.Add((partName, damageType, amount));
+                }
+            }
+        }
+
         return new HealthAnalyzerUiState(
-            GetNetEntity(entity),
-            bodyTemperature,
-            bloodAmount,
-            null, // Starlight-edit: Printable health reports.
-            null, // Starlight-edit: Printable health reports.
-            null,
-            bleeding,
-            unrevivable,
-            chemicals, // Starlight - merged bloodstream and stomach chemicals
-            extensions // Starlight-edit - health analyzer extensions
-        );
+            targetEntity: GetNetEntity(entity),
+            temperature: bodyTemperature,
+            bloodLevel: bloodAmount,
+            canPrint: null,
+            enablePrint: null,
+            scanMode: null,
+            bleeding: bleeding,
+            unrevivable: unrevivable,
+            chemicals: chemicals,
+            extensions: extensions,
+            metabolizingReagents: metabolizingReagents,
+            limbDamage: limbDamage,
+            limbDamageByType: limbDamageByType);
     }
 
     #region Starlight

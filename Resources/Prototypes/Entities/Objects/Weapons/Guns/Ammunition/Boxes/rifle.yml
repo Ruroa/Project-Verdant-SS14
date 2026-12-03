@@ -8,7 +8,7 @@
     whitelist:
       tags:
         - CartridgeRifle
-    proto: CartridgeRifleSP
+    proto: CartridgePV556Ball
     capacity: 50
   - type: Item
     size: Small
@@ -19,7 +19,7 @@
     sprite: Objects/Weapons/Guns/Ammunition/Boxes/rifle.rsi
   - type: MagazineVisuals
     magState: mag
-    steps: 4
+    steps: 3
     zeroVisible: false
   - type: Appearance
 
@@ -27,31 +27,31 @@
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleBig
-  name: ammunition box (.20 rifle SP)
+  name: ammunition box (5.56x45mm SP)
   components:
   - type: BallisticAmmoProvider
     capacity: 200
-    proto: CartridgeRifleSP
+    proto: CartridgePV556Ball
   - type: Sprite
     layers:
-    - state: base-b
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - state: magb-1
+    - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
   - type: MagazineVisuals
-    magState: magb
-    steps: 4
+    magState: mag
+    steps: 3
     zeroVisible: false
   - type: Appearance
 
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleSP
-  name: ammunition box (.20 rifle SP)
-  description: A cardboard box of .20 rifle rounds. Intended to hold general-purpose kinetic ammunition.
+  name: ammunition box (5.56x45mm SP)
+  description: A cardboard box of 5.56x45mm rounds. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleSP
+    proto: CartridgePV556Ball
   - type: Sprite
     layers:
     - state: base
@@ -63,10 +63,10 @@
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRifleHP
-  name: ammunition box (.20 rifle HP)
+  name: ammunition box (5.56x45mm HP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleHP
+    proto: CartridgePV556HP
   - type: Sprite
     layers:
     - state: base
@@ -77,27 +77,25 @@
 - type: entity
   parent: BaseMagazineBoxRifle
   id: MagazineBoxRiflePractice
-  name: ammunition box (.20 rifle practice)
-  description: A cardboard box of .20 rifle rounds. Intended to hold harmless practice ammunition.
+  name: ammunition box (5.56x45mm practice)
+  description: A cardboard box of 5.56x45mm rounds. Intended to hold harmless practice ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRiflePractice
+    proto: CartridgePV556Practice
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: practice
-
 - type: entity
   id: MagazineBoxRifleIncendiary
   parent: BaseMagazineBoxRifle
-  name: ammunition box (.20 rifle incendiary)
-  description: A cardboard box of .20 rifle rounds. Intended to hold self-igniting incendiary ammunition.
+  name: ammunition box (5.56x45mm incendiary)
+  description: A cardboard box of 5.56x45mm rounds. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleIncendiary
+    proto: CartridgePV556Incendiary
   - type: Sprite
     layers:
     - state: base
@@ -109,11 +107,11 @@
 - type: entity
   id: MagazineBoxRifleUranium
   parent: BaseMagazineBoxRifle
-  name: ammunition box (.20 rifle uranium)
-  description: A cardboard box of .20 rifle rounds. Intended to hold exotic uranium-core ammunition.
+  name: ammunition box (5.56x45mm uranium)
+  description: A cardboard box of 5.56x45mm rounds. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeRifleUranium
+    proto: CartridgePV556Uranium
   - type: Sprite
     layers:
     - state: base

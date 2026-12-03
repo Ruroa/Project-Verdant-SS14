@@ -51,8 +51,8 @@
     state: stamp-cap
 
 - type: entity
-  name: CentComm rubber stamp
-  parent: [ BaseCentcommContraband, RubberStampBase ] # Blimpuf
+  name: Verdant Sector Control rubber stamp
+  parent: RubberStampBase
   id: RubberStampCentcom
   categories: [ DoNotMap ]
   components:

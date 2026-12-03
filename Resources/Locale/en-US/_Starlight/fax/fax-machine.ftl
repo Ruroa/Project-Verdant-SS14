@@ -14,15 +14,16 @@ fax-machine-configure-ui-submit = Apply
 fax-machine-configure-ui-saved = Successfully reconfigured fax machine!
 
 # Normally-present-but-otherwise-event fax groups
-fax-group-centcomm = Central Command
+fax-group-centcomm = Verdant Sector Control
 fax-group-syndicate = Syndicate
 fax-group-itg = Interstellar Trade Guild
 
 # Event fax groups
-fax-group-blackstar = Blackstar
+fax-group-neo-eclipse = Neo-Eclipse
 fax-group-medtak = MedTak
 fax-group-ntsf = NTSF
 fax-group-tsf = TSF
+fax-group-tsf-office = TSF Office
 fax-group-ussp = USSP
 fax-group-wizard = Wizard Federation
 

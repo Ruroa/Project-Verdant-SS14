@@ -12,6 +12,10 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Utility;
 using Robust.Shared.Input;
 
+#region Project Verdant
+using Content.Client._PV.UserInterface.RichText;
+#endregion Project Verdant
+
 #region Starlight
 using Robust.Client.UserInterface;
 using Content.Client._Starlight.UserInterface.RichText;
@@ -303,12 +307,11 @@ namespace Content.Client.Paper.UI
             // Display text with markup processing (forms, signatures, colors, etc.)
             // The markup system converts [form] and [signature] tags into interactive buttons
             var fm = new FormattedMessage();
-            fm.AddMarkupPermissive(state.Text);
-            // Starlight begin
+            var normalizedText = PaperLogoTagHandler.NormalizeMarkup(state.Text);
+            fm.AddMarkupPermissive(normalizedText);
             WrittenTextLabel.SetMessage(fm,
                 state.ExtendedMarkup ? SLUserFormattableTags.AllTags() : UserFormattableTags.BaseAllowedTags,
                 _writtenTextColor);
-            // Starlight end
 
             // Add extra bottom margin based on tag count to prevent cutoff (only in read mode)
             var tagCount = CountTags(state.Text);

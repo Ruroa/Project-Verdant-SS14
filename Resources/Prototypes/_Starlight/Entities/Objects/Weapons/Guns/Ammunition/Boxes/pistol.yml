@@ -1,17 +1,17 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolRubber
-  name: ammunition box (.35 auto rubber)
+  name: ammunition box (9x19mm rubber)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolRubber
+    proto: CartridgePV9x19Rubber
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: rubber
 
 - type: entity
   parent: BaseItem
@@ -32,10 +32,10 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Starlight/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
   - type: MagazineVisuals
     magState: mag
-    steps: 4
+    steps: 3
     zeroVisible: false
   - type: Appearance
 
@@ -48,6 +48,7 @@
     mayTransfer: true
     proto: CartridgePistol40SP
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -64,6 +65,7 @@
     mayTransfer: true
     proto: CartridgePistol40HP
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -79,6 +81,7 @@
     mayTransfer: true
     proto: CartridgePistol40FMJ
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -95,6 +98,7 @@
     mayTransfer: true
     proto: CartridgePistol40AP
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -105,11 +109,12 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolFMJ
-  name: ammunition box (.35 auto FMJ)
+  name: ammunition box (9x19mm FMJ)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolFMJ
+    proto: CartridgePV9x19FMJ
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -120,11 +125,12 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolAP
-  name: ammunition box (.35 auto AP)
+  name: ammunition box (9x19mm AP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolAP
+    proto: CartridgePV9x19AP
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

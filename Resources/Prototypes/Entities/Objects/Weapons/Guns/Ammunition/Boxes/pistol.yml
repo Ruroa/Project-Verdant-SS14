@@ -2,14 +2,14 @@
   abstract: true
   parent: BaseItem
   id: BaseMagazineBoxPistol
-  name: ammunition box (.35 auto)
+  name: ammunition box (9x19mm)
   components:
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
         - CartridgePistol
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
     capacity: 60
   - type: Item
     size: Small
@@ -28,10 +28,10 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolSP
-  name: ammunition box (.35 auto SP)
+  name: ammunition box (9x19mm SP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolSP
+    proto: CartridgePV9x19Ball
   - type: Sprite
     layers:
     - state: base
@@ -43,10 +43,10 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolHP
-  name: ammunition box (.35 auto HP)
+  name: ammunition box (9x19mm HP)
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolHP
+    proto: CartridgePV9x19HP
   - type: Sprite
     layers:
     - state: base
@@ -57,27 +57,25 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolPractice
-  name: ammunition box (.35 auto practice)
-  description: A cardboard box of .35 auto rounds. Intended to hold harmless practice ammunition.
+  name: ammunition box (9x19mm practice)
+  description: A cardboard box of 9x19mm rounds. Intended to hold harmless practice ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolPractice
+    proto: CartridgePV9x19Practice
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    - state: practice
-
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolIncendiary
-  name: ammunition box (.35 auto incendiary)
-  description: A cardboard box of .35 auto rounds. Intended to hold self-igniting incendiary ammunition.
+  name: ammunition box (9x19mm incendiary)
+  description: A cardboard box of 9x19mm rounds. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolIncendiary
+    proto: CartridgePV9x19Incendiary
   - type: Sprite
     layers:
     - state: base
@@ -89,11 +87,11 @@
 - type: entity
   parent: BaseMagazineBoxPistol
   id: MagazineBoxPistolUranium
-  name: ammunition box (.35 auto uranium)
-  description: A cardboard box of .35 auto rounds. Intended to hold exotic uranium-core ammunition.
+  name: ammunition box (9x19mm uranium)
+  description: A cardboard box of 9x19mm rounds. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgePistolUranium
+    proto: CartridgePV9x19Uranium
   - type: Sprite
     layers:
     - state: base

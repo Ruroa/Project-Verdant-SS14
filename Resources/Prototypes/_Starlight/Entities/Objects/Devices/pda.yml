@@ -255,7 +255,7 @@
 - type: entity
   parent: CentcomPDA
   id: CentCommOperatorPDA
-  suffix: CentComm Operator
+  suffix: VSC Operator
   components:
   - type: Pda
     id: CentcomIDCardOperator
@@ -667,7 +667,7 @@
   parent: [ BaseCentcommContraband, BasePDA ] # Blimpuf
   categories: [ DoNotMap ]
   id: CentCommGreenShieldPDA
-  name: greenshield PDA
+  name: ASO PDA
   description: Comes with all the bells and whistles for all those times you do more than walk slowly next to someone who thinks they are way too important.
   components:
     - type: Sprite
@@ -941,12 +941,12 @@
 
 - type: entity
   parent: BasePDA
-  id: BlackstarPDA
-  name: Blackstar PDA
-  description: Why isn't it black?
+  id: NeoEclipsePDA
+  name: Neo-Eclipse PDA
+  description: A hardened PDA configured for Neo-Eclipse operations.
   components:
     - type: Pda
-      id: BlackstarIDCard
+      id: NeoEclipseIDCard
     - type: PdaBorderColor
       borderColor: "#717059"
 
@@ -980,7 +980,7 @@
 - type: entity
   parent: [ BaseCentcommContraband, BasePDA ] # Blimpuf
   id: CentCommServiceWorkerPDA
-  name: CentComm service worker PDA
+  name: VSC service worker PDA
   description: The crappy version they give to the people who make their food, mop their floors, and serve their drinks.
   components:
   - type: Pda
@@ -1012,7 +1012,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommChefPDA
-  name: CentComm chef PDA
+  name: VSC chef PDA
   description: It's slick with the oil of the fat steak you're supposed to be cooking.
   components:
   - type: Pda
@@ -1021,7 +1021,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommBartenderPDA
-  name: CentComm bartender PDA
+  name: VSC bartender PDA
   description: The trappings of a glorified cocktail waiter.
   components:
   - type: Pda
@@ -1030,7 +1030,7 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommJanitorPDA
-  name: CentComm janitor PDA
+  name: VSC janitor PDA
   description: Why are you reading this instead of mopping floors?
   components:
   - type: Pda
@@ -1131,3 +1131,15 @@
       - NewsReaderCartridge
       - AstroNavCartridge #FH
       - NanoChatCartridge # CD
+
+- type: entity
+  parent: BasePDA
+  id: BlackstarPDA
+  name: Blackstar PDA
+  description: Why isn't it black?
+  components:
+    - type: Pda
+      id: BlackstarIDCard
+    - type: PdaBorderColor
+      borderColor: "#717059"
+

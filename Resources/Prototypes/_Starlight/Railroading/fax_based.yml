@@ -59,7 +59,7 @@
     - Detective
     - Detective's Office # PR #4706: Remove once fax protos are used everywhere
     - Magistrate
-    - Central Command
+    - Verdant Sector Control
     letters:
     - name: rr-criminal-letter-name
       content: rr-criminal-1-letter-content
@@ -83,7 +83,7 @@
     - Detective
     - Detective's Office # PR #4706: Remove once fax protos are used everywhere
     - Magistrate
-    - Central Command
+    - Verdant Sector Control
     letters:
     - name: rr-criminal-failed-name
       content: rr-criminal-failed-content

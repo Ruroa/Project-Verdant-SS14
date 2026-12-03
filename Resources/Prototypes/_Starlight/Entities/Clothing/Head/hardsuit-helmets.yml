@@ -1333,42 +1333,13 @@
     - WhitelistChameleon
     - CorgiWearable
 
-- type: entity
-  parent: [ ClothingHeadHardsuitBase, BaseCosmicCultItem ]
-  id: ClothingHeadHelmetCosmicCult
-  name: entropic headgear
-  description: This headpiece seems to extrude from the hardsuit it's attached to as if the material is one single, contiguous whole.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _Starlight/CosmicCult/Clothing/cosmiccult_armor.rsi
-    layers:
-    - state: icon-helmet
-  - type: Clothing
-    sprite: _Starlight/CosmicCult/Clothing/cosmiccult_armor.rsi
-  - type: Tag
-    tags:
-    - MonkeyWearable
-    - ScurretWearable
-    - CorgiWearable
-  - type: PressureProtection
-    highPressureMultiplier: 0.3
-    lowPressureMultiplier: 1000
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.90
-        Slash: 0.90
-        Piercing: 0.90
-        Heat: 0.90
-
-#Greenshield Officer
+# Aegis Security Officer
 - type: entity
   parent: [ BaseCentcommContraband, ClothingHeadLightParamsProfessional, ClothingHeadHelmetHardsuitSyndieCommander ] # Starlight
   id: ClothingHeadHelmetHardsuitGreenshield
   categories: [ DoNotMap ]
-  name: Greenshield hardsuit helmet
-  description: A special hardsuit helmet worn by Greenshield Officers.
+  name: ASO hardsuit helmet
+  description: A special hardsuit helmet worn by Aegis Security Officers.
   components:
     - type: Sprite
       sprite: Clothing/Head/Hardsuits/ERThelmets/ertleader.rsi
@@ -1460,3 +1431,35 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, BaseCosmicCultItem ]
+  id: ClothingHeadHelmetCosmicCult
+  name: entropic headgear
+  description: This headpiece seems to extrude from the hardsuit it's attached to as if the material is one single, contiguous whole.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Starlight/CosmicCult/Clothing/cosmiccult_armor.rsi
+    layers:
+    - state: icon-helmet
+  - type: Clothing
+    sprite: _Starlight/CosmicCult/Clothing/cosmiccult_armor.rsi
+  - type: Tag
+    tags:
+    - MonkeyWearable
+    - ScurretWearable
+    - CorgiWearable
+  - type: PressureProtection
+    highPressureMultiplier: 0.3
+    lowPressureMultiplier: 1000
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.90
+        Piercing: 0.90
+        Heat: 0.90
+
+#Greenshield Officer
+

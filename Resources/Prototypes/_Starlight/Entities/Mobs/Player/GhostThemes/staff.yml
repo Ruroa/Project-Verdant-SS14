@@ -10,7 +10,6 @@
   requirements:
   - !type:DiscordRolesRequirement
     requirement: StaffRolesReq
-  category: Staff
 
 - type: ghostTheme
   id: SpaceDragonStaffTheme
@@ -22,10 +21,8 @@
       sprite: Mobs/Aliens/Carps/dragon.rsi
       state: alive
     color: "#ffffff"
-  requirements:
-  - !type:DiscordRolesRequirement
-    requirement: StaffRolesReq
-  category: Staff
+
+
 
 - type: ghostTheme
   id: BuffRatKingTheme
@@ -40,7 +37,6 @@
   requirements:
   - !type:DiscordRolesRequirement
     requirement: TicketsAdministratorReq
-  category: Staff
 
 - type: ghostTheme
   id: FoxTheme
@@ -52,10 +48,6 @@
       sprite: _Starlight/Mobs/Customization/GhostThemes/ghosts.rsi
       state: ghost-fox
     color: "#ffffff"
-  requirements:
-  - !type:DiscordRolesRequirement
-    requirement: TicketsAdministratorReq
-  category: Staff
 
 - type: ghostTheme
   id: LizardPlushie
@@ -70,7 +62,6 @@
   requirements:
   - !type:DiscordRolesRequirement
     requirement: TicketsAdministratorReq
-  category: Staff
 
 - type: ghostTheme
   id: MothroachTheme
@@ -85,7 +76,6 @@
   requirements:
   - !type:DiscordRolesRequirement
     requirement: TicketsAdministratorReq
-  category: Staff
 
 - type: ghostTheme
   id: ScurretTheme
@@ -100,7 +90,6 @@
   requirements:
   - !type:DiscordRolesRequirement
     requirement: TicketsAdministratorReq
-  category: Staff
 
 - type: ghostTheme
   id: WispTheme
@@ -144,3 +133,4 @@
   - !type:DiscordRolesRequirement
     requirement: StaffMapperReq
   category: Staff
+

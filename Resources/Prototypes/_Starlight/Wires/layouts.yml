@@ -53,7 +53,7 @@
 
 - type: wireLayout
   parent: Airlock
-  id: AirlockBlackstar
+  id: AirlockNeoEclipse
 
 - type: wireLayout
   id: SmartFridge
@@ -111,3 +111,8 @@
     - !type:AccessWireAction
     - !type:FirelockHeatAlertAction
     - !type:FirelockAirAlertAction
+
+- type: wireLayout
+  parent: Airlock
+  id: AirlockBlackstar
+

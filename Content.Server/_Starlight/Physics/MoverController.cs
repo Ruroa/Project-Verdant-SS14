@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._PV.Rovers;
 using Content.Shared._Starlight.Movement;
 using Content.Shared._Starlight.Sound;
 using Content.Shared.Maps;
@@ -64,6 +65,7 @@ public sealed partial class SLMoverController : SharedMoverController
     [Dependency] private IParallelManager _parallel = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
 
     private HandleMobMovementJob _handleMobMovementJob;
@@ -82,6 +84,7 @@ public sealed partial class SLMoverController : SharedMoverController
     private readonly ConcurrentQueue<(EntityUid Uid, InputMoverComponent Mover)> _deferredDirty = new();
 
     private Dictionary<EntityUid, (ShuttleComponent, List<(EntityUid, PilotComponent, TransformComponent)>)> _shuttlePilots = new();
+    private readonly HashSet<EntityUid> _handledUnpilotedRoverGrids = new();
 
     public override void Initialize()
     {
@@ -755,6 +758,11 @@ public sealed partial class SLMoverController : SharedMoverController
             angularInput /= Math.Max(1, angularCount);
             brakeInput /= Math.Max(1, brakeCount);
 
+            // Rover wheels provide direct, ground-style movement with automatic braking.
+            // A wheel-equipped grid does not use shuttle thrusters.
+            if (TryHandleRoverMovement(shuttleUid, body, shuttleNorthAngle, linearInput, angularInput, frameTime))
+                continue;
+
             // Handle shuttle movement
             if (brakeInput > 0f)
             {
@@ -964,6 +972,41 @@ public sealed partial class SLMoverController : SharedMoverController
                 }
             }
         }
+
+        ApplyUnpilotedRoverBraking(frameTime);
+    }
+
+    /// <summary>
+    /// Keep rover ground braking active after its last pilot stops controlling the console.
+    /// Normal shuttles retain their space drift when unpiloted.
+    /// </summary>
+    private void ApplyUnpilotedRoverBraking(float frameTime)
+    {
+        _handledUnpilotedRoverGrids.Clear();
+        var wheelQuery = EntityQueryEnumerator<RoverWheelComponent, TransformComponent>();
+
+        while (wheelQuery.MoveNext(out _, out _, out var wheelXform))
+        {
+            if (wheelXform.GridUid is not { } gridUid ||
+                !_handledUnpilotedRoverGrids.Add(gridUid) ||
+                _shuttlePilots.ContainsKey(gridUid) ||
+                Paused(gridUid) ||
+                CanPilot(gridUid) ||
+                !TryComp<ShuttleComponent>(gridUid, out var shuttle) ||
+                !shuttle.Enabled ||
+                !TryComp<PhysicsComponent>(gridUid, out var body))
+            {
+                continue;
+            }
+
+            TryHandleRoverMovement(
+                gridUid,
+                body,
+                _xformSystem.GetWorldRotation(gridUid),
+                Vector2.Zero,
+                0f,
+                frameTime);
+        }
     }
 
     // .NET 8 seem to miscompile usage of Vector2.Dot above. This manual outline fixes it pending an upstream fix.
@@ -971,6 +1014,119 @@ public sealed partial class SLMoverController : SharedMoverController
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static float Vector2Dot(Vector2 value1, Vector2 value2)
         => Vector2.Dot(value1, value2);
+
+    private bool TryHandleRoverMovement(
+        EntityUid gridUid,
+        PhysicsComponent body,
+        Angle gridRotation,
+        Vector2 driveInput,
+        float turnInput,
+        float frameTime)
+    {
+        const float maxSpeed = 6f;
+        const float driveAcceleration = 8f;
+        const float brakingAcceleration = 10f;
+        const float maxTurnSpeed = 1.5f;
+        const float turnAcceleration = 5f;
+        const float stopThreshold = 0.05f;
+
+        var foundWheel = false;
+        var moving = body.LinearVelocity.LengthSquared() > 0.01f;
+        var localVelocity = (-gridRotation).RotateVec(body.LinearVelocity);
+        var wheelDirection = driveInput.LengthSquared() > 0.0001f
+            ? driveInput
+            : localVelocity;
+        var wheelRotation = wheelDirection.LengthSquared() > stopThreshold * stopThreshold
+            ? (float) wheelDirection.ToWorldAngle().Theta
+            : 0f;
+        var wheelQuery = EntityQueryEnumerator<RoverWheelComponent, TransformComponent, AppearanceComponent>();
+        while (wheelQuery.MoveNext(out var wheelUid, out var wheel, out var wheelXform, out var appearance))
+        {
+            if (wheelXform.GridUid != gridUid)
+                continue;
+
+            foundWheel = true;
+            var driveActive = wheel.DriveDirection switch
+            {
+                RoverWheelDriveDirection.North => driveInput.Y > 0f,
+                RoverWheelDriveDirection.East => driveInput.X > 0f,
+                RoverWheelDriveDirection.South => driveInput.Y < 0f,
+                RoverWheelDriveDirection.West => driveInput.X < 0f,
+                _ => driveInput.LengthSquared() > 0f,
+            };
+
+            SetRoverWheelVisual(wheelUid, RoverWheelVisuals.Moving, moving, appearance);
+            SetRoverWheelVisual(wheelUid, RoverWheelVisuals.DriveActive, driveActive, appearance);
+            SetRoverWheelRotation(wheelUid, wheelRotation, appearance);
+        }
+
+        if (!foundWheel)
+            return false;
+
+        var dt = Math.Max(frameTime, 0.001f);
+        var targetVelocity = driveInput.LengthSquared() > 0f
+            ? Vector2.Normalize(driveInput) * maxSpeed
+            : Vector2.Zero;
+        var acceleration = (targetVelocity - localVelocity) / dt;
+        var accelerationLimit = driveInput.LengthSquared() > 0f
+            ? driveAcceleration
+            : brakingAcceleration;
+
+        if (acceleration.LengthSquared() > accelerationLimit * accelerationLimit)
+            acceleration = Vector2.Normalize(acceleration) * accelerationLimit;
+
+        if (driveInput.LengthSquared() == 0f && localVelocity.LengthSquared() < stopThreshold * stopThreshold)
+        {
+            PhysicsSystem.SetSleepingAllowed(gridUid, body, true);
+        }
+        else
+        {
+            PhysicsSystem.SetSleepingAllowed(gridUid, body, false);
+            if (body.InvMass > 0f)
+            {
+                var force = gridRotation.RotateVec(acceleration / body.InvMass);
+                PhysicsSystem.ApplyForce(gridUid, force, body: body);
+            }
+        }
+
+        var targetTurnVelocity = turnInput * maxTurnSpeed;
+        var turnAccelerationValue = Math.Clamp(
+            (targetTurnVelocity - body.AngularVelocity) / dt,
+            -turnAcceleration,
+            turnAcceleration);
+        if (turnInput == 0f && MathF.Abs(body.AngularVelocity) < stopThreshold)
+        {
+            PhysicsSystem.SetSleepingAllowed(gridUid, body, true);
+        }
+        else if (body.InvI > 0f)
+        {
+            PhysicsSystem.SetSleepingAllowed(gridUid, body, false);
+            PhysicsSystem.ApplyTorque(gridUid, turnAccelerationValue / body.InvI, body: body);
+        }
+
+        return true;
+    }
+
+    private void SetRoverWheelVisual(
+        EntityUid uid,
+        RoverWheelVisuals visual,
+        bool value,
+        AppearanceComponent appearance)
+    {
+        if (_appearance.TryGetData(uid, visual, out bool current, appearance) && current == value)
+            return;
+
+        _appearance.SetData(uid, visual, value, appearance);
+    }
+
+    private void SetRoverWheelRotation(EntityUid uid, float rotation, AppearanceComponent appearance)
+    {
+        if (_appearance.TryGetData<float>(uid, RoverWheelVisuals.Rotation, out var current, appearance)
+            && MathF.Abs(MathF.IEEERemainder(rotation - current, MathF.Tau)) < 0.0174533f)
+            return;
+
+        _appearance.SetData(uid, RoverWheelVisuals.Rotation, rotation, appearance);
+    }
 
     private bool CanPilot(EntityUid shuttleUid)
     => (TryComp<FTLComponent>(shuttleUid, out var ftl)

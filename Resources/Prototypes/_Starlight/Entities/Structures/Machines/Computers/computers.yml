@@ -81,7 +81,7 @@
 - type: entity
   parent: ComputerComms
   id: CentCommSectoralConsole
-  name: CentComm sectoral console
+  name: VSC sectoral console
   description: Use this to annoy captains of all stations at once.
   components:
     - type: AccessReader
@@ -101,8 +101,6 @@
     - type: CommunicationsConsole
       title: comms-console-announcement-title-centcom
       global: true
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: PointLight
       enabled: true
       radius: 1.5
@@ -570,8 +568,6 @@
     canShuttle: false
     global: true
     sound: /Audio/_Starlight/Announcements/tsf_announce.ogg
-  - type: SecureCommandTerminalConsole
-    enabled: false
   - type: PointLight
     radius: 2.5
     energy: 1.8
@@ -611,10 +607,9 @@
         - green
         - yellow
         - orange
+        - violet
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: EngineeringCommsComputerCircuitboard
     - type: PointLight
@@ -652,8 +647,6 @@
       settableAlertLevels: []
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: MedicalCommsComputerCircuitboard
     - type: PointLight
@@ -691,8 +684,6 @@
       settableAlertLevels: []
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: ScienceCommsComputerCircuitboard
     - type: PointLight
@@ -731,10 +722,9 @@
         - green
         - blue
         - red
+        - violet
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: SecurityCommsComputerCircuitboard
     - type: PointLight
@@ -772,8 +762,6 @@
       settableAlertLevels: []
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: ServiceCommsComputerCircuitboard
     - type: PointLight
@@ -811,8 +799,6 @@
       settableAlertLevels: []
       canBroadcast: false
       canShuttle: false
-    - type: SecureCommandTerminalConsole
-      enabled: false
     - type: Computer
       board: CargoCommsComputerCircuitboard
     - type: PointLight

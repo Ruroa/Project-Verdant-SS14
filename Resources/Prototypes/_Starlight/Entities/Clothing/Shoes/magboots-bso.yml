@@ -1,8 +1,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingShoesBootsMagBase, BaseBlueShieldContraband, ClothingShoesMilitaryBase ] # Blimpuf
   id: ClothingShoesBootsMagBSO
-  name: blue shield magboots
-  description: A pair of standard magnetic boots, issued alongside the BSO hardsuit.
+  name: TSFO Magboots
+  description: A pair of standard magnetic boots, issued alongside the TSFO Hybrid hardsuit.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Shoes/Boots/magboots-bso.rsi
@@ -20,12 +20,12 @@
   - type: StealTarget
     stealGroup: BSOMagboots
 
-# Greenshield Officer
+# Aegis Security Officer
 - type: entity
   parent: [BaseCentcommContraband, ClothingShoesBootsMagSyndie]
   categories: [ DoNotMap ]
   id: ClothingShoesBootsMagGreenshield
-  name: greenshield magboots
+  name: ASO magboots
   description: Upgraded magnetic boots that you swiped from the ERT lockers.
   components:
     - type: Sprite

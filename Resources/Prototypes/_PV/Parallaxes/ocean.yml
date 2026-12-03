@@ -1,0 +1,31 @@
+- type: parallax
+  id: PVOcean
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_Starlight/Parallaxes/shoreline_water.png"
+    slowness: 0
+    scale: "1.6, 1.6"
+    scrolling: "0.025, 0"
+    tiled: true
+    shader: ""
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_Starlight/Parallaxes/shoreline_water.png"
+    slowness: 0
+    scale: "1.6, 1.6"
+    scrolling: "-0.025, 0"
+    tiled: true
+    shader: ""
+
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_Starlight/Parallaxes/shoreline_water.png"
+    slowness: 0
+    scale: "1.6, 1.6"
+    scrolling: "-0.025, 0"
+    tiled: true
+    shader: ""
+
+  layersLQUseHQ: false

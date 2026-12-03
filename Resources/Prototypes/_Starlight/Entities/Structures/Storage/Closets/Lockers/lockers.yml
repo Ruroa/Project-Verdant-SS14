@@ -10,7 +10,6 @@
     stateDoorOpen: secure_open
     stateDoorClosed: secure_door
 
-## Security
 # Security Officer
 - type: entity
   id: LockerSecurityLarge
@@ -24,6 +23,22 @@
     stateDoorClosed: sec_door
   - type: AccessReader
     access: [["Security"]]
+
+# Warden
+- type: entity
+  id: LockerWardenLarge
+  parent: LockerLargeBaseSecure
+  name: large warden's locker
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: warden
+    stateDoorOpen: sec_open
+    stateDoorClosed: warden_door
+  - type: AccessReader
+    access: [["Armory"]]
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
 
 # Brigmedic
 - type: entity
@@ -39,36 +54,20 @@
   - type: AccessReader
     access: [["Brigmedic"]]
 
-#Gunnery Sergeant
-- type: entity
-  id: LockerGunnerySergeant
-  parent: LockerBaseSecure
-  name: gunnery sergeant's locker
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: gunnerysergeant
-    stateDoorOpen: gunnerysergeant_open
-    stateDoorClosed: gunnerysergeant_door
-  - type: AccessReader
-    access: [["Armory"]]
-
-## NanoTrasen Representatives
+# NanoTrasen Representatives
 #BSO
 - type: entity
   id: LockerBlueshield
   parent: LockerBaseSecure
-  name: blueshield officer's locker
+  name: TSF Officer's Locker
   components:
   - type: Appearance
   - type: Sprite
     sprite: _Starlight/Structures/Storage/closet.rsi
   - type: EntityStorageVisuals
-    stateBaseClosed: bso
-    stateDoorOpen: nanotrasen-black_open
-    stateDoorClosed: bso_door
+    stateBaseClosed: bssecure
+    stateDoorOpen: bssecure_open
+    stateDoorClosed: bssecure_door
   - type: AccessReader
     access: [["BlueShield"]]
   - type: WiresPanelSecurity
@@ -85,13 +84,14 @@
     sprite: _Starlight/Structures/Storage/closet.rsi
   - type: EntityStorageVisuals
     stateBaseClosed: magi
-    stateDoorOpen: nanotrasen-black_open
+    stateDoorOpen: magi_open
     stateDoorClosed: magi_door
   - type: AccessReader
     access: [["Magistrate"]]
   - type: WiresPanelSecurity
     securityLevel: medSecurity
 
+#Law
 #IAA
 - type: entity
   id: LockerIAA
@@ -103,32 +103,13 @@
     sprite: _Starlight/Structures/Storage/closet.rsi
   - type: EntityStorageVisuals
     stateBaseClosed: iaa
-    stateDoorOpen: nanotrasen-black_open
+    stateDoorOpen: iaa_open
     stateDoorClosed: iaa_door
   - type: AccessReader
     access: [["IAA"]]
   - type: WiresPanelSecurity
     securityLevel: medSecurity
 
-#NCT
-- type: entity
-  id: LockerNCT
-  parent: LockerBaseSecure
-  name: NanoTrasen career trainer's locker
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: nct
-    stateDoorOpen: nanotrasen-black_open
-    stateDoorClosed: nct_door
-  - type: AccessReader
-    access: [["NTPersonnel"]]
-  - type: WiresPanelSecurity
-    securityLevel: medSecurity
-
-## Cargo
 # Salvage Lead
 - type: entity
   id: LockerSalvageLead
@@ -209,21 +190,6 @@
     - type: AccessReader
       access: [["Cargo"]]
 
-- type: entity
-  id: LockerCargoLarge
-  parent: LockerLargeBaseSecure
-  name: large cargo technician's locker
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet-large.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: cargo
-    stateDoorOpen: salvage_open
-    stateDoorClosed: cargo_door
-  - type: AccessReader
-    access: [["Cargo"]]
-
 # Mail Technician
 - type: entity
   id: LockerMail
@@ -240,105 +206,7 @@
     - type: AccessReader
       access: [["Mail"]]
 
-- type: entity
-  id: LockerMailLarge
-  parent: LockerLargeBaseSecure
-  name: large mail technician's locker
-  components:
-  - type: Appearance
-  - type: Sprite
-    sprite: _Starlight/Structures/Storage/closet-large.rsi
-  - type: EntityStorageVisuals
-    stateBaseClosed: mail
-    stateDoorOpen: salvage_open
-    stateDoorClosed: mail_door
-  - type: AccessReader
-    access: [["Mail"]]
-
-## Medical
-# Surgeon
-- type: entity
-  id: LockerSurgeon
-  name: surgeon's locker
-  parent: LockerBaseSecure
-  components:
-    - type: Appearance
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/closet.rsi
-    - type: EntityStorageVisuals
-      stateBaseClosed: surgeon
-      stateDoorOpen: robosurgeon-black_open
-      stateDoorClosed: surgeon_door
-    - type: AccessReader
-      access: [["Surgery"]]
-
-# Coroner
-- type: entity
-  id: LockerCoroner
-  name: coroner's locker
-  parent: LockerBaseSecure
-  components:
-    - type: Appearance
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/closet.rsi
-    - type: EntityStorageVisuals
-      stateBaseClosed: coroner
-      stateDoorOpen: coroner_open
-      stateDoorClosed: coroner_door
-    - type: AccessReader
-      access: [["Medical"]]
-
-# Virologist
-- type: entity
-  id: LockerVirologist
-  name: virologist's locker
-  parent: LockerBaseSecure
-  components:
-    - type: Appearance
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/closet.rsi
-    - type: EntityStorageVisuals
-      stateBaseClosed: virologist
-      stateDoorOpen: medical_open
-      stateDoorClosed: virologist_door
-    - type: AccessReader
-      access: [["Medical"]]
-
-# Geneticist
-- type: entity
-  id: LockerGeneticist
-  name: geneticist's locker
-  parent: LockerBaseSecure
-  components:
-    - type: Appearance
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/closet.rsi
-    - type: EntityStorageVisuals
-      stateBaseClosed: geneticist
-      stateDoorOpen: medical_open
-      stateDoorClosed: geneticist_door
-    - type: AccessReader
-      access: [["Medical"], ["Research"]] # Genetics is a weird job, it's kinda arbitrarily in medical and science depending on fork, so might as well give both.
-
-## Science
-# Roboticist
-- type: entity
-  id: LockerRoboticist
-  name: roboticist's locker
-  parent: LockerBaseSecure
-  components:
-    - type: Appearance
-    - type: Sprite
-      sprite: _Starlight/Structures/Storage/closet.rsi
-    - type: EntityStorageVisuals
-      stateBaseClosed: roboticist
-      stateDoorOpen: robosurgeon-black_open
-      stateDoorClosed: roboticist_door
-    - type: AccessReader
-      access: [["Robotics"]]
-
-## Service
-# Janitor
+# Janitor locker
 - type: entity
   id: LockerJanitor
   name: janitorial locker
@@ -358,14 +226,152 @@
 - type: entity
   id: LockerJanitorCC
   parent: LockerJanitor
-  suffix: Central Command
+  suffix: VSC
   components:
     - type: AccessReader
       access: [["CentralCommand"]]
 
-##ITG
+# NCT
+- type: entity
+  id: LockerNCT
+  parent: LockerBaseSecure
+  name: NanoTrasen career trainer's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: nct
+    stateDoorOpen: nanotrasen-black_open
+    stateDoorClosed: nct_door
+  - type: AccessReader
+    access: [["Command"]]
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
 
-# Salvage Lead
+- type: entity
+  id: LockerCargoLarge
+  parent: LockerLargeBaseSecure
+  name: large cargo technician's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet-large.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: cargo
+    stateDoorOpen: salvage_open
+    stateDoorClosed: cargo_door
+  - type: AccessReader
+    access: [["Cargo"]]
+
+- type: entity
+  id: LockerMailLarge
+  parent: LockerLargeBaseSecure
+  name: large mail technician's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet-large.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: mail
+    stateDoorOpen: salvage_open
+    stateDoorClosed: mail_door
+  - type: AccessReader
+    access: [["Mail"]]
+
+- type: entity
+  id: LockerSurgeon
+  name: surgeon's locker
+  parent: LockerBaseSecure
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: surgeon
+    stateDoorOpen: robosurgeon-black_open
+    stateDoorClosed: surgeon_door
+  - type: AccessReader
+    access: [["Surgery"]]
+
+- type: entity
+  id: LockerCoroner
+  name: coroner's locker
+  parent: LockerBaseSecure
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: coroner
+    stateDoorOpen: coroner_open
+    stateDoorClosed: coroner_door
+  - type: AccessReader
+    access: [["Medical"]]
+
+- type: entity
+  id: LockerVirologist
+  name: virologist's locker
+  parent: LockerBaseSecure
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: virologist
+    stateDoorOpen: medical_open
+    stateDoorClosed: virologist_door
+  - type: AccessReader
+    access: [["Medical"]]
+
+- type: entity
+  id: LockerGeneticist
+  name: geneticist's locker
+  parent: LockerBaseSecure
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: geneticist
+    stateDoorOpen: medical_open
+    stateDoorClosed: geneticist_door
+  - type: AccessReader
+    access: [["Medical"], ["Research"]]
+
+- type: entity
+  id: LockerRoboticist
+  name: roboticist's locker
+  parent: LockerBaseSecure
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: roboticist
+    stateDoorOpen: robosurgeon-black_open
+    stateDoorClosed: roboticist_door
+  - type: AccessReader
+    access: [["Robotics"]]
+
+- type: entity
+  id: LockerGunnerySergeant
+  parent: LockerBaseSecure
+  name: gunnery sergeant's locker
+  components:
+  - type: Appearance
+  - type: Sprite
+    sprite: _Starlight/Structures/Storage/closet.rsi
+  - type: EntityStorageVisuals
+    stateBaseClosed: gunnerysergeant
+    stateDoorOpen: gunnerysergeant_open
+    stateDoorClosed: gunnerysergeant_door
+  - type: AccessReader
+    access: [["Armory"]]
+
+## NanoTrasen Representatives
+#BSO
+
 - type: entity
   id: LockerSalvageLeadITG
   parent: LockerBaseSecure
@@ -397,6 +403,7 @@
 
 # Salvage Specialist (regular) is in wizden files
 # Salvage Specialist (Large)
+
 - type: entity
   id: LockerSalvageSpecialistLargeITG
   parent: LockerLargeBaseSecure
@@ -413,6 +420,7 @@
     access: [["Salvage"]]
 
 # Salvage Medic
+
 - type: entity
   id: LockerSalvageMedic
   parent: LockerBaseSecure
@@ -427,3 +435,4 @@
       stateDoorClosed: salvagemedic_door
     - type: AccessReader
       access: [["Salvage"]]
+

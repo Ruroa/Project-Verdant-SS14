@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server._PV.OrbitalAccessPoint;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Events;
 using Content.Shared.CCVar;
@@ -7,6 +8,7 @@ using Content.Shared.Station.Components;
 using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 #region Starlight
@@ -21,6 +23,21 @@ namespace Content.Server.Shuttles.Systems;
 
 public sealed partial class ShuttleSystem
 {
+    private Angle GetPlanetarySpawnRotation(EntityUid targetGrid)
+    {
+        var mapId = Transform(targetGrid).MapID;
+        var mapUid = _mapSystem.GetMapOrInvalid(mapId);
+        if (HasComp<PlanetarySurfaceComponent>(mapUid))
+            return _transform.GetWorldRotation(mapUid);
+
+        return _transform.GetWorldRotation(targetGrid);
+    }
+
+    private void AlignSpawnedGrid(EntityUid targetGrid, EntityUid spawnedGrid)
+    {
+        _transform.SetWorldRotation(spawnedGrid, GetPlanetarySpawnRotation(targetGrid));
+    }
+
     private void InitializeGridFills()
     {
         SubscribeLocalEvent<GridSpawnComponent, StationPostInitEvent>(OnGridSpawnPostInit);
@@ -73,7 +90,7 @@ public sealed partial class ShuttleSystem
 
     private void CargoSpawn(EntityUid uid, StationCargoShuttleComponent component)
     {
-        if (!_cfg.GetCVar(CCVars.GridFill))
+        if (!component.Enabled || !_cfg.GetCVar(CCVars.GridFill))
             return;
 
         var targetGrid = _station.GetLargestGrid(uid);
@@ -85,10 +102,14 @@ public sealed partial class ShuttleSystem
 
         if (_loader.TryLoadGrid(mapId, component.Path, out var ent))
         {
+            AlignSpawnedGrid(targetGrid.Value, ent.Value);
+
             if (HasComp<ShuttleComponent>(ent))
                 TryFTLProximity(ent.Value, targetGrid.Value);
 
             _station.AddGridToStation(uid, ent.Value);
+            if (HasComp<ShuttleComponent>(ent.Value))
+                ApplyPlanetaryShuttleWallCollision(ent.Value);
         }
 
         _mapSystem.DeleteMap(mapId);
@@ -239,11 +260,38 @@ public sealed partial class ShuttleSystem
         if (targetGrid == null)
             return;
 
+        SpawnGridGroups(uid, targetGrid.Value, component.Groups, skipOrbitalGroups: true);
+    }
+
+    /// <summary>
+    /// Spawns configured grids around a specific grid instead of the station's largest grid.
+    /// Used by separate orbital access maps so their shuttles and salvage sites do not spawn
+    /// around the planet-side station.
+    /// </summary>
+    public void SpawnGridGroups(
+        EntityUid uid,
+        EntityUid targetGrid,
+        IReadOnlyDictionary<string, IGridSpawnGroup> groups,
+        bool skipOrbitalGroups = false)
+    {
+        if (!_cfg.GetCVar(CCVars.GridFill))
+            return;
+
         // Spawn on a dummy map and try to FTL if possible, otherwise dump it.
         _mapSystem.CreateMap(out var mapId);
 
-        foreach (var group in component.Groups) // SL edit
+        foreach (var group in groups) // SL edit
         {
+            // Planetary stations spawn these groups around their separate orbital map.
+            if (skipOrbitalGroups &&
+                HasComp<OrbitalAccessPointComponent>(uid) &&
+                (group.Key == "trade" ||
+                 group.Key == "cargo_salvage_shuttle" ||
+                 group.Key == "cargo_mining_shuttle"))
+            {
+                continue;
+            }
+
             var count = _random.Next(group.Value.MinCount, group.Value.MaxCount + 1); // SL edit
 
             // Starlight start
@@ -269,7 +317,7 @@ public sealed partial class ShuttleSystem
                             if (!station.AllowDungeonSpawn)
                                 continue;
                         // Starlight end
-                        if (!TryDungeonSpawn(targetGrid.Value, dungeon, out spawned))
+                        if (!TryDungeonSpawn(targetGrid, dungeon, out spawned))
                             continue;
 
                         break;
@@ -281,13 +329,18 @@ public sealed partial class ShuttleSystem
                             if (!station.AllowedGridSpawns.Contains(group.Key)) continue; // group name must be whitelisted
                         }
                         // Starlight end
-                        if (!TryGridSpawn(targetGrid.Value, uid, mapId, grid, out spawned))
+                        if (!TryGridSpawn(targetGrid, uid, mapId, grid, out spawned))
                             continue;
 
                         break;
                     default:
                         throw new NotImplementedException();
                 }
+
+                AlignSpawnedGrid(targetGrid, spawned);
+
+                if (group.Value.RandomRotation)
+                    _transform.SetWorldRotation(spawned, _random.NextAngle());
 
                 if (_protoManager.Resolve(group.Value.NameDataset, out var dataset)) // SL edit
                 {
@@ -308,6 +361,8 @@ public sealed partial class ShuttleSystem
 
                 EntityManager.AddComponents(spawned, group.Value.AddComponents); // SL edit
                 ApplySpawnMarkerConfig(spawned, group.Value); // Starlight
+                if (HasComp<ShuttleComponent>(spawned))
+                    ApplyPlanetaryShuttleWallCollision(spawned);
             }
         }
 
@@ -332,6 +387,8 @@ public sealed partial class ShuttleSystem
 
         if (_loader.TryLoadGrid(mapId, component.Path, out var grid))
         {
+            AlignSpawnedGrid(xform.GridUid.Value, grid.Value);
+
             var escape = GetSingleDock(grid.Value);
 
             if (escape != null)
@@ -342,6 +399,8 @@ public sealed partial class ShuttleSystem
                 {
                     var shuttleXform = Transform(grid.Value);
                     FTLDock((grid.Value, shuttleXform), config);
+                    if (HasComp<ShuttleComponent>(grid.Value))
+                        ApplyPlanetaryShuttleWallCollision(grid.Value);
 
                     if (TryComp<StationMemberComponent>(xform.GridUid, out var stationMember))
                     {
@@ -410,6 +469,8 @@ public sealed partial class ShuttleSystem
                     {
                         var shuttleXform = Transform(grid.Value);
                         FTLDock((grid.Value, shuttleXform), config);
+                        if (HasComp<ShuttleComponent>(grid.Value))
+                            ApplyPlanetaryShuttleWallCollision(grid.Value);
 
                         if (TryComp<StationMemberComponent>(xform.GridUid, out var stationMember))
                         {

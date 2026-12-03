@@ -45,7 +45,23 @@
     back:
     - Binoculars
     - HoloprojectorField
-    - PhoneInstrument
+    - HoloprojectorSecurity
+    - PowerCellHigh
+    - PowerCellHigh
+    - TelescopicShield
+    - MedkitCombatFilled
+    - MedkitCombatFilled
+    - BoxFolderCentComThreePapers
+    - PowerDrill
+    - DefibrillatorCompact
+    belt:
+    - WeaponPistolM1911
+    - MagazinePV45ACP
+    - Truncheon
+    - Handcuffs
+    - ToolDebug
+    - HoloprojectorField
+    - CCEmag
     - PinpointerNuclear
     - PowerCellHigh
     - PowerCellHigh

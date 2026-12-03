@@ -303,8 +303,35 @@
 
 # The original kill is forced and free; additional picker kills have a paid difficulty.
 - type: entity
-  parent: VampireKillRandomPersonObjective
-  id: VampirePickerKillObjective
+  parent: [BaseVampireObjective, BaseSurviveObjective]
+  id: VampireSurviveObjective
+  name: Survive
+  description: I must survive no matter what.
+  components:
+  - type: Objective
+    icon:
+      sprite: /Textures/_Starlight/Vampire/actions_vampire.rsi
+      state: survive_icon
+
+- type: entity
+  parent: [BaseVampireObjective, BaseLivingObjective]
+  id: VampireEscapeObjective
+  name: Escape to Verdant Sector Control alive and unrestrained.
+  description: I need to escape on the evacuation shuttle. Undercover.
+  components:
+  - type: Objective
+    difficulty: 1.3
+    icon:
+      sprite: Structures/Furniture/chairs.rsi
+      state: shuttle
+  - type: EscapeShuttleCondition
+
+# Kill
+
+- type: entity
+  parent: [BaseVampireObjective, BaseKillObjective]
+  id: VampireKillRandomPersonObjective
+  description: Do it however you like, just make sure they don't make it to Verdant Sector Control.
   components:
   - type: Objective
     difficulty: 1.75
@@ -325,3 +352,11 @@
   - type: KillPersonCondition
     requireDead: true
     requireMaroon: true
+
+- type: entity
+  parent: VampireKillRandomPersonObjective
+  id: VampirePickerKillObjective
+  components:
+  - type: Objective
+    difficulty: 1.75
+

@@ -176,7 +176,6 @@ namespace Content.Client.Inventory
             // _strippingMenu.Contents.Measure(Vector2Helpers.Infinity);
 
             // TODO allow windows to resize based on content's desired size
-
             // for now: shit-code
             // calculate the window size manually
             // +20 horizontally and vertically from the ContentsContainer margin

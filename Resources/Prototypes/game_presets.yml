@@ -40,6 +40,17 @@
     - KesslerSyndromeScheduler
     - RampingStationEventScheduler
     - BasicRoundstartVariation
+    - BasicRoundstartVariation # Starlight, ShitStation
+    - ShitStationEventScheduler # Starlight, ShitStation
+    - Vampire #Starlight
+    - SiliconLiberation #Starlight
+    # Legacy: keep Brighteye defined, but exclude it from automatic round-start presets.
+    #- SubBrighteye # Starlight; legacy-disabled
+    - ThiefGamerule # Starlight, Event Light
+    - CosmicCult #Starlight
+    #- TerrorSpidersSpawn # Starlight
+    # Legacy-disabled: Devil remains defined but is excluded from automatic presets.
+    #- Devil # Starlight
 
 - type: gamePreset
   id: AllerAtOnce
@@ -63,6 +74,23 @@
     - MeteorSwarmScheduler
     - RampingStationEventScheduler
     - BasicRoundstartVariation
+    - BasicRoundstartVariation # Starlight, ShitStation
+    - BasicRoundstartVariation # Starlight, ShitStation
+    - BasicRoundstartVariation # Starlight, ShitStation
+    - BasicRoundstartVariation # Starlight, ShitStation
+    - SLChangeling # Starlight
+    - Vampire #Starlight
+    - SiliconLiberation #Starlight
+    # Legacy: keep Brighteye defined, but exclude it from automatic round-start presets.
+    #- SubBrighteye # Starlight; legacy-disabled
+    - ThiefGamerule # Starlight, Event Light
+    - LoneOpsSpawn # Starlight
+    - RailroadingTerminator # Starlight
+    - RailroadingMinor # Starlight
+    - CosmicCult # Starlight
+    #- TerrorSpidersSpawn # Starlight
+    # Legacy-disabled: Devil remains defined but is excluded from automatic presets.
+    #- Devil # Starlight
 
 - type: gamePreset
   id: Extended

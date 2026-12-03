@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "Unknown / provided by Project Verdant user upload",
+  "copyright": "Source PNGs supplied by Timothy Stilt for Project Verdant AEGIS hardsuit helmet replacement; verify final attribution before merge.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4
+    }
+  ]
+}

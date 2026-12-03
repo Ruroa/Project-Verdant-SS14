@@ -183,6 +183,16 @@
 #    difficulty: 0.3
 # Starlight end
 
+- type: entity
+  parent: BaseThiefStealObjective
+  id: CyberneticMantleStealObjective
+  components:
+  - type: StealCondition
+    stealGroup: CyberneticMantles
+    verifyMapExistence: true
+  - type: Objective
+    difficulty: 1.2
+
 # steal item
 
 - type: entity                                      #Security subgroup
@@ -564,7 +574,7 @@
 - type: entity
   parent: [BaseThiefObjective, BaseLivingObjective]
   id: EscapeThiefShuttleObjective
-  name: Escape to CentComm alive and unrestrained via the escape shuttle.
+  name: Escape to Verdant Sector Control alive and unrestrained via the escape shuttle.
   description: You don't want your illegal activities to be discovered by anyone, do you?
   components:
   - type: Objective

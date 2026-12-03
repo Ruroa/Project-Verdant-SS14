@@ -56,7 +56,7 @@
   - TelecomServerCircuitboard
   - HolopadMachineCircuitboard
   - BladeServerRackMachineCircuitboard # Moffstation - Blade Server Rack constructible
-  - SurveillanceWirelessCameraHandheld # MOFFSTATION CHANGE - Adds wireless handheld camera
+  - SurveillanceWirelessCameraHandheld # Moffstation - wireless handheld camera
   radioChannels:
   - Service
 
@@ -203,8 +203,6 @@
   recipeUnlocks:
   - MechEquipmentHonkerBananaMortar
   - MechEquipmentHonkerMousetrapMortar
-  - MechEquipmentHonkerPieCannon
-  - MechEquipmentHonkerAirHorn
   technologyPrerequisites:
   - HONKMech # starlight
 

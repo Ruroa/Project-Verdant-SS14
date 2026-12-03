@@ -3,12 +3,17 @@ using System.Threading.Tasks;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
 using Content.Server.Ghost.Roles.Components;
+using Content.Server.Parallax.Components;
+using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Shuttles.Systems;
 using Content.Shared.Atmos;
 using Content.Shared.Ghost;
 using Content.Shared.Gravity;
 using Content.Shared.Light.Components;
+using Content.Shared.Maps;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Station.Components;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Parallax.Biomes.Layers;
 using Content.Shared.Parallax.Biomes.Markers;
@@ -43,6 +48,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private DecalSystem _decals = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private ITileDefinitionManager _tileDefinitions = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShuttleSystem _shuttles = default!;
@@ -75,6 +81,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
     private readonly Dictionary<BiomeComponent,
         Dictionary<string, HashSet<Vector2i>>> _markerChunks = new();
+    private readonly HashSet<EntityUid> _pendingDockClearanceMaps = new();
+    private readonly HashSet<EntityUid> _pendingPlanetaryShuttleRestores = new();
 
     public override void Initialize()
     {
@@ -151,6 +159,20 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                         ReserveTiles(uid, aabb, setTiles);
                     }
                 }
+            }
+        }
+
+        // Grids are frozen while reserving the initial biome footprint. Restore shuttles
+        // that are configured as enabled once this setup pass is complete.
+        _pendingPlanetaryShuttleRestores.Add(uid);
+        var shuttleQuery = EntityQueryEnumerator<ShuttleComponent, TransformComponent>();
+        while (shuttleQuery.MoveNext(out var shuttle, out var shuttleComp, out var shuttleXform))
+        {
+            if (shuttleXform.MapID == mapId &&
+                shuttleComp.Enabled &&
+                !HasComp<PlanetarySurfaceComponent>(shuttle))
+            {
+                _shuttles.Enable(shuttle);
             }
         }
     }
@@ -325,6 +347,76 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        // StationPostInit handlers can spawn additional grids after the biome
+        // handler runs. Defer the sweep until Update, after the full event has
+        // finished, so every station-layer marker grid is included.
+        foreach (var mapUid in _pendingDockClearanceMaps.ToArray())
+        {
+            _pendingDockClearanceMaps.Remove(mapUid);
+            if (Deleted(mapUid) || !TryComp(mapUid, out BiomeComponent? biome))
+                continue;
+
+            ClearPlanetDockMarkers(mapUid, biome);
+        }
+
+        // Station post-init can change physics after biome map-init. Restore enabled
+        // round-start shuttles once more on the first update, after setup has finished.
+        foreach (var mapUid in _pendingPlanetaryShuttleRestores.ToArray())
+        {
+            _pendingPlanetaryShuttleRestores.Remove(mapUid);
+            if (Deleted(mapUid))
+                continue;
+
+            var mapId = Transform(mapUid).MapID;
+
+            // Station main grids share ShuttleComponent with movable grids, but must stay fixed.
+            // Station-linked shuttle grids (such as the Sec Cruiser) are smaller than the station grid.
+            var stationMainGrids = new HashSet<EntityUid>();
+            var stations = EntityQueryEnumerator<StationDataComponent>();
+            while (stations.MoveNext(out _, out var stationData))
+            {
+                var candidates = stationData.MainGrids.Count > 0 ? stationData.MainGrids : stationData.Grids;
+                EntityUid? largestGrid = null;
+                var largestArea = -1f;
+                foreach (var candidate in candidates)
+                {
+                    if (!TryComp<MapGridComponent>(candidate, out var candidateGrid) ||
+                        !TryComp<TransformComponent>(candidate, out var candidateXform) ||
+                        candidateXform.MapID != mapId)
+                    {
+                        continue;
+                    }
+
+                    var area = Box2.Area(candidateGrid.LocalAABB);
+                    if (area <= largestArea)
+                        continue;
+
+                    largestArea = area;
+                    largestGrid = candidate;
+                }
+
+                if (largestGrid is { } mainGrid)
+                    stationMainGrids.Add(mainGrid);
+            }
+
+            var shuttles = EntityQueryEnumerator<ShuttleComponent, TransformComponent>();
+            while (shuttles.MoveNext(out var shuttle, out var shuttleComp, out var shuttleXform))
+            {
+                if (shuttle == mapUid || shuttleXform.MapID != mapId)
+                    continue;
+
+                if (stationMainGrids.Contains(shuttle))
+                {
+                    _shuttles.Disable(shuttle);
+                    continue;
+                }
+
+                if (shuttleComp.Enabled)
+                    _shuttles.Enable(shuttle);
+            }
+        }
+
         var biomes = AllEntityQuery<BiomeComponent>();
 
         while (biomes.MoveNext(out var biome))
@@ -720,7 +812,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
             foreach (var node in nodes)
             {
-                if (modified.Contains(node))
+                if (modified.Contains(node) || component.ExcludedEntityTiles.Contains(node))
                     continue;
 
                 // Need to ensure the tile under it has loaded for anchoring.
@@ -810,7 +902,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             {
                 var indices = new Vector2i(x + chunk.X, y + chunk.Y);
 
-                if (modified.Contains(indices))
+                if (modified.Contains(indices) || component.ExcludedEntityTiles.Contains(indices))
                     continue;
 
                 // Don't mess with anything that's potentially anchored.
@@ -1043,6 +1135,168 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         var mixture = new GasMixture(moles, Atmospherics.T20C);
 
         _atmos.SetMapAtmosphere(mapUid, false, mixture);
+    }
+
+    public void EnsurePlanetarySurface(EntityUid mapUid, BiomeTemplatePrototype biomeTemplate, int? seed,
+        Color? mapLight, List<ProtoId<BiomeMarkerLayerPrototype>> oreMarkers)
+    {
+        EnsurePlanet(mapUid, biomeTemplate, seed, mapLight: mapLight);
+
+        if (!TryComp(mapUid, out BiomeComponent? biome))
+            return;
+
+        _pendingDockClearanceMaps.Add(mapUid);
+        EnsureComp<PlanetarySurfaceComponent>(mapUid);
+        foreach (var marker in oreMarkers)
+        {
+            if (!biome.MarkerLayers.Contains(marker))
+                AddMarkerLayer(mapUid, biome, marker);
+        }
+
+        var moles = new float[Atmospherics.AdjustedNumberOfGases];
+        moles[(int) Gas.Oxygen] = 5f;
+        moles[(int) Gas.Nitrogen] = 5f;
+        moles[(int) Gas.CarbonDioxide] = 100f;
+        var atmosphere = new GasMixture(moles, 288f, 2500f);
+        atmosphere.MarkImmutable();
+        _atmos.SetMapAtmosphere(mapUid, false, atmosphere);
+    }
+
+    /// <summary>
+    /// Keeps procedural biome entities out of a placed structure's footprint without
+    /// changing the planet's underlying floor tiles.
+    /// </summary>
+    public void ExcludePlanetaryEntities(EntityUid mapUid, Box2 worldBounds)
+    {
+        if (!TryComp(mapUid, out BiomeComponent? biome) ||
+            !TryComp(mapUid, out MapGridComponent? planetGrid))
+        {
+            return;
+        }
+
+        var excludedTiles = _mapSystem.GetLocalTilesIntersecting(mapUid, planetGrid, worldBounds, false)
+            .Select(tile => tile.GridIndices)
+            .ToHashSet();
+
+        if (excludedTiles.Count == 0)
+            return;
+
+        biome.ExcludedEntityTiles.UnionWith(excludedTiles);
+
+        foreach (var loadedChunk in biome.LoadedEntities.Values)
+        {
+            foreach (var entity in loadedChunk
+                         .Where(pair => excludedTiles.Contains(pair.Value))
+                         .Select(pair => pair.Key)
+                         .ToArray())
+            {
+                QueueDel(entity);
+                loadedChunk.Remove(entity);
+            }
+        }
+
+        foreach (var loadedChunk in biome.LoadedDecals.Values)
+        {
+            foreach (var decal in loadedChunk
+                         .Where(pair => excludedTiles.Contains(pair.Value))
+                         .Select(pair => pair.Key)
+                         .ToArray())
+            {
+                _decals.RemoveDecal(mapUid, decal);
+                loadedChunk.Remove(decal);
+            }
+        }
+    }
+
+    private void ClearPlanetDockMarkers(EntityUid mapUid, BiomeComponent biome)
+    {
+        var markerTile = _tileDefinitions["PVPlanetDockClearance"].TileId;
+        var spaceTile = _tileDefinitions["Space"].TileId;
+        var mapId = Transform(mapUid).MapID;
+        if (!TryComp(mapUid, out MapGridComponent? planetGrid))
+            return;
+
+        // Snapshot the station grids before editing tiles. SetTile can create or
+        // remove chunks, invalidating the map grid enumerator.
+        var stationGrids = _mapSystem.GetAllGrids(mapId)
+            .Where(grid => grid.Owner != mapUid)
+            .ToList();
+        var clearance = new List<(EntityUid Grid, MapGridComponent Component, Vector2i Index, Vector2i PlanetIndex)>();
+
+        foreach (var grid in stationGrids)
+        {
+            var markers = _mapSystem.GetAllTiles(grid.Owner, grid.Comp)
+                .Where(tile => tile.Tile.TypeId == markerTile)
+                .ToList();
+
+            foreach (var marker in markers)
+            {
+                // The marker is on the station layer. Translate its position into
+                // the planet grid so procedural biome loading can leave that cell
+                // empty too; otherwise rocks appear under the newly cleared tile.
+                var worldPosition = _mapSystem.GridTileToWorldPos(grid.Owner, grid.Comp, marker.GridIndices);
+                var planetIndex = _mapSystem.WorldToTile(mapUid, planetGrid, worldPosition);
+                clearance.Add((grid.Owner, grid.Comp, marker.GridIndices, planetIndex));
+            }
+        }
+
+        foreach (var marker in clearance)
+        {
+            biome.ExcludedEntityTiles.Add(marker.PlanetIndex);
+        }
+
+        // Remove biome entities and decals that may already have loaded in those
+        // positions. Keep the generated planet tiles themselves intact.
+        foreach (var loadedChunk in biome.LoadedEntities.Values)
+        {
+            foreach (var entity in loadedChunk.Where(pair => biome.ExcludedEntityTiles.Contains(pair.Value)).Select(pair => pair.Key).ToArray())
+            {
+                QueueDel(entity);
+                loadedChunk.Remove(entity);
+            }
+        }
+
+        foreach (var loadedChunk in biome.LoadedDecals.Values)
+        {
+            foreach (var decal in loadedChunk.Where(pair => biome.ExcludedEntityTiles.Contains(pair.Value)).Select(pair => pair.Key).ToArray())
+            {
+                _decals.RemoveDecal(mapUid, decal);
+                loadedChunk.Remove(decal);
+            }
+        }
+
+        // These markers are mapped on station grids. Convert all of them in one
+        // batch per grid to Space; the corresponding planet floor remains present.
+        foreach (var grid in stationGrids)
+        {
+            var markers = clearance
+                .Where(marker => marker.Grid == grid.Owner)
+                .Select(marker => (marker.Index, new Tile(spaceTile)))
+                .ToList();
+            if (markers.Count > 0)
+                _mapSystem.SetTiles(grid.Owner, grid.Comp, markers);
+        }
+    }
+
+    public void EnsureVerdantPlanet(EntityUid mapUid, int? seed = null)
+    {
+        var markers = new List<ProtoId<BiomeMarkerLayerPrototype>>
+        {
+            "OreIron",
+            "OreQuartz",
+            "OreCoal",
+            "OreSalt",
+            "OreGold",
+            "OreSilver",
+            "PVPlanetOrePlasma",
+            "OreUranium",
+            "OreDiamond",
+            "OreArtifactFragment",
+            "PVPlanetOreBananium",
+        };
+
+        EnsurePlanetarySurface(mapUid, _proto.Index<BiomeTemplatePrototype>("PVVerdantPlanet"), seed,
+            Color.FromHex("#D8B059"), markers);
     }
 
     /// <summary>

@@ -22,6 +22,7 @@
     - Kitchen
     - Chapel
     - Hydroponics
+    - Ranching
     - Atmospherics
     - GenpopEnter
     - GenpopLeave
@@ -67,8 +68,8 @@
   name: id-card-access-level-communist
 
 - type: accessLevel
-  id: Blackstar
-  name: id-card-access-level-blackstar
+  id: NeoEclipse
+  name: id-card-access-level-neo-eclipse
 
 - type: accessGroup
   id: Misc
@@ -82,7 +83,7 @@
   - Communist
   - Wizard
   - Pirate
-  - Blackstar
+  - NeoEclipse
   - MedTak
   - Casino
   - Visitor
@@ -113,3 +114,8 @@
   id: Shuttle
   tags:
   - Shuttle
+
+- type: accessLevel
+  id: Blackstar
+  name: id-card-access-level-blackstar
+

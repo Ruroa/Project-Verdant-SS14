@@ -1,13 +1,13 @@
 - type: latheRecipe
   id: CartridgePistolRubber
-  result: CartridgePistolRubber
+  result: CartridgePV9x19Rubber
   categories:
   - Ammo
   completetime: 2
   materials:
     Plastic: 5
     Steel: 5
-############ MAGAZINES (.25 CASELESS) ############
+############ MAGAZINES (5.7x28MM CASELESS) ############
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
@@ -24,7 +24,7 @@
     Steel: 100
     Plastic: 20
 
-############ BOXES (.25 CASELESS) ############
+############ BOXES (5.7x28MM CASELESS) ############
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
@@ -48,7 +48,7 @@
   materials:
     Steel: 100
 
-############ MAGAZINES (.35) ############
+############ MAGAZINES (9x19mm) ############
 
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -138,7 +138,7 @@
   materials:
     Steel: 25
 
-############ MAGAZINES (.40) ############
+############ MAGAZINES (.40 S&W) ############
 
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -177,11 +177,11 @@
     Uranium: 90
     Plastic: 130
 
-############ BOXES (.35) ############
+############ BOXES (9x19mm) ############
 
 - type: latheRecipe
   id: MagazineBoxPistolRubber
-  result: MagazineBoxPistolRubber
+  result: PVAmmoBox9x19Rubber
   categories:
   - Ammo
   completetime: 5
@@ -192,42 +192,42 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolSP
-  result: MagazineBoxPistolSP
+  result: PVAmmoBox9x19
   materials:
     Steel: 600
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolHP
-  result: MagazineBoxPistolHP
+  result: PVAmmoBox9x19HP
   materials:
     Steel: 600
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolFMJ
-  result: MagazineBoxPistolFMJ
+  result: PVAmmoBox9x19FMJ
   materials:
     Steel: 600
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolPractice
-  result: MagazineBoxPistolPractice
+  result: PVAmmoBox9x19Practice
   materials:
     Steel: 300
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolIncendiary
-  result: MagazineBoxPistolIncendiary
+  result: PVAmmoBox9x19Incendiary
   materials:
     Plastic: 600
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolUranium
-  result: MagazineBoxPistolUranium
+  result: PVAmmoBox9x19Uranium
   materials:
     Plastic: 300
     Uranium: 600
@@ -235,13 +235,13 @@
 - type: latheRecipe
   parent: BaseAmmoRecipe
   id: MagazineBoxPistolAP
-  result: MagazineBoxPistolAP
+  result: PVAmmoBox9x19AP
   materials:
     Plastic: 300
     Steel: 300
     Uranium: 600
 
-############ BOXES (.40) ############
+############ BOXES (.40 S&W) ############
 
 - type: latheRecipe
   parent: BaseAmmoRecipe

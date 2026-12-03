@@ -17,8 +17,8 @@
             tags:
               - MagazinePistolSubMachineGunSP
         gun_chamber:
-          name: item-slot-component-slot-name-chamber
-          startingItem: CartridgePistolRubber
+          name: Chamber
+          startingItem: CartridgePV9x19Rubber
           priority: 1
           whitelist:
             tags:
@@ -115,8 +115,8 @@
             - MagazineSMGUzi
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
-        startingItem: CartridgePistolSP
+        name: Chamber
+        startingItem: CartridgePV9x19Ball
         priority: 1
         whitelist:
           tags:
@@ -133,7 +133,7 @@
   name: PPSH 59 SMG
   parent: [ BaseContrabandTier3, BaseWeaponSubMachineGun, BaseSovietContraband ] # Blimpuf
   id: WeaponSubMachineGunPPSH
-  description: Beloved by USSP veterans and feared by friendly fire protocols everywhere. Uses .35 ammo.
+  description: Beloved by USSP veterans and feared by friendly fire protocols everywhere. Uses 9x19mm ammunition.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/PPSh59.rsi
@@ -185,8 +185,8 @@
             - MagazineSMGPPSH
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
-        startingItem: CartridgePistolSP
+        name: Chamber
+        startingItem: CartridgePV9x19Ball
         priority: 1
         whitelist:
           tags:
@@ -368,7 +368,7 @@
   name: WT550r
   parent: [WeaponSubMachineGunWt550, BaseGrandTheftContraband] # Starlight, grand theft
   id: WeaponSubMachineGunWt550r
-  description: A special red-colored limited edition of the WT550, the WT550r.  Designed by NanoTrasen's Small Arms Division as a compact submachine gun fully controllable with one hand. It contains an exotic internal recoil buffer and feeds from special top-mounted .35 magazines.
+  description: A special red-colored limited edition of the WT550, the WT550r.  Designed by NanoTrasen's Small Arms Division as a compact submachine gun fully controllable with one hand. It contains an exotic internal recoil buffer and feeds from special top-mounted 9x19mm magazines.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/SMGs/wt550r.rsi
@@ -392,7 +392,7 @@
   name: WT550g
   parent: [ WeaponSubMachineGunWt550 ]
   id: WeaponSubMachineGunWt550g
-  description: A special green-colored limited edition of the WT550, the WT550g.  Designed by NanoTrasen's Small Arms Division as a compact submachine gun fully controllable with one hand. It contains an exotic internal recoil buffer and feeds from special top-mounted .35 magazines.
+  description: A special green-colored limited edition of the WT550, the WT550g.  Designed by NanoTrasen's Small Arms Division as a compact submachine gun fully controllable with one hand. It contains an exotic internal recoil buffer and feeds from special top-mounted 9x19mm magazines.
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Weapons/Guns/SMGs/wt550g.rsi

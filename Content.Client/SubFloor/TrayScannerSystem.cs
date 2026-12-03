@@ -74,7 +74,7 @@ public sealed partial class TrayScannerSystem : SharedTrayScannerSystem
 
         foreach (var item in _inventory.GetHandOrInventoryEntities(player.Value, SlotFlags.POCKET))
         {
-            if (!_trayScannerQuery.TryGetComponent(item, out var scanner) || !scanner.Enabled)
+            if (!TryComp<TrayScannerComponent>(item, out var scanner) || !scanner.Enabled)
                 continue;
 
             range = MathF.Max(scanner.Range, range);
@@ -108,7 +108,7 @@ public sealed partial class TrayScannerSystem : SharedTrayScannerSystem
         {
             // Revealing
             // Add buffer range to avoid flickers.
-            if (_subFloorHideQuery.TryGetComponent(uid, out var subfloor) &&
+            if (TryComp<SubFloorHideComponent>(uid, out var subfloor) &&
                 inRange.Contains((uid, subfloor)))
             {
                 // Due to the fact client is predicting this server states will reset it constantly

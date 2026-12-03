@@ -1,7 +1,7 @@
 - type: entity
   parent: [ClothingHeadsetAlt, BaseCentcommContraband]
   id: ClothingHeadsetAltCentCom
-  name: CentComm over-ear headset
+  name: VSC over-ear headset
   components:
   - type: ContainerFill
     containers:
@@ -21,7 +21,7 @@
   parent: [ClothingHeadsetAlt, BaseCentcommContraband]
   id: ClothingHeadsetAltAdminCentCom
   suffix: Admin only
-  name: Administrative CentComm over-ear headset
+  name: administrative VSC over-ear headset
   components:
   - type: ContainerFill
     containers:
@@ -135,7 +135,7 @@
 - type: entity
   parent: [ClothingHeadsetAlt, BaseBlueShieldContraband]
   id: ClothingHeadsetAltBSO
-  name: blue shield over-ear headset
+  name: TSF Officer over-ear headset
   components:
   - type: ContainerFill
     containers:
@@ -224,7 +224,7 @@
 - type: entity
   parent: [ ClothingHeadsetAltCentCom, BaseCentcommContraband ]
   id: ClothingHeadsetAltCentComDS
-  name: CentComm agent over-ear headset
+  name: VSC agent over-ear headset
   components:
   - type: ContainerFill
     containers:
@@ -315,15 +315,15 @@
 
 - type: entity
   parent: ClothingHeadsetAlt
-  id: ClothingHeadsetAltBlackstar
-  name: Blackstar mercenary headset
-  description: A headset used by elite Blackstar mercenaries.
+  id: ClothingHeadsetAltNeoEclipse
+  name: Neo-Eclipse headset
+  description: A long-range encrypted headset used by Neo-Eclipse field personnel.
   components:
     - type: Headset
     - type: ContainerFill
       containers:
         key_slots:
-          - EncryptionKeyBlackstar
+          - EncryptionKeyNeoEclipse
     - type: Sprite
       sprite: _Starlight/Clothing/Ears/Headsets/merchant.rsi
     - type: Clothing
@@ -348,3 +348,22 @@
   suffix: Unremovable
   components:
   - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: ClothingHeadsetAltBlackstar
+  name: Blackstar mercenary headset
+  description: A headset used by elite Blackstar mercenaries.
+  components:
+    - type: Headset
+    - type: ContainerFill
+      containers:
+        key_slots:
+          - EncryptionKeyBlackstar
+    - type: Sprite
+      sprite: _Starlight/Clothing/Ears/Headsets/merchant.rsi
+    - type: Clothing
+      sprite: _Starlight/Clothing/Ears/Headsets/merchant.rsi
+
+  # literally just the same thing but has headset comp and uses the purple one because yes
+

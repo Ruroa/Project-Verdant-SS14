@@ -34,6 +34,14 @@
   - MagazineBoxMagnumIncendiary
   - MagazineBoxLightRifleIncendiary
   - MagazineBoxRifleIncendiary
+  - MagazineDMRIncendiary # Starlight
+  - MagazinePistolSubMachineGunIncendiary
+  - SpeedLoaderShotgunIncendiary
+  - PVAmmoBox57Incendiary
+  - PVAmmoBox762x51Incendiary
+  - PVAmmoBox762x54RIncendiary
+  radioChannels:
+  - Security
 
 - type: technology
   id: WeaponizedLaserManipulation
@@ -60,7 +68,22 @@
   - BoxShellTranquilizer
   - BoxBeanbag
   - WeaponDisabler
-  - WeaponDisablerSMG
+  - WeaponMechCombatDisabler
+  - WeaponMechCombatFlashbangLauncher
+  - WeaponMechCombatTaser # 🌟Starlight-change🌟
+  - CartridgePistolRubber
+  - CartridgeMagnumRubber
+  - CartridgeLightRifleRubber
+  - CartridgeRifleRubber
+  - MagazineBoxPistolRubber
+  - MagazineBoxMagnumRubber
+  - MagazineBoxLightRifleRubber
+  - MagazineBoxRifleRubber
+  - PVAmmoBox57Rubber
+  - PVAmmoBox762x51Rubber
+  - PVAmmoBox762x54RRubber
+  radioChannels:
+  - Security
 
 - type: technology
   id: UraniumMunitions
@@ -82,6 +105,31 @@
   - MagazineBoxLightRifleUranium
   - MagazineBoxRifleUranium
   - BoxShotgunUranium
+  - MagazineDMRUranium # Starlight
+  - MagazinePistolSubMachineGunUranium
+  - SpeedLoaderShotgunUranium
+  - PVAmmoBox57Uranium
+  - PVAmmoBox762x51Uranium
+  - PVAmmoBox762x54RUranium
+  radioChannels:
+  - Security
+
+- type: technology
+  id: AdvancedRiotControl
+  name: research-technology-advanced-riot-control
+  icon:
+    sprite: Objects/Weapons/Melee/truncheon.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 1
+  cost: 8000
+  recipeUnlocks:
+  - Truncheon
+  - TelescopicShield
+  - HoloprojectorSecurity
+  - WeaponDisablerSMG
+  radioChannels:
+  - Security
 
 - type: technology
   id: ExplosiveTechnology

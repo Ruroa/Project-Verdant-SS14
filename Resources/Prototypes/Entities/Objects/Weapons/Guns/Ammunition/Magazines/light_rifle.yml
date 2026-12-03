@@ -3,17 +3,18 @@
   abstract: true
   parent: [ BaseContrabandTier3, BaseItem, BaseSecurityContraband ] # Blimpuf
   id: BaseMagazineLightRifle
-  name: "magazine (.30 rifle)"
+  name: "magazine (7.62x39mm)"
   components:
   - type: Tag
     tags:
       - MagazineLightRifle
+      - PVMagazine762x39Tag
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
       tags:
         - CartridgeLightRifle
-    proto: CartridgeLightRifleSP
+    proto: CartridgePV762x39Ball
     capacity: 30
   - type: Item
     size: Small
@@ -37,15 +38,17 @@
 - type: entity
   parent: BaseMagazineLightRifle
   id: MagazineLightRifleBoxSP
-  name: "L6 SAW magazine box (.30 rifle SP)"
-  description: Box containing a 100-round belt of linked .30 rifle rounds, used by light machine guns such as the L6. Intended to hold general-purpose kinetic ammunition.
+  name: "L6 SAW magazine box (5.56x45mm ball)"
+  description: Box containing a 100-round belt of linked 5.56x45mm rounds, used by light machine guns such as the L6. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: Tag
     tags:
       - MagazineLightRifleBox
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleSP
+    proto: CartridgePV556Ball
     capacity: 100
+    whitelist:
+      tags: [ CartridgeRifle ]
   - type: Item
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Magazine/LightRifle/light_rifle_box.rsi
@@ -58,11 +61,11 @@
 - type: entity
   parent: BaseMagazineLightRifle
   id: MagazineLightRifleSP
-  name: "magazine (.30 rifle SP)"
+  name: "magazine (7.62x39mm SP)"
   description: Curved 30-round double stack magazine for combat rifles. Intended to hold general-purpose kinetic ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleSP
+    proto: CartridgePV762x39Ball
   - type: Sprite
     layers:
     - state: sp
@@ -73,7 +76,7 @@
 - type: entity
   parent: MagazineLightRifleSP
   id: MagazineLightRifleEmpty
-  name: "magazine (.30 rifle any)"
+  name: "magazine (7.62x39mm any)"
   suffix: empty
   description: Curved 30-round double stack magazine for combat rifles.
   components:
@@ -95,11 +98,11 @@
 - type: entity
   parent: BaseMagazineLightRifle
   id: MagazineLightRiflePractice
-  name: "magazine (.30 rifle practice)"
+  name: "magazine (7.62x39mm practice)"
   description: Curved 30-round double stack magazine for combat rifles. Intended to hold harmless practice ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRiflePractice
+    proto: CartridgePV762x39Practice
   - type: Sprite
     layers:
     - state: base
@@ -122,11 +125,11 @@
 - type: entity
   parent: BaseMagazineLightRifle
   id: MagazineLightRifleUranium
-  name: "magazine (.30 rifle uranium)"
+  name: "magazine (7.62x39mm uranium)"
   description: Curved 30-round double stack magazine for combat rifles. Intended to hold exotic uranium-core ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleUranium
+    proto: CartridgePV762x39Uranium
   - type: Sprite
     layers:
     - state: base
@@ -149,11 +152,11 @@
 - type: entity
   parent: BaseMagazineLightRifle
   id: MagazineLightRifleIncendiary
-  name: "magazine (.30 rifle incendiary)"
+  name: "magazine (7.62x39mm incendiary)"
   description: Curved 30-round double stack magazine for combat rifles. Intended to hold self-igniting incendiary ammunition.
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeLightRifleIncendiary
+    proto: CartridgePV762x39Incendiary
   - type: Sprite
     layers:
     - state: incendiary

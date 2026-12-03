@@ -436,6 +436,9 @@
   name: guide-entry-sl-security-sop-hostage-situations
   text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SpecialSituations/HostageSituations.xml"
   priority: 3
+  children:
+    - legal-sop-magistrate
+    - legal-sop-iaa
 
 - type: guideEntry
   id: security-sop-criminal-status
@@ -444,10 +447,17 @@
   priority: 13
 
 - type: guideEntry
-  id: security-sop-k9
-  name: guide-entry-sl-security-sop-k9
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/K9.xml"
-  priority: 14
+  id: legal-sop-magistrate
+  name: guide-entry-sl-legal-sop-magistrate
+  text: "/ServerInfo/Guidebook/StarlightSOP/LegalSOP/Magistrate.xml"
+  priority: 1
+
+- type: guideEntry
+  id: legal-sop-iaa
+  name: guide-entry-sl-legal-sop-iaa
+  text: "/ServerInfo/Guidebook/StarlightSOP/LegalSOP/InternalAffairsAgent.xml"
+  priority: 2
+
 
 - type: guideEntry
   id: nano-trasen-employee-sop-intro
@@ -484,8 +494,6 @@
   children:
       - nano-trasen-employee-sop-nt-rep
       - nano-trasen-employee-sop-bso
-      - nano-trasen-employee-sop-magistrate
-      - nano-trasen-employee-sop-iaa
       - nano-trasen-employee-sop-nct
 
 
@@ -504,26 +512,10 @@
   priority: 2
 
 - type: guideEntry
-  id: nano-trasen-employee-sop-magistrate
-  name: guide-entry-sl-nano-trasen-employee-sop-magistrate
-  department: Law
-  color: "#C45C8B" # Muted Law rose
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-magistrate.xml"
-  priority: 3
-
-- type: guideEntry
-  id: nano-trasen-employee-sop-iaa
-  name: guide-entry-sl-nano-trasen-employee-sop-iaa
-  department: Law
-  color: "#C45C8B" # Muted Law rose
-  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-iaa.xml"
-  priority: 4
-
-- type: guideEntry
   id: nano-trasen-employee-sop-nct
   name: guide-entry-sl-nano-trasen-employee-sop-nct
   text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-nct.xml"
-  priority: 5
+  priority: 3
 
 - type: guideEntry
   id: engineering-sop-intro
@@ -1027,3 +1019,26 @@
   name: guide-entry-sl-assistant
   text: "/ServerInfo/Guidebook/StarlightSOP/AssistantSOP/Assistant.xml"
   priority: 2
+
+- type: guideEntry
+  id: security-sop-k9
+  name: guide-entry-sl-security-sop-k9
+  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/K9.xml"
+  priority: 14
+
+- type: guideEntry
+  id: nano-trasen-employee-sop-magistrate
+  name: guide-entry-sl-nano-trasen-employee-sop-magistrate
+  department: Law
+  color: "#C45C8B" # Muted Law rose
+  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-magistrate.xml"
+  priority: 3
+
+- type: guideEntry
+  id: nano-trasen-employee-sop-iaa
+  name: guide-entry-sl-nano-trasen-employee-sop-iaa
+  department: Law
+  color: "#C45C8B" # Muted Law rose
+  text: "/ServerInfo/Guidebook/StarlightSOP/NanoTrasenEmployeeSOP/nano-trasen-employee-sop-iaa.xml"
+  priority: 4
+

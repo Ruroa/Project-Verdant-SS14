@@ -2,9 +2,8 @@
 - type: entity
   name: CODE-6 "Arbitration"
   id: WeaponMedTakLightMachineGun
-  parent: [ BaseWeaponLightMachineGun, BaseVariableHeavySettings, BaseMedTakContraband ] # Blimpuf
-  description: "An ultralight assault LMG developed for MedTak security.\nAccepts HVA box magazines."
-  suffix: Admeme
+  parent: [ BaseWeaponLightMachineGun, BaseMedTakContraband ]
+  description: "An ultralight assault LMG developed for MedTak security.\nAccepts 5.56x45mm box magazines."
   components:
   - type: Sprite
     sprite: _Starlight/Admeme/MedTak/Weapons/LMG.rsi
@@ -33,20 +32,20 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        name: item-slot-component-slot-name-magazine
-        startingItem: MagazineVariableBoxHeavy
+        name: Magazine
+        startingItem: MagazineRifleSP
         insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
         whitelist:
           tags:
-            - BoxHVA
+            - MagazineRifle
       gun_chamber:
-        name: item-slot-component-slot-name-chamber
-        startingItem: RoundVariableHeavy
+        name: Chamber
+        startingItem: CartridgePV556Ball
         priority: 1
         whitelist:
           tags:
-            - RoundHVA
+            - CartridgeRifle
   - type: HeldSpeedModifier
   - type: Gun
     soundGunshot:
@@ -64,8 +63,7 @@
   name: CODE-9 "Compliance"
   parent: [ BaseWeaponRifle, BaseVariableMediumSettings, BaseMedTakContraband ] # Blimpuf
   id: WeaponMedTakRifle
-  description: "A bullpuped rifle designed for MedTak operators.\nAccepts MVA magazines."
-  suffix: Admeme
+  description: "A bullpuped heavy rifle designed for MedTak operators.\nAccepts heavy 5.56x45mm magazines."
   components:
   - type: Sprite
     sprite: _Starlight/Admeme/MedTak/Weapons/Rifle.rsi
@@ -149,9 +147,9 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-      - RoundMVA
-    capacity: 25
-    proto: RoundVariableMedium
+      - CartridgeRifle
+    capacity: 24
+    proto: CartridgePV556Ball
     cycleable: false
   - type: BallisticAmmoSelfRefiller
     autoRefillRate: 4s
@@ -161,8 +159,8 @@
 # Pistol
 - type: entity
   name: CODE-4 "Triage"
-  description: "A heavy sidearm issued to MedTak operators.\nAccepts .40 pistol magazines."
-  parent: [ BaseWeaponPistol, BaseMedTakContraband ] # Blimpuf
+  description: "A heavy sidearm issued to MedTak operators.\nAccepts .40 S&W pistol magazines."
+  parent: [ BaseWeaponPistol, BaseMedTakContraband ]
   id: WeaponMedTakPistol
   components:
     - type: Gun

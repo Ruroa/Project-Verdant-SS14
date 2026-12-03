@@ -42652,10 +42652,10 @@ entities:
     - type: Paper
       stampState: paper_stamp-centcom
       stampedBy:
-      - type: RubberStamp
-        stampedName: Central Domestic Division
+      - font: /Fonts/NotoSans/NotoSans-Regular.ttf
+        type: RubberStamp
         stampedColor: '#6AA84FFF'
-        font: /Fonts/NotoSans/NotoSans-Regular.ttf
+        stampedName: Verdant Sector Control - Domestic Division
       content: >2-
 
         [color=#134975]█▄░░█ ▀▀█▀▀[/color]  [head=3][color=#1b67a5]NANOTRASEN CORPORATION[/color][/head]

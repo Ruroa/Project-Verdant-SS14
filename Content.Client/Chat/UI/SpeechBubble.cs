@@ -41,6 +41,8 @@ namespace Content.Client.Chat.UI
         /// </summary>
         private TimeSpan _deathTime;
 
+        protected bool TextOutline { get; }
+
         // man down
         public event Action<EntityUid, SpeechBubble>? OnDied;
 
@@ -49,7 +51,7 @@ namespace Content.Client.Chat.UI
             switch (type)
             {
                 case SpeechType.Emote:
-                    return new TextSpeechBubble(message, senderEntity, "emoteBox");
+                    return new TextSpeechBubble(message, senderEntity, "emoteBox", outline: true);
 
                 case SpeechType.Say:
                     return new FancyTextSpeechBubble(message, senderEntity, "sayBox");
@@ -65,10 +67,10 @@ namespace Content.Client.Chat.UI
             }
         }
 
-        public SpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null)
+        public SpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool outline = false)
             : base(senderEntity)
         {
-            IoCManager.InjectDependencies(this);
+            TextOutline = outline;
 
             var bubble = BuildBubble(message, speechStyleClass, fontColor);
 
@@ -150,8 +152,8 @@ namespace Content.Client.Chat.UI
 
     public sealed class TextSpeechBubble : SpeechBubble
     {
-        public TextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null)
-            : base(message, senderEntity, speechStyleClass, fontColor)
+        public TextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool outline = false)
+            : base(message, senderEntity, speechStyleClass, fontColor, outline)
         {
         }
 
@@ -160,6 +162,8 @@ namespace Content.Client.Chat.UI
             var label = new RichTextLabel
             {
                 MaxWidth = SpeechMaxWidth,
+                OutlineThicknessOverride = TextOutline ? 1f : null,
+                OutlineColorOverride = TextOutline ? Color.Black : null,
             };
 
             label.SetMessage(FormatSpeech(message.WrappedMessage, fontColor));

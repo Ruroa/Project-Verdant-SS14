@@ -332,6 +332,82 @@ public sealed partial class StationSystem : SharedStationSystem
         return filter;
     }
 
+    //SL start
+    // public EntityUid InitializeNewStationMidRound(EntityUid gridId, EntProtoId stationProtoId,
+    //     BecomesStationMidRoundComponent? comp = null) => InitializeNewStationMidRound(gridId, [stationProtoId], comp);
+
+    public EntityUid InitializeNewStationMidRound(EntityUid gridId, List<EntProtoId> stationProtoIds, BecomesStationMidRoundComponent? comp = null)
+    {
+        if (!Resolve(gridId, ref comp)) return EntityUid.Invalid;
+        if (stationProtoIds.Count == 0) stationProtoIds = [comp.DefaultBaseStationPrototype];
+        //logic for if was initialized via BecomesStationMidRoundComponent
+        ComponentRegistry? registry = null;
+        registry = new ComponentRegistry();
+        if (comp.AvailableJobs.Count > 0)
+        {
+            var jobs = new StationJobsComponent { SetupAvailableJobs = [] };
+            foreach (var job in comp.AvailableJobs) jobs.SetupAvailableJobs.Add(job.Key, [job.Value, job.Value]);
+            // from what I can tell the MappingDataNode doesn't actually need to have anything in it and from the looks of things seems to be primarily for setting up the entry in the first place.
+            // no idea why it's needed in the constructor but oh well
+            registry.Add("StationJobs", new EntityPrototype.ComponentRegistryEntry(jobs));
+        }
+
+        if (comp.EmergencyShuttleOverridePath is not null && comp.UseEmergencyShuttle) // no need to do this if its disabled anyway
+        {
+            var shuttle = new StationEmergencyShuttleComponent
+            {
+                EmergencyShuttlePath = new ResPath(comp.EmergencyShuttleOverridePath)
+            };
+            registry.Add("StationEmergencyShuttle", new EntityPrototype.ComponentRegistryEntry(shuttle));
+        }
+
+        var station = CreateCustomStation(stationProtoIds, MapCoordinates.Nullspace, registry, comp);
+        var data = EnsureComp<StationDataComponent>(station);
+        RenameStation(station, MetaData(gridId).EntityName, false);
+        var name = MetaData(station).EntityName;
+        AddGridToStation(station, gridId, null, data, name);
+        CenterPlanetaryStationOnOrigin(station, data);
+        var ev = new StationPostInitEvent((station, data));
+        RaiseLocalEvent(station, ref ev, true);
+        if (!comp.AllowEvents)
+            RemComp<StationEventEligibleComponent>(station);
+        return station;
+    }
+
+    private EntityUid CreateCustomStation(List<EntProtoId> protoIds, MapCoordinates? coords, ComponentRegistry? registry, BecomesStationMidRoundComponent? data = null)
+    {
+        var ent = EntityManager.CreateEntityUninitialized(null); // dummy entity
+
+        var regTypes = registry is not null ? registry.Values.Select(c => _factory.GetRegistration(c.Component).Name).ToHashSet() : [];
+
+        // do parents first
+        foreach (var protoId in protoIds)
+        {
+            if (!_prototype.TryIndex(protoId, out var proto)) continue;
+            foreach (var comp in proto.Components.Values.Where(comp => !HasComp(ent, comp.Component.GetType())))
+            {
+                if (regTypes.Contains(_factory.GetRegistration(comp.Component).Name)) continue;
+                var newcomp = _factory.GetComponent(comp);
+                AddComp(ent, newcomp);
+            }
+        }
+        // now any of the extra overrides
+        if (registry is not null)
+        {
+            foreach (var comp in registry.Values)
+            {
+                var newcomp = _factory.GetComponent(comp);
+                AddComp(ent, newcomp);
+            }
+        }
+        EntityManager.InitializeAndStartEntity(ent, coords!.Value.MapId);
+        return ent;
+    }
+
+    public void MarkMidRoundStationForInitialization(EntityUid uid, BecomesStationMidRoundComponent comp) =>
+        comp.Initialize = true;
+    //SL end
+
     /// <summary>
     /// Initializes a new station with the given information.
     /// </summary>
@@ -358,10 +434,34 @@ public sealed partial class StationSystem : SharedStationSystem
             AddMainGridToStation(station, grid, null, data, name); // Starlight-edit
         }
 
+        CenterPlanetaryStationOnOrigin(station, data);
         var ev = new StationPostInitEvent((station, data));
         RaiseLocalEvent(station, ref ev, true);
 
         return station;
+    }
+
+    private void CenterPlanetaryStationOnOrigin(EntityUid station, StationDataComponent data)
+    {
+        if (!HasComp<StationBiomeComponent>(station) ||
+            GetLargestGrid(station) is not { } mainGrid)
+            return;
+
+        var mainCoordinates = _transform.ToMapCoordinates(new EntityCoordinates(mainGrid, Vector2.Zero));
+        var offset = -mainCoordinates.Position;
+        if (offset.LengthSquared() <= 0.0001f)
+            return;
+
+        foreach (var grid in data.Grids)
+        {
+            if (!TryComp<MapGridComponent>(grid, out _) ||
+                !TryComp<TransformComponent>(grid, out var gridXform) ||
+                gridXform.MapID != mainCoordinates.MapId)
+                continue;
+
+            var coordinates = _transform.ToMapCoordinates(new EntityCoordinates(grid, Vector2.Zero));
+            _transform.SetMapCoordinates(grid, new MapCoordinates(coordinates.Position + offset, coordinates.MapId));
+        }
     }
 
     /// <summary>

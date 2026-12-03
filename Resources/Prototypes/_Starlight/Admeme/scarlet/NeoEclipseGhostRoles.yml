@@ -1,0 +1,361 @@
+# Neo-Eclipse ghost roles
+# Admin spawns RandomHumanoidSpawnerNeoEclipseAgent via the Spawn Entities panel.
+# Ghosts claim the role and spawn fully equipped.
+
+- type: entity
+  id: RandomHumanoidSpawnerNeoEclipseAgent
+  name: Neo-Eclipse Agent
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    state: icon
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseAgentLast
+    nameFormat: name-format-neo-eclipse-agent
+  - type: RandomHumanoidSpawner
+    settings: NeoEclipseAgent
+
+- type: entity
+  id: RandomHumanoidSpawnerNeoEclipseOperative
+  name: Neo-Eclipse Operative
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    state: icon
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseOperativeLast
+    nameFormat: name-format-neo-eclipse-operative
+  - type: RandomHumanoidSpawner
+    settings: NeoEclipseOperative
+
+- type: entity
+  id: RandomHumanoidSpawnerNeoEclipseEnforcer
+  name: Neo-Eclipse Enforcer
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    state: icon
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseEnforcerLast
+    nameFormat: name-format-neo-eclipse-enforcer
+  - type: RandomHumanoidSpawner
+    settings: NeoEclipseEnforcerSettings
+
+- type: entity
+  id: RandomHumanoidSpawnerNeoEclipseInitiate
+  name: Neo-Eclipse Initiate
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Starlight/Admeme/Scarlet/blackstar_assault/armor.rsi
+    state: icon
+  - type: RandomHumanoidSpawner
+    settings: NeoEclipseInitiateSettings
+
+- type: randomHumanoidSettings
+  id: NeoEclipseAgent
+  parent: EventHumanoid
+  components:
+  - type: GhostRole
+    name: ghost-role-information-neo-eclipse-agent-name
+    description: ghost-role-information-neo-eclipse-agent-description
+    rules: ghost-role-information-antagonist-rules
+    raffle:
+      settings: default
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: AntagImmune
+  - type: NoObjectiveTarget
+  - type: Loadout
+    prototypes: [ NeoEclipseAgentGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseAgentLast
+    nameFormat: name-format-neo-eclipse-agent
+  - type: NpcFactionMember
+    factions:
+    - NeoEclipse
+
+- type: randomHumanoidSettings
+  id: NeoEclipseOperative
+  parent: EventHumanoid
+  components:
+  - type: GhostRole
+    name: ghost-role-information-neo-eclipse-operative-name
+    description: ghost-role-information-neo-eclipse-operative-description
+    rules: ghost-role-information-antagonist-rules
+    raffle:
+      settings: default
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: AntagImmune
+  - type: NoObjectiveTarget
+  - type: Loadout
+    prototypes: [ NeoEclipseOperativeGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseOperativeLast
+    nameFormat: name-format-neo-eclipse-operative
+  - type: NpcFactionMember
+    factions:
+    - NeoEclipse
+
+- type: randomHumanoidSettings
+  id: NeoEclipseEnforcerSettings
+  parent: EventHumanoid
+  components:
+  - type: GhostRole
+    name: ghost-role-information-neo-eclipse-enforcer-name
+    description: ghost-role-information-neo-eclipse-enforcer-description
+    rules: ghost-role-information-antagonist-rules
+    raffle:
+      settings: default
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: AntagImmune
+  - type: NoObjectiveTarget
+  - type: Loadout
+    prototypes: [ NeoEclipseEnforcerGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesNeoEclipseEnforcerLast
+    nameFormat: name-format-neo-eclipse-enforcer
+  - type: NpcFactionMember
+    factions:
+    - NeoEclipse
+
+- type: randomHumanoidSettings
+  id: NeoEclipseInitiateSettings
+  parent: EventHumanoid
+  components:
+  - type: GhostRole
+    name: ghost-role-information-neo-eclipse-initiate-name
+    description: ghost-role-information-neo-eclipse-initiate-description
+    rules: ghost-role-information-antagonist-rules
+    raffle:
+      settings: default
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+  - type: AntagImmune
+  - type: NoObjectiveTarget
+  - type: Loadout
+    prototypes: [ NeoEclipseInitiateGear ]
+  - type: NpcFactionMember
+    factions:
+    - NeoEclipse
+
+# Agent — heavy combat, breach kit, high ammo load
+- type: startingGear
+  id: NeoEclipseAgentGear
+  equipment:
+    head: ClothingHeadHelmetNeoEclipse
+    mask: ClothingMaskGasSwat
+    outerClothing: ClothingOuterCombatSuitNeoEclipse
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackRadioBlackstar
+    belt: ClothingBeltMilitaryWebbing
+    id: NeoEclipseAgentPDA
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    pocket1: WeaponTaser
+    pocket2: PinpointerUniversal
+    suitstorage: WeaponRiflePrometheus
+  storage:
+    back:
+    - RegenerativeMesh
+    - MedicatedSuture
+    - PunctAutoInjector
+    - BurnAutoInjector
+    - JawsOfLife
+    - WelderIndustrialAdvanced
+    - DoubleEmergencyOxygenTankFilled
+    - DoubleEmergencyNitrogenTankFilled
+    - FlashlightSeclite
+    - PowerCellHyper
+    - DrinkWaterBottleFull
+    - FoodSnackNutribrick
+    belt:
+    - WeaponLaserSvalinn
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - GrenadeFlashBang
+    - GrenadeFlashBang
+    - Handcuffs
+
+# =============================================
+# Debug starting gear for all Neo-Eclipse ranks
+# =============================================
+
+# Commander — admiral uniform, sabre sheath, no outer armor
+- type: startingGear
+  id: NeoEclipseCommanderGear
+  equipment:
+    head: ClothingHeadHatNeoEclipseCommander
+    jumpsuit: ClothingUniformJumpsuitNeoEclipseCommander
+    gloves: ClothingHandsSalvageMercGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltSheathFilled
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    id: NeoEclipseCommanderPDA
+    pocket1: PinpointerUniversal
+    pocket2: WeaponTaser
+  storage:
+    back:
+    - DoubleEmergencyOxygenTankFilled
+    - FlashlightSeclite
+    - Brutepack
+    - DrinkWaterBottleFull
+
+# Overseer — HoS beret, web vest, battle rifle, trench whistle
+- type: startingGear
+  id: NeoEclipseOverseerGear
+  equipment:
+    head: ClothingHeadHatBeretNeoEclipseOverseer
+    neck: CommanderWhistle
+    outerClothing: ClothingOuterVestWeb
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltMilitaryWebbing
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    id: NeoEclipseOverseerPDA
+    pocket1: WeaponTaser
+    pocket2: PinpointerUniversal
+    suitstorage: WeaponRiflePrometheus
+  storage:
+    back:
+    - RegenerativeMesh
+    - MedicatedSuture
+    - DoubleEmergencyOxygenTankFilled
+    - FlashlightSeclite
+    - Brutepack
+    belt:
+    - WeaponLaserSvalinn
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - GrenadeFlashBang
+    - Handcuffs
+
+# Handler — corpsman beret, web vest, battle rifle, trench whistle
+- type: startingGear
+  id: NeoEclipseHandlerGear
+  equipment:
+    head: ClothingHeadHatBeretNeoEclipseHandler
+    neck: CommanderWhistle
+    outerClothing: ClothingOuterVestWeb
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltMilitaryWebbing
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    id: NeoEclipseHandlerPDA
+    pocket1: WeaponTaser
+    pocket2: PinpointerUniversal
+    suitstorage: WeaponRiflePrometheus
+  storage:
+    back:
+    - RegenerativeMesh
+    - MedicatedSuture
+    - DoubleEmergencyOxygenTankFilled
+    - FlashlightSeclite
+    - Brutepack
+    belt:
+    - WeaponLaserSvalinn
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - GrenadeFlashBang
+    - Handcuffs
+
+# Operative — general purpose combat kit
+- type: startingGear
+  id: NeoEclipseOperativeGear
+  equipment:
+    head: ClothingHeadHelmetNeoEclipse
+    mask: ClothingMaskNeckGaiter
+    outerClothing: ClothingOuterCombatSuitNeoEclipse
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltMilitaryWebbing
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    id: NeoEclipseOperativePDA
+    pocket1: WeaponTaser
+    pocket2: PinpointerUniversal
+    suitstorage: WeaponRiflePrometheus
+  storage:
+    back:
+    - RegenerativeMesh
+    - MedicatedSuture
+    - Brutepack
+    - JawsOfLife
+    - DoubleEmergencyOxygenTankFilled
+    - FlashlightSeclite
+    - DrinkWaterBottleFull
+    belt:
+    - WeaponLaserSvalinn
+    - MagazineRifleSP
+    - MagazineRifleSP
+    - Handcuffs
+
+# Enforcer — security / internal crew kit
+- type: startingGear
+  id: NeoEclipseEnforcerGear
+  equipment:
+    outerClothing: ClothingOuterArmorBasic
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltMilitaryWebbing
+    ears: ClothingHeadsetAltNeoEclipse
+    eyes: ClothingEyesGlassesNeoEclipse
+    id: NeoEclipseEnforcerPDA
+    pocket1: WeaponTaser
+    pocket2: Handcuffs
+  storage:
+    back:
+    - FlashlightSeclite
+    - DoubleEmergencyOxygenTankFilled
+    - Zipties
+    - Zipties
+    - Brutepack
+    - BoxLatexGloves
+
+# Initiate — basic support kit
+- type: startingGear
+  id: NeoEclipseInitiateGear
+  equipment:
+    outerClothing: ClothingOuterArmorBasic
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJackFilled
+    back: ClothingBackpackSatchel
+    belt: ClothingBeltUtilityFilled
+    ears: ClothingHeadsetAltNeoEclipse
+    id: NeoEclipseInitiatePDA
+  storage:
+    back:
+    - MedkitFilled
+    - FlashlightSeclite
+    - DoubleEmergencyOxygenTankFilled
+

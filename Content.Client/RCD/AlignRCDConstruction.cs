@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
 using Content.Client._Starlight.Computers.RemoteControl;
+using Content.Client.Maps;
+using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
 using Content.Shared.RCD.Components;
 using Content.Shared.RCD.Systems;
@@ -20,7 +22,8 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     private readonly HandsSystem _handsSystem;
     private readonly RCDSystem _rcdSystem;
     private readonly SharedTransformSystem _transformSystem;
-    private readonly RemoteControlInterface _remoteControl; // Starlight
+    private readonly RemoteControlInterface _remoteControl;
+    private readonly PlanetaryGridTargetSystem _gridTargeting;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IStateManager _stateManager = default!;
 
@@ -28,6 +31,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     private const float PlaceColorBaseAlpha = 0.5f;
 
     private EntityCoordinates _unalignedMouseCoords = default;
+    private bool _stationGridSelected;
 
     /// <summary>
     /// This placement mode is not on the engine because it is content specific (i.e., for the RCD)
@@ -39,19 +43,39 @@ public sealed partial class AlignRCDConstruction : PlacementMode
         _handsSystem = _entityManager.System<HandsSystem>();
         _rcdSystem = _entityManager.System<RCDSystem>();
         _transformSystem = _entityManager.System<SharedTransformSystem>();
-        _remoteControl = _entityManager.System<RemoteControlInterface>(); // Starlight
+        _remoteControl = _entityManager.System<RemoteControlInterface>();
+        _gridTargeting = _entityManager.System<PlanetaryGridTargetSystem>();
 
         ValidPlaceColor = ValidPlaceColor.WithAlpha(PlaceColorBaseAlpha);
     }
 
     public override void AlignPlacementMode(ScreenCoordinates mouseScreen)
     {
-        // Starlight start
-        _unalignedMouseCoords = _remoteControl.RemoteMousePosition is { } remotePosition
-            && _remoteControl.ControlledEntity is not null
+        _unalignedMouseCoords = _remoteControl.RemoteMousePosition is { } remotePosition &&
+                                _remoteControl.ControlledEntity is not null
             ? _transformSystem.ToCoordinates(remotePosition)
             : ScreenToCursorGrid(mouseScreen);
-        // Starlight end
+
+        var player = _remoteControl.ControlledEntity ?? _playerManager.LocalSession?.AttachedEntity;
+        var heldEntity = player is { } playerUid ? _handsSystem.GetActiveItem(playerUid) : null;
+        var ignoreRoot = heldEntity is { } heldUid && _entityManager.TryGetComponent<RCDComponent>(heldUid, out var heldRcd) && heldRcd.IgnorePlanetRootGrid;
+        _stationGridSelected = !ignoreRoot;
+
+        if (ignoreRoot)
+        {
+            if (_gridTargeting.TryGetStationGridCoordinates(_unalignedMouseCoords, out var stationCoordinates))
+            {
+                _unalignedMouseCoords = stationCoordinates;
+                _stationGridSelected = true;
+            }
+            else
+            {
+                _stationGridSelected = false;
+                MouseCoords = _transformSystem.ToCoordinates(_transformSystem.ToMapCoordinates(_unalignedMouseCoords));
+                return;
+            }
+        }
+
         MouseCoords = _unalignedMouseCoords.AlignWithClosestGridTile(SearchBoxSize, _entityManager);
 
         var gridId = _transformSystem.GetGrid(MouseCoords);
@@ -78,7 +102,10 @@ public sealed partial class AlignRCDConstruction : PlacementMode
 
     public override bool IsValidPosition(EntityCoordinates position)
     {
-        var player = _remoteControl.ControlledEntity ?? _playerManager.LocalSession?.AttachedEntity; // Starlight
+        if (!_stationGridSelected)
+            return false;
+
+        var player = _remoteControl.ControlledEntity ?? _playerManager.LocalSession?.AttachedEntity;
 
         // If the destination is out of interaction range, set the placer alpha to zero
         if (!_entityManager.TryGetComponent<TransformComponent>(player, out var xform))

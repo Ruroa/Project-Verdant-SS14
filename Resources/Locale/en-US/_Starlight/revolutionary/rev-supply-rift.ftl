@@ -23,21 +23,19 @@ lawboard-desc = The USSP is open to everyone, even the AI! Do keep in mind that 
 # Telebonds
 # Weapons
 akms-weapon-name = AKMS Rifle
-akms-weapon-desc = Discontinued but a reliable assault rifle still in broad use today. Uses .30 ammo.
+akms-weapon-desc = Discontinued but a reliable assault rifle still in broad use today. Uses 7.62x39mm ammo.
 makarov-name = Makarov
-makarov-desc = Cho? Gun is gun comrade. Uses .35 auto ammo.
+makarov-desc = Cho? Gun is gun comrade. Uses 9x19mm ammo.
 finka-name = Finka (SNKVD)
 finka-desc = The knife's secret technique was...
 mosin-name = Kardashev-Mosin
-mosin-desc = Enemies at the airlock. Uses .45 magnum ammo.
+mosin-desc = Enemies at the airlock. Uses 7.62x54mmR ammo.
 dp-name = DP-28 LMG
-dp-desc = From RA-TA-TA-TA with love. Uses .30 ammo.
-akms-name = AKMS
-akms-desc = You are to use this with pride, and with dignity, to force our enemies to submit. Uses .30 ammo.
+dp-desc = From RA-TA-TA-TA with love. Uses 7.62x39mm ammo.
 ppsh-name = PPSH 59 SMG
-ppsh-desc = The legendary discontinued PPSH 59. Inaccurate as hell, but delivers it. Uses .35 ammo.
+ppsh-desc = The legendary discontinued PPSH 59. Inaccurate as hell, but delivers it. Uses 9x19mm ammo.
 toz-name = ZOZ-106
-toz-desc = Aim at head and eyes. Uses .42 ammo, comes with extended magazine.
+toz-desc = Aim at head and eyes. Uses 20-gauge shotgun shells. Comes with an extended magazine.
 
 # Wearables
 soviet-eva-name = Soviet EVA Suit
@@ -117,3 +115,8 @@ vodkizine-desc = The best cure for and cause of a hangover.
 
 rev-supply-rift-listing-charging = Supply rift (Charging: { $charge }% - Placed by comrade { $name } { $location })
 rev-supply-rift-unknown-placer = Unknown
+
+akms-name = AKMS
+
+akms-desc = You are to use this with pride, and with dignity, to force our enemies to submit. Uses .30 ammo.
+

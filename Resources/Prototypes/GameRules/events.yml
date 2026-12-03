@@ -11,28 +11,27 @@
     - id: CockroachMigration
     - id: GasLeak
     - id: DoorLaggingVirus
-    - id: IonStorm # its calm like 90% of the time smh
+    - id: ElectromagneticStorm # its calm like 90% of the time smh
     - id: KudzuGrowth
     - id: MassHallucinations
     - id: MimicVendorRule
     - id: MouseMigration
     - id: PowerGridCheck
     - id: RandomSentience
-    - id: SlimesSpawnHorde
-    - id: SolarFlare
-    - id: SnakeSpawnHorde
-    - id: SpiderClownSpawnHorde
-    - id: SpiderSpawnHorde
+    - id: SlimesSpawn
+    - id: Rain
+    - id: Thunderstorm
+    - id: SnakeSpawn
+    - id: SpiderClownSpawn
+    - id: SpiderSpawn
     - id: VentClog
+    - id: Windstorm
     # Starlight Start
     - id: PsychicScreach
     - id: SecurityDrill
     #- id: DoorRuntime
-    - id: RadStorm
-    - id: AuroraCaelus
-    - id: SpaceWhale
+    - id: RadioactiveRain
     - id: CommunicationBlackout
-    - id: NightShift
     - id: SyndicateDeadDrop
     - id: NanoChatSpamTiny
     - id: NanoChatSpamLowPop
@@ -67,6 +66,13 @@
     - id: ZombieOutbreak
     - id: LoneOpsSpawn
     - id: WizardSpawn
+    - id: AbductorsSpawn # Starlight start
+    #- id: SubXenoborgs
+    # Legacy-disabled: Brighteye is excluded from automatic mid-round event selection.
+    #- id: BrighteyeSpawn
+    #- id: TerrorSpidersSpawn
+    - id: RailroadingTerminator
+    - id: ColossusSpawn # Starlight end
     - !type:NestedSelector
       tableId: DerelictBorgEventTable
 
@@ -394,12 +400,12 @@
 # SL - Moved to WIP
 # - type: entity
 #   parent: BaseGameRule
-#   id: SolarFlare
+#   id: Thunderstorm
 #   components:
 #   - type: StationEvent
 #     weight: 8
-#     startAnnouncement: station-event-solar-flare-start-announcement
-#     endAnnouncement: station-event-solar-flare-end-announcement
+#     startAnnouncement: station-event-thunderstorm-start-announcement
+#     endAnnouncement: station-event-thunderstorm-end-announcement
 #     startAudio:
 #       path: /Audio/_Starlight/Announcements/attention.ogg
 #     duration: 120
@@ -618,7 +624,7 @@
 
 - type: entity
   parent: BaseGameRule
-  id: IonStorm
+  id: ElectromagneticStorm
   components:
   - type: StationEvent
     globalAnnouncement: false # Starlight
@@ -824,3 +830,15 @@
       range:
         min: 1
         max: 2 # Starlight end
+
+- type: entity
+  parent: BaseGameRule
+  id: IonStorm
+  components:
+  - type: StationEvent
+    globalAnnouncement: false # Starlight
+    weight: 8
+    reoccurrenceDelay: 20
+    duration: 1
+  - type: IonStormRule
+

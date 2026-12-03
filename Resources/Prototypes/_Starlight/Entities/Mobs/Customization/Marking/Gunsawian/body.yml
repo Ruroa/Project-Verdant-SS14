@@ -1,0 +1,89 @@
+- type: marking
+  id: GunsawianScarChest
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_torso_scar
+
+- type: marking
+  id: GunsawianScarLArm
+  bodyPart: LArm
+  markingCategory: Arms
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Larm_scar
+
+- type: marking
+  id: GunsawianScarRArm
+  bodyPart: RArm
+  markingCategory: Arms
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Rarm_scar
+
+- type: marking
+  id: GunsawianScarLLeg
+  bodyPart: LLeg
+  markingCategory: Legs
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Lleg_scar
+
+- type: marking
+  id: GunsawianScarRLeg
+  bodyPart: RLeg
+  markingCategory: Legs
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Rleg_scar
+
+- type: marking
+  id: GunsawianGauzeChest
+  bodyPart: Chest
+  markingCategory: Chest
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_torso_gauze
+
+- type: marking
+  id: GunsawianGauzeLArm
+  bodyPart: LArm
+  markingCategory: Arms
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Larm_gauze
+
+- type: marking
+  id: GunsawianGauzeRArm
+  bodyPart: RArm
+  markingCategory: Arms
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Rarm_gauze
+
+- type: marking
+  id: GunsawianGauzeLLeg
+  bodyPart: LLeg
+  markingCategory: Legs
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Lleg_gauze
+
+- type: marking
+  id: GunsawianGauzeRLeg
+  bodyPart: RLeg
+  markingCategory: Legs
+  speciesRestriction: [Gunsawian]
+  sprites:
+  - sprite: _PV/Mobs/Customization/Gunsawian/body.rsi
+    state: overlay_Rleg_gauze
