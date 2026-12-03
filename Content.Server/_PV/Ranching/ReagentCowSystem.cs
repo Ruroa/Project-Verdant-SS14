@@ -12,17 +12,17 @@ public sealed class ReagentCowSystem : EntitySystem
 {
     public override void Initialize()
     {
-        SubscribeLocalEvent<ReagentCowComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
+        SubscribeLocalEvent<ReagentCowComponent, SolutionChangedEvent>(OnSolutionChanged);
     }
 
-    private void OnSolutionChanged(Entity<ReagentCowComponent> ent, ref SolutionContainerChangedEvent args)
+    private void OnSolutionChanged(Entity<ReagentCowComponent> ent, ref SolutionChangedEvent args)
     {
         if (!TryComp<UdderComponent>(ent, out var udder) ||
-            args.SolutionId != udder.SolutionName ||
-            args.Solution.Contents.Count == 0)
+            args.Solution.Comp.Id != udder.SolutionName ||
+            args.Solution.Comp.Solution.Contents.Count == 0)
             return;
 
-        var dominant = args.Solution.Contents.MaxBy(entry => entry.Quantity);
+        var dominant = args.Solution.Comp.Solution.Contents.MaxBy(entry => entry.Quantity);
         if (dominant.Reagent.Prototype == ent.Comp.Reagent.Id)
             return;
 
