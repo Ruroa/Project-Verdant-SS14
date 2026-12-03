@@ -364,9 +364,12 @@ namespace Content.Server.Construction
 
             // Transform transferring.
             var newTransform = Transform(newUid);
-            TransformSystem.AttachToGridOrMap(newUid, newTransform); // in case in hands or a container
-            newTransform.LocalRotation = transform.LocalRotation;
-            newTransform.Anchored = transform.Anchored;
+            _transformSystem.SetLocalRotationNoLerp(newUid, transform.LocalRotation, newTransform);
+
+            // Preserve anchoring where possible. If the replacement cannot be anchored,
+            // attach it to the grid or map as a fallback.
+            if (!transform.Anchored || !_transformSystem.AnchorEntity((newUid, newTransform, null)))
+                _transformSystem.AttachToGridOrMap(newUid, newTransform);
 
             // Container transferring.
             if (containerManager != null)
