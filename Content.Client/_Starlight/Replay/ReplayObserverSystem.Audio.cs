@@ -1,5 +1,3 @@
-using Content.Shared._Starlight.Replay;
-using Content.Shared.Follower.Components;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Audio.Systems;
 
@@ -33,55 +31,4 @@ public sealed partial class ReplayObserverSystem
         }
     }
 
-    [SubscribeLocalEvent]
-    private void OnAudienceStartup(Entity<ReplayAudioAudienceComponent> ent, ref ComponentStartup args)
-    {
-        if (IsReplayActive && TryComp<AudioComponent>(ent, out var audio))
-            UpdateAudience(ent, audio);
-    }
-
-    private void UpdateAudioAudiences()
-    {
-        var query = EntityQueryEnumerator<ReplayAudioAudienceComponent, AudioComponent>();
-        while (query.MoveNext(out var uid, out var audience, out var audio))
-        {
-            UpdateAudience((uid, audience), audio);
-        }
-    }
-
-    private void UpdateAudience(Entity<ReplayAudioAudienceComponent> ent, AudioComponent audio)
-    {
-        // Always-muted sounds are never restored here.
-        if (_replayMutedSounds.Contains(audio.FileName))
-            return;
-
-        var audible = !audio.Global || IsInAudience(ent.Comp.Audience);
-
-        if (!audible)
-        {
-            // Also re-mutes after recorded state or a seek restores the volume.
-            if (float.IsNegativeInfinity(audio.Params.Volume))
-                return;
-
-            ent.Comp.MutedVolume = audio.Params.Volume;
-            _audio.SetGain(ent.Owner, 0f, audio);
-            return;
-        }
-
-        if (ent.Comp.MutedVolume is not { } volume)
-            return;
-
-        ent.Comp.MutedVolume = null;
-        _audio.SetVolume(ent.Owner, volume, audio);
-    }
-
-    // The viewer hears what the mob they're spectating or following heard.
-    private bool IsInAudience(HashSet<EntityUid> audience)
-    {
-        if (_player.LocalEntity is not { } listener)
-            return false;
-
-        return audience.Contains(listener)
-            || (TryComp<FollowerComponent>(listener, out var follower) && audience.Contains(follower.Following));
-    }
 }

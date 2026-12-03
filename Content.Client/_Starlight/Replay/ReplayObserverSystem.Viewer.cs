@@ -103,8 +103,6 @@ public sealed partial class ReplayObserverSystem
             AddViewerVerb(ev, key, "replay-observer-verb-view-contents", "open.svg.192dpi.png");
         }
 
-        AddLawVerbs(ev);
-        AddSolutionsVerb(ev);
     }
 
     private void AddViewerVerb(GetVerbsEvent<Verb> ev, Enum key, string loc, string icon, EntityUid? uiOwner = null)
@@ -161,7 +159,6 @@ public sealed partial class ReplayObserverSystem
         if (key is StorageComponent.StorageUiKey)
             PrepareStorageView(target, observer);
 
-        ApplyLawState(target, key);
         ForceOpen(target, key, observer);
 
         if (_ui.IsUiOpen(target, key, observer))
