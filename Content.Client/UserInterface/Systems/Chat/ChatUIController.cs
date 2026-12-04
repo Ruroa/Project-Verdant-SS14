@@ -381,14 +381,10 @@ public sealed partial class ChatUIController : UIController
 
     private void FocusChat()
     {
-        foreach (var chat in _chats)
-        {
-            if (!chat.Main)
-                continue;
-
-            chat.Focus();
-            break;
-        }
+        // Focus the chat box that belongs to the active screen. _chats also contains
+        // detached or secondary chat windows, which can receive focus without being
+        // visible and leave the player unable to type into the HUD chat box.
+        UIManager.ActiveScreen?.GetWidget<ChatBox>()?.Focus();
     }
 
     private void FocusChannel(ChatSelectChannel channel)
