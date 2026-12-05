@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 12/05/2026 19:47:57
-  entityCount: 42284
+  entityCount: 42285
 maps:
 - 1
 grids:
@@ -88,6 +88,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
+    - type: PlanetarySurface
     - type: GridTree
     - type: Parallax
       parallax: PVOcean
@@ -323891,4 +323892,11 @@ entities:
     - type: Transform
       parent: 2
       pos: -98.5,8.5
+- proto: SpawnPointObserver
+  entities:
+  - uid: 42285
+    components:
+    - type: Transform
+      parent: 2
+      pos: 0,0
 ...

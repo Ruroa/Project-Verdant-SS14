@@ -172,7 +172,11 @@ public sealed partial class DockingSystem
         var shuttleAABB = _gridQuery.GetComponent(shuttleUid).LocalAABB;
 
         var isMap = HasComp<MapComponent>(targetGrid);
-        var allowTerrainOverlap = HasComp<PlanetarySurfaceComponent>(targetGrid);
+        // A station grid on a planetary map does not itself carry PlanetarySurfaceComponent.
+        // Escape pods still need to dock against that grid, where floor tiles are terrain rather
+        // than occupied shuttle space. Keep the anchored-entity collision check in ValidSpawn.
+        var allowTerrainOverlap = HasComp<PlanetarySurfaceComponent>(targetGrid) ||
+                                  targetGridXform.MapUid is { } mapUid && HasComp<PlanetarySurfaceComponent>(mapUid);
 
         var grids = new List<Entity<MapGridComponent>>();
         if (shuttleDocks.Count > 0)
