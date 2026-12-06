@@ -1,0 +1,11 @@
+- type: entity
+  parent: AirlockGlassShuttle
+  id: PVMiningStationDock
+  name: mining station docking airlock
+  suffix: Mining Station Dock
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: PVMiningRoverDock
+  name: mining rover docking airlock
+  suffix: Mining Rover Dock
