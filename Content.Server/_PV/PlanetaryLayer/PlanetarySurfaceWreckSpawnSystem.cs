@@ -64,6 +64,7 @@ public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
         var stationCenter = _transform.ToMapCoordinates(
             new EntityCoordinates(stationGridUid.Value, stationGrid.LocalAABB.Center));
         var stationRadius = MathF.Max(stationGrid.LocalAABB.Width, stationGrid.LocalAABB.Height) / 2f;
+        var stationBounds = _transform.GetWorldMatrix(stationGridUid.Value).TransformBox(stationGrid.LocalAABB);
         var minimumRadius = stationRadius + spawn.MinimumDistance;
         var maximumRadius = stationRadius + MathF.Max(spawn.MaximumDistance, spawn.MinimumDistance);
         var count = _random.Next(spawn.MinCount, spawn.MaxCount + 1);
@@ -91,7 +92,10 @@ public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
 
                 var wreckGrid = Comp<MapGridComponent>(wreckUid);
                 var worldBounds = _transform.GetWorldMatrix(wreckUid).TransformBox(wreckGrid.LocalAABB);
-                if (OverlapsExistingGrid(mapId, mapUid, wreckUid, worldBounds))
+                // Keep wrecks away from Koryfi's actual station grid as well as avoiding
+                // collisions with other world grids.
+                if (worldBounds.Intersects(stationBounds) ||
+                    OverlapsExistingGrid(mapId, mapUid, wreckUid, worldBounds))
                     continue;
 
                 _biome.ExcludePlanetaryEntities(mapUid, worldBounds);
