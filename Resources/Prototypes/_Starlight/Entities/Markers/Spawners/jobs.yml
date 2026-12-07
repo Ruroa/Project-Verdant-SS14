@@ -199,6 +199,7 @@
   components:
   - type: SpawnPoint
     job_id: SalvageSpecialist
+    override_cryosleep: true
   - type: Sprite
     layers:
       - state: green
@@ -212,6 +213,7 @@
   components:
   - type: SpawnPoint
     job_id: SalvageLead
+    override_cryosleep: true
   - type: Sprite
     sprite: _Starlight/Markers/jobs.rsi
     layers:
@@ -226,6 +228,7 @@
   components:
   - type: SpawnPoint
     job_id: SalvageMedic
+    override_cryosleep: true
   - type: Sprite
     sprite: _Starlight/Markers/jobs.rsi
     layers:

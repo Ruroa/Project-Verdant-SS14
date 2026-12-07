@@ -35,6 +35,7 @@ entities:
       name: 'Emergency "Goat" Evacuation '
     - type: Transform
       parent: invalid
+      rot: 1.5707963267948966 rad
       pos: 476.23642,244.70453
     - type: MapGrid
       chunks:
@@ -81,6 +82,7 @@ entities:
     - type: SpreaderGrid
     - type: Shuttle
       dampingModifier: 0.25
+    - type: FTLKeepRotation
     - type: ImplicitRoof
     - type: NavMap
     - type: GridPathfinding

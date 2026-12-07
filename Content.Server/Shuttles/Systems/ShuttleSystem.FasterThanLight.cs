@@ -443,8 +443,10 @@ public sealed partial class ShuttleSystem
         _transform.SetCoordinates(entity.Owner, ftlStart);
         LeaveNoFTLBehind((entity.Owner, xform), oldGridMatrix, oldMapUid);
 
-        // Reset rotation so they always face the same direction.
-        xform.LocalRotation = Angle.Zero;
+        // Most shuttles are normalized to face the direction of FTL travel. Some grids are
+        // explicitly oriented for FTL and need to retain their map rotation instead.
+        if (!HasComp<FTLKeepRotationComponent>(uid))
+            xform.LocalRotation = Angle.Zero;
         _index += width + Buffer;
         comp.StateTime = StartEndTime.FromCurTime(_gameTiming, comp.TravelTime - DefaultArrivalTime);
 

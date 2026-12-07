@@ -32,8 +32,26 @@ public sealed partial class ContainerSpawnPointSystem : EntitySystem
         if (args.SpawnResult != null)
             return;
 
-        // If it's just a spawn pref check if it's for cryo (silly).
-        if (args.HumanoidCharacterProfile?.SpawnPriority != SpawnPriorityPreference.Cryosleep &&
+        // A map can mark specific job spawns as more important than a character's cryosleep preference.
+        var overrideCryosleep = false;
+        if (args.HumanoidCharacterProfile?.SpawnPriority == SpawnPriorityPreference.Cryosleep)
+        {
+            var overridePoints = EntityQueryEnumerator<SpawnPointComponent, TransformComponent>();
+            while (overridePoints.MoveNext(out var uid, out var spawnPoint, out var xform))
+            {
+                if (spawnPoint.SpawnType != SpawnPointType.Job || !spawnPoint.OverrideCryosleep ||
+                    (spawnPoint.Job != null && spawnPoint.Job != args.Job))
+                    continue;
+
+                if (args.Station != null && _station.GetOwningStation(uid, xform) != args.Station)
+                    continue;
+
+                overrideCryosleep = true;
+                break;
+            }
+        }
+
+        if ((args.HumanoidCharacterProfile?.SpawnPriority != SpawnPriorityPreference.Cryosleep || overrideCryosleep) &&
             (!_proto.Resolve(args.Job, out var jobProto) || jobProto.JobEntity == null))
         {
             //Starlight-Start

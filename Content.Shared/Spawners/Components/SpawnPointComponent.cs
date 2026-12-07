@@ -20,6 +20,12 @@ public sealed partial class SpawnPointComponent : Component, ISpawnPoint
     [DataField("spawn_type"), ViewVariables(VVAccess.ReadWrite)]
     public SpawnPointType SpawnType { get; set; } = SpawnPointType.Unset;
 
+    /// <summary>
+    /// Whether this job spawn point should take priority over a cryosleep spawn preference.
+    /// </summary>
+    [DataField("override_cryosleep"), ViewVariables(VVAccess.ReadWrite)]
+    public bool OverrideCryosleep;
+
     public override string ToString()
     {
         return $"{Job} {SpawnType}";
