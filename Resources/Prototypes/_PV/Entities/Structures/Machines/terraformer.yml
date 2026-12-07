@@ -67,6 +67,17 @@
     tileConvertCooldown: 2
     sourceTiles:
     - FloorAsteroidSand
+    - FloorAsteroidSandBorderless
+    - FloorAsteroidSandDug
+    - FloorAsteroidSandDugBorderless
+    - FloorAsteroidSandRed
+    - FloorAsteroidSandRedBorderless
+    - FloorAsteroidSandUnvariantized
+    - FloorAsteroidSandUnvariantizedBorderless
+    - FloorAsteroidIronsand
+    - FloorAsteroidIronsandBorderless
+    - FloorAsteroidIronsandUnvariantized
+    - FloorAsteroidIronsandUnvariantizedBorderless
     intermediateTile: FloorDirt
     targetTile: FloorGrass
     atmosCooldown: 0.5
@@ -184,6 +195,17 @@
     tileConvertCooldown: 1.5
     sourceTiles:
     - FloorAsteroidSand
+    - FloorAsteroidSandBorderless
+    - FloorAsteroidSandDug
+    - FloorAsteroidSandDugBorderless
+    - FloorAsteroidSandRed
+    - FloorAsteroidSandRedBorderless
+    - FloorAsteroidSandUnvariantized
+    - FloorAsteroidSandUnvariantizedBorderless
+    - FloorAsteroidIronsand
+    - FloorAsteroidIronsandBorderless
+    - FloorAsteroidIronsandUnvariantized
+    - FloorAsteroidIronsandUnvariantizedBorderless
     intermediateTile: FloorDirt
     targetTile: FloorGrass
     atmosCooldown: 0.5
@@ -301,6 +323,17 @@
     tileConvertCooldown: 1
     sourceTiles:
     - FloorAsteroidSand
+    - FloorAsteroidSandBorderless
+    - FloorAsteroidSandDug
+    - FloorAsteroidSandDugBorderless
+    - FloorAsteroidSandRed
+    - FloorAsteroidSandRedBorderless
+    - FloorAsteroidSandUnvariantized
+    - FloorAsteroidSandUnvariantizedBorderless
+    - FloorAsteroidIronsand
+    - FloorAsteroidIronsandBorderless
+    - FloorAsteroidIronsandUnvariantized
+    - FloorAsteroidIronsandUnvariantizedBorderless
     intermediateTile: FloorDirt
     targetTile: FloorGrass
     atmosCooldown: 0.5
