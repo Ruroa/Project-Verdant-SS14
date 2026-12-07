@@ -91,6 +91,7 @@ entities:
     - type: Transform
     - type: Map
       mapPaused: True
+    - type: PlanetarySurfaceSetup
     - type: GridTree
     - type: Parallax
       parallax: Water
