@@ -1274,7 +1274,6 @@
   - 1.0
   - 1.0
   baseTurf: FloorDirt
-  isSubfloor: true
   footstepSounds:
     collection: FootstepTile
   heatCapacity: 10000

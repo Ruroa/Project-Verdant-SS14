@@ -1905,30 +1905,32 @@ entities:
       pos: -2.5,3.5
 - proto: PVMiningRoverDock
   entities:
+  # GridFill selects the first dock port. Put the right-side pair first so the rover
+  # docks with the opposite heading while keeping all four rover ports available.
   - uid: 344
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -3.5,-2.5
-  - uid: 345
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -3.5,-1.5
-  - uid: 346
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 4.5,-1.5
-  - uid: 347
+  - uid: 345
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 4.5,-2.5
+  - uid: 346
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -3.5,-1.5
+  - uid: 347
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -3.5,-2.5
 - proto: PVRoverDrill
   entities:
   - uid: 282
