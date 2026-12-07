@@ -905,6 +905,8 @@ entities:
       id: Koryfi
       baseStationProtos:
       - PVPlanetaryStation
+      useEmergencyShuttle: True
+      emergencyShuttleOverridePath: /Maps/_PV/Shuttles/Evac/VTSEmerKoryfi.yml
       availableJobs: {}
       allowEvents: True
       allowedGridSpawns: []
