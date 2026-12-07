@@ -82,7 +82,8 @@ entities:
     - type: SpreaderGrid
     - type: Shuttle
       dampingModifier: 0.25
-    - type: FTLKeepRotation
+    - type: FTLTravelOrientation
+      rotation: 1.5707963267948966 rad
     - type: ImplicitRoof
     - type: NavMap
     - type: GridPathfinding
