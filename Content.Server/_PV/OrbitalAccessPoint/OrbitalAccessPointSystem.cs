@@ -4,6 +4,8 @@ using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.Teleportation.Components;
+using Content.Shared.Teleportation.Systems;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
@@ -17,6 +19,10 @@ public sealed partial class OrbitalAccessPointSystem : EntitySystem
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private ShuttleSystem _shuttle = default!;
     [Dependency] private StationSystem _station = default!;
+    [Dependency] private LinkedEntitySystem _linkedEntity = default!;
+
+    private const string KoryfiPortalName = "Koryfi Orbital Access Point Portal";
+    private const string OrbitalPortalName = "Orbital Access Point Arrival Portal";
 
     public override void Initialize()
     {
@@ -55,11 +61,36 @@ public sealed partial class OrbitalAccessPointSystem : EntitySystem
         EnsureComp<TradeStationComponent>(accessPoint.AccessGrid.Value);
         _map.InitializeMap(mapUid);
 
+        LinkPortalEndpoints();
+
         // Make the separate orbital map selectable through shuttle consoles.
         _shuttle.TryAddFTLDestination(mapId, true, requireDisk: false, beaconsOnly: false, out _);
 
         // ATS, salvage/mining shuttles, asteroids, and derelicts are placed around
         // this orbital grid rather than around the planetary station grid.
         _shuttle.SpawnGridGroups(station, accessPoint.AccessGrid.Value, accessPoint.SpawnGroups);
+    }
+
+    private void LinkPortalEndpoints()
+    {
+        EntityUid? koryfiPortal = null;
+        EntityUid? orbitalPortal = null;
+
+        var query = AllEntityQuery<PortalComponent, MetaDataComponent>();
+        while (query.MoveNext(out var uid, out _, out var metadata))
+        {
+            if (metadata.EntityName == KoryfiPortalName)
+                koryfiPortal = uid;
+            else if (metadata.EntityName == OrbitalPortalName)
+                orbitalPortal = uid;
+        }
+
+        if (koryfiPortal == null || orbitalPortal == null)
+        {
+            Log.Error($"Unable to link Koryfi and Orbital Access Point portals: found Koryfi={koryfiPortal != null}, orbital={orbitalPortal != null}.");
+            return;
+        }
+
+        _linkedEntity.TryLink(koryfiPortal.Value, orbitalPortal.Value);
     }
 }

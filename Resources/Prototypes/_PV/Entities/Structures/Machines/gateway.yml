@@ -1,0 +1,5 @@
+- type: entity
+  parent: BaseGateway
+  id: PVInactiveGatewayFrame
+  name: inactive gateway frame
+  description: An inactive gateway frame. Its portal endpoint is controlled separately.

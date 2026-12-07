@@ -1,16 +1,16 @@
 - type: gameMap
   id: KorfiTest
-  mapName: 'KorfiTest'
+  mapName: 'Koryfi'
   mapPath: /Maps/_PV/Stations/KorfiTest.yml
   randomRotation: false
   minPlayers: 0
   maxPlayers: 180
   stations:
-    KorfiTest:
+    Koryfi:
       stationProto: PVPlanetaryStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'KorfiTest'
+          mapNameTemplate: 'Koryfi'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: 'HR'
