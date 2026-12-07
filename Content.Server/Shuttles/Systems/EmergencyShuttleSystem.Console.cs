@@ -181,6 +181,14 @@ public sealed partial class EmergencyShuttleSystem
 
             // Starlight - start
             UnlockAllEscapePods();
+
+            // Pods that were not manually launched have no LaunchTime, so the
+            // normal pod loop below would otherwise skip them during evac.
+            var escapePodQuery = EntityQueryEnumerator<EscapePodComponent>();
+            while (escapePodQuery.MoveNext(out _, out var escapePod))
+            {
+                escapePod.LaunchTime = _timing.CurTime;
+            }
             // Starlight - end
         }
 
