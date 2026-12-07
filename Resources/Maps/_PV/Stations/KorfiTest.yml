@@ -90,7 +90,7 @@ entities:
       mapPaused: True
     - type: GridTree
     - type: Parallax
-      parallax: PVOcean
+      parallax: Water
     - type: FTLDestination
     - type: MapAtmosphere
       space: False
