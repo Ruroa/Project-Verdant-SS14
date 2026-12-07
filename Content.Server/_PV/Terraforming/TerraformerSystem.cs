@@ -1,7 +1,6 @@
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Power.Components;
 using Content.Server.Research.Systems;
-using Content.Server.Shuttles.Components;
 using Content.Shared._PV.Terraforming;
 using Content.Shared.Atmos;
 using Content.Shared.Interaction;
@@ -19,7 +18,6 @@ public sealed partial class TerraformerSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ITileDefinitionManager _tileDefinition = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedStackSystem _stack = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -592,14 +590,15 @@ public sealed partial class TerraformerSystem : EntitySystem
     {
         reachedTarget = false;
 
-        if (!TryGetTerraformingArea(xform, out var gridUid, out var grid, out var center))
+        if (xform.GridUid is not { } gridUid ||
+            !TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
         var validTiles = new List<TileRef>();
         var intermediateTile = _tileDefinition[terraformer.IntermediateTile];
         var targetTile = _tileDefinition[terraformer.TargetTile];
 
-        foreach (var tile in GetTilesInRadius(gridUid, grid, center, terraformer.Radius))
+        foreach (var tile in GetTilesInRadius(gridUid, grid, xform.Coordinates, terraformer.Radius))
         {
             var tileDefinition = _tileDefinition[tile.Tile.TypeId];
             var isSourceTile = terraformer.SourceTiles.Contains(tileDefinition.ID);
@@ -626,43 +625,6 @@ public sealed partial class TerraformerSystem : EntitySystem
         _map.SetTile(gridUid, grid, selectedTile.GridIndices, new Tile(nextTile.TileId));
         reachedTarget = nextTile.TileId == targetTile.TileId;
 
-        return true;
-    }
-
-    private bool TryGetTerraformingArea(
-        TransformComponent xform,
-        out EntityUid gridUid,
-        out MapGridComponent grid,
-        out EntityCoordinates center)
-    {
-        gridUid = EntityUid.Invalid;
-        grid = default!;
-        center = default;
-
-        if (xform.GridUid is not { } currentGrid)
-            return false;
-
-        // A terraformer on a station or shuttle grid must convert the planetary surface
-        // grid on the same map, rather than the structure grid beneath the machine.
-        var mapCoordinates = _transform.ToMapCoordinates(xform.Coordinates);
-        var surfaceQuery = EntityQueryEnumerator<PlanetarySurfaceComponent, MapGridComponent, TransformComponent>();
-        while (surfaceQuery.MoveNext(out var surfaceUid, out _, out var surfaceGrid, out var surfaceXform))
-        {
-            if (surfaceXform.MapID != xform.MapID)
-                continue;
-
-            gridUid = surfaceUid;
-            grid = surfaceGrid;
-            center = _transform.ToCoordinates((gridUid, Transform(gridUid)), mapCoordinates);
-            return true;
-        }
-
-        gridUid = currentGrid;
-        if (!TryComp<MapGridComponent>(gridUid, out var currentGridComponent))
-            return false;
-
-        grid = currentGridComponent;
-        center = xform.Coordinates;
         return true;
     }
 
