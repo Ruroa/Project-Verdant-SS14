@@ -891,18 +891,11 @@ entities:
           version: 7
     - type: Physics
       fixedRotation: False
-      bodyType: Dynamic
-      bodyStatus: InAir
+      bodyType: Static
     - type: Fixtures
       fixtures: {}
-    - type: BecomesStationMidRound
-      initialize: True
+    - type: BecomesStation
       id: Koryfi
-      baseStationProtos:
-      - PVPlanetaryStation
-      availableJobs: {}
-      allowEvents: True
-      allowedGridSpawns: []
     - type: SpreaderGrid
     - type: NavMap
     - type: ExplosionAirtightGrid
@@ -80018,8 +80011,6 @@ entities:
     - type: GasTileOverlay
     - type: ChunkContainer
       chunkEntities: []
-    - type: Shuttle
-      dampingModifier: 0.25
   - uid: 4
     mapInit: true
     paused: true
