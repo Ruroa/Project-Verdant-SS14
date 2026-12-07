@@ -67,8 +67,8 @@
     tileConvertCooldown: 2
     sourceTiles:
     - FloorAsteroidSand
-    intermediateTile: FloorDirt
-    targetTile: FloorGrass
+    intermediateTile: FloorAstroDirt
+    targetTile: FloorAstroGrass
     atmosCooldown: 0.5
     targetPressure: 101.325
     maxPressure: 110
@@ -184,8 +184,8 @@
     tileConvertCooldown: 1.5
     sourceTiles:
     - FloorAsteroidSand
-    intermediateTile: FloorDirt
-    targetTile: FloorGrass
+    intermediateTile: FloorAstroDirt
+    targetTile: FloorAstroGrass
     atmosCooldown: 0.5
     targetPressure: 101.325
     maxPressure: 110
@@ -301,8 +301,8 @@
     tileConvertCooldown: 1
     sourceTiles:
     - FloorAsteroidSand
-    intermediateTile: FloorDirt
-    targetTile: FloorGrass
+    intermediateTile: FloorAstroDirt
+    targetTile: FloorAstroGrass
     atmosCooldown: 0.5
     targetPressure: 101.325
     maxPressure: 110

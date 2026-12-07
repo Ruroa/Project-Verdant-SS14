@@ -51,10 +51,10 @@ public sealed partial class TerraformerComponent : Component
     /// Transition tile
     /// </summary>
     [DataField]
-    public string IntermediateTile = "FloorDirt";
+    public string IntermediateTile = "FloorAstroDirt";
 
     [DataField]
-    public string TargetTile = "FloorGrass";
+    public string TargetTile = "FloorAstroGrass";
 
     [DataField]
     public float AtmosCooldown = 1f;
