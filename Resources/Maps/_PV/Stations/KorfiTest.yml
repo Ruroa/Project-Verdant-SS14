@@ -267611,6 +267611,8 @@ entities:
     - type: Transform
       parent: 1
       pos: -75.5,-44.5
+    - type: GridFill
+      path: /Maps/_PV/Shuttles/Mining/miningroverpiler.yml
   - uid: 31326
     components:
     - type: Transform
