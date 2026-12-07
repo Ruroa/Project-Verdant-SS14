@@ -642,16 +642,17 @@ public sealed partial class TerraformerSystem : EntitySystem
         if (xform.GridUid is not { } currentGrid)
             return false;
 
-        // On a planetary map the map entity itself owns the surface grid. A terraformer
-        // placed on the station layer must convert that surface, not the station grid's
-        // steel/concrete floor.
-        if (xform.MapUid is { } mapUid &&
-            HasComp<PlanetarySurfaceComponent>(mapUid) &&
-            TryComp<MapGridComponent>(mapUid, out var surfaceGrid))
+        // A terraformer on a station or shuttle grid must convert the planetary surface
+        // grid on the same map, rather than the structure grid beneath the machine.
+        var mapCoordinates = _transform.ToMapCoordinates(xform.Coordinates);
+        var surfaceQuery = EntityQueryEnumerator<PlanetarySurfaceComponent, MapGridComponent, TransformComponent>();
+        while (surfaceQuery.MoveNext(out var surfaceUid, out _, out var surfaceGrid, out var surfaceXform))
         {
-            gridUid = mapUid;
+            if (surfaceXform.MapID != xform.MapID)
+                continue;
+
+            gridUid = surfaceUid;
             grid = surfaceGrid;
-            var mapCoordinates = _transform.ToMapCoordinates(xform.Coordinates);
             center = _transform.ToCoordinates((gridUid, Transform(gridUid)), mapCoordinates);
             return true;
         }
