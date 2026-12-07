@@ -4,15 +4,19 @@ using System.Linq;
 using Content.Server.Station.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Station.Components;
+using Content.Shared.Tag;
 using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.GameTicking.Rules;
 
 public abstract partial class GameRuleSystem<T> where T: IComponent
 {
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+
     protected EntityQueryEnumerator<ActiveGameRuleComponent, T, GameRuleComponent> QueryActiveRules()
     {
         return EntityQueryEnumerator<ActiveGameRuleComponent, T, GameRuleComponent>();
@@ -161,6 +165,21 @@ public abstract partial class GameRuleSystem<T> where T: IComponent
             // Out of valid tiles, return early.
             if (randomTileRef is not { } tileRef)
                 return false;
+
+            // Don't place random station clutter on wall tiles.
+            var anchored = _map.GetAnchoredEntitiesEnumerator(targetGrid, gridComp, tileRef.GridIndices);
+            var hasWall = false;
+            while (anchored.MoveNext(out var anchoredEntity))
+            {
+                if (!_tag.HasTag(anchoredEntity.Value, WallTag))
+                    continue;
+
+                hasWall = true;
+                break;
+            }
+
+            if (hasWall)
+                continue;
 
             // Invalid tile, try again.
             if (_atmosphere.IsTileSpace(targetGrid, Transform(targetGrid).MapUid, tileRef.GridIndices)
