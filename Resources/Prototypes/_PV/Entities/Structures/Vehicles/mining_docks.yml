@@ -3,6 +3,15 @@
   id: PVMiningStationDock
   name: mining station docking airlock
   suffix: Mining Station Dock
+  components:
+  - type: GridFill
+    path: /Maps/_PV/Shuttles/Mining/miningroverpiler.yml
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: PVMiningStationDockPassive
+  name: mining station docking airlock
+  suffix: Mining Station Dock
 
 - type: entity
   parent: AirlockGlassShuttle

@@ -273901,6 +273901,8 @@ entities:
     - type: Transform
       parent: 1
       pos: -75.5,-44.5
+- proto: PVMiningStationDockPassive
+  entities:
   - uid: 31326
     components:
     - type: Transform

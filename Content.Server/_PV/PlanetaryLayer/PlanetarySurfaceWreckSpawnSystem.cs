@@ -17,6 +17,8 @@ namespace Content.Server._PV.PlanetaryLayer;
 
 public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
 {
+    private const float StationSpawnExclusionRadius = 200f;
+
     [Dependency] private BiomeSystem _biome = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private SharedMapSystem _maps = default!;
@@ -94,7 +96,8 @@ public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
                 var worldBounds = _transform.GetWorldMatrix(wreckUid).TransformBox(wreckGrid.LocalAABB);
                 // Keep wrecks away from Koryfi's actual station grid as well as avoiding
                 // collisions with other world grids.
-                if (worldBounds.Intersects(stationBounds) ||
+                if (WithinStationSpawnExclusion(worldBounds) ||
+                    worldBounds.Intersects(stationBounds) ||
                     OverlapsExistingGrid(mapId, mapUid, wreckUid, worldBounds))
                     continue;
 
@@ -109,6 +112,15 @@ public sealed partial class PlanetarySurfaceWreckSpawnSystem : EntitySystem
                 QueueDel(wreckUid);
             }
         }
+    }
+
+    private static bool WithinStationSpawnExclusion(Box2 bounds)
+    {
+        // The planetary station is anchored at map origin. Reject a wreck if any
+        // part of its footprint comes within 200 tiles of (0, 0).
+        var closestX = Math.Clamp(0f, bounds.Left, bounds.Right);
+        var closestY = Math.Clamp(0f, bounds.Bottom, bounds.Top);
+        return closestX * closestX + closestY * closestY < StationSpawnExclusionRadius * StationSpawnExclusionRadius;
     }
 
     private bool OverlapsExistingGrid(MapId mapId, EntityUid planetGrid, EntityUid wreckGrid, Box2 bounds)
