@@ -245402,7 +245402,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 45.5,35.5
-- proto: Gateway
+- proto: PVInactiveGatewayFrame
   entities:
   - uid: 27817
     components:
@@ -263421,12 +263421,15 @@ entities:
   - uid: 30646
     components:
     - type: MetaData
-      name: Orbital Access Point Portal
-      desc: Sends you Up into space!
+      name: Koryfi Orbital Access Point Portal
+      desc: Sends you to the Orbital Access Point.
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -49.5,-45.5
+    - type: Portal
+      canTeleportToOtherMaps: true
+      randomTeleport: false
 - proto: PosterContrabandWantedIan
   entities:
   - uid: 30647
