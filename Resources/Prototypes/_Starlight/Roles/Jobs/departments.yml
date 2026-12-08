@@ -17,7 +17,6 @@
   description: department-NT-description
   color: "#05255D"
   roles:
-  - BlueShield
   - Magistrate
   - NanoTrasenRepresentative
   - StationAi
@@ -40,7 +39,7 @@
   - TSFMCCrew
   - TSFMarine
   - TSFMarineElite
-  editorHidden: true
+  - BlueShield
 
 - type: department
   id: ITG

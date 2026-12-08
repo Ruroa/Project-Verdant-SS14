@@ -917,7 +917,7 @@ entities:
     - type: BecomesStationMidRound
       useEmergencyShuttle: True
       initialize: True
-      id: Koryfi
+      id: PVKoryfiStation
       emergencyShuttleOverridePath: /Maps/_PV/Shuttles/Evac/VTSEmerKoryfi.yml
       baseStationProtos:
       - PVPlanetaryStation
