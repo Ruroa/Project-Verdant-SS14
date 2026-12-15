@@ -1,8 +1,8 @@
 using System;
 using Content.Client.Mapping;
 using Content.Shared.Station.Components;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controllers.Implementations;
+using Robust.Client.Placement;
+using Robust.Client.Placement.Modes;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
@@ -12,26 +12,36 @@ public sealed partial class PlanetaryGridTargetSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private IUserInterfaceManager _ui = default!;
+    [Dependency] private IPlacementManager _placement = default!;
 
     public bool IgnoreMapRootGrid { get; set; }
     public event Action<bool>? IgnoreMapRootGridChanged;
 
-    public override void Initialize()
+    public override void Update(float frameTime)
     {
-        base.Initialize();
-        var tileSpawning = _ui.GetUIController<TileSpawningUIController>();
-        tileSpawning.TargetLayer1PlacementOption = nameof(AlignPVStationGrid);
-        tileSpawning.SetTargetLayer1Only(IgnoreMapRootGrid, notify: false);
-        tileSpawning.TargetLayer1OnlyChanged += SetIgnoreMapRootGrid;
+        base.Update(frameTime);
+        UpdateTilePlacementTarget();
     }
 
-    public override void Shutdown()
+    private void UpdateTilePlacementTarget()
     {
-        var tileSpawning = _ui.GetUIController<TileSpawningUIController>();
-        tileSpawning.TargetLayer1OnlyChanged -= SetIgnoreMapRootGrid;
-        tileSpawning.TargetLayer1PlacementOption = null;
-        base.Shutdown();
+        if (_placement.CurrentPermission is not { IsTile: true } current)
+            return;
+
+        var targetOption = IgnoreMapRootGrid
+            ? nameof(AlignPVStationGrid)
+            : nameof(AlignTileAny);
+
+        if (current.PlacementOption == targetOption)
+            return;
+
+        _placement.BeginPlacing(new PlacementInformation
+        {
+            PlacementOption = targetOption,
+            TileType = current.TileType,
+            Range = current.Range,
+            IsTile = true,
+        });
     }
 
     public void SetIgnoreMapRootGrid(bool ignoreRoot)
@@ -40,8 +50,8 @@ public sealed partial class PlanetaryGridTargetSystem : EntitySystem
             return;
 
         IgnoreMapRootGrid = ignoreRoot;
-        _ui.GetUIController<TileSpawningUIController>().SetTargetLayer1Only(ignoreRoot, notify: false);
         IgnoreMapRootGridChanged?.Invoke(ignoreRoot);
+        UpdateTilePlacementTarget();
     }
 
     public bool TryGetStationGridCoordinates(EntityCoordinates coordinates, out EntityCoordinates stationCoordinates)
