@@ -27,7 +27,7 @@ public abstract partial class SharedCyberneticDisruptionSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<CyberneticDisruptionComponent, ComponentStartup>(UpdateCybernetics);
+        SubscribeLocalEvent<CyberneticDisruptionComponent, ComponentStartup>(OnCyberneticDisruptionStartup);
         SubscribeLocalEvent<CyberneticDisruptionComponent, ComponentShutdown>(OnCyberneticDisruptionShutdown);
 
         // New Status Effect subscriptions
@@ -38,9 +38,11 @@ public abstract partial class SharedCyberneticDisruptionSystem : EntitySystem
         SubscribeLocalEvent<CyberneticDisruptionOnCollideComponent, ProjectileHitEvent>(OnProjectileHit);
     }
 
-    private void OnCyberneticDisruptionShutdown(Entity<CyberneticDisruptionComponent> ent, ref ComponentShutdown args) => UpdateCybernetics(ent, ent.Comp, args);
+    private void OnCyberneticDisruptionShutdown(Entity<CyberneticDisruptionComponent> ent, ref ComponentShutdown args) => UpdateCybernetics(ent.Owner, ent.Comp);
 
-    private void UpdateCybernetics(EntityUid uid, CyberneticDisruptionComponent component, EntityEventArgs args)
+    private void OnCyberneticDisruptionStartup(EntityUid uid, CyberneticDisruptionComponent component, ComponentStartup args) => UpdateCybernetics(uid, component);
+
+    private void UpdateCybernetics(EntityUid uid, CyberneticDisruptionComponent component)
     {
         var ev = new CyberneticDisruptionEvent(uid);
         foreach (var part in _bodySystem.GetBodyChildren(uid))
