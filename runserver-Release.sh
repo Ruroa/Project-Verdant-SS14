@@ -1,3 +1,5 @@
 #!/bin/sh
+dotnet build Content.Client --configuration Release || exit $?
 dotnet run --project Content.Server --configuration Release
-read -p "Press enter to continue"
+printf 'Press Enter to continue...'
+read -r _
