@@ -3,6 +3,7 @@ using Content.Client.Mapping;
 using Content.Shared.Station.Components;
 using Robust.Client.Placement;
 using Robust.Client.Placement.Modes;
+using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 

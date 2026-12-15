@@ -18,6 +18,7 @@ public class CommandButton : Button, IDocumentTag
 
     protected override void EnteredTree()
     {
+        base.EnteredTree();
         if (!CanPress())
         {
             Visible = false;
