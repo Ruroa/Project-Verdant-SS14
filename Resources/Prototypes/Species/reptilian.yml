@@ -39,6 +39,12 @@
   id: MobReptilianMarkingLimits
   #onlyWhitelisted: true // Starlight removal
   points:
+    Eyes:
+      points: 1
+      required: false
+    SnoutCover:
+      points: 1
+      required: false
     Hair:
       points: 1 # Starlight
       required: false

@@ -24,9 +24,9 @@
 
 - type: marking
   id: LizardBugEyesFace
-  bodyPart: Face
-  markingCategory: Face
-  speciesRestriction: [Human, Dwarf, Reptilian, SlimePerson, Arachnid, Vulpkanin, Rodentia] # most species have eyes in the same place
+  bodyPart: Eyes
+  markingCategory: Eyes
+  speciesRestriction: [Vulpkanin, Reptilian] # most species have eyes in the same place
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Reptilian/face_markings.rsi
     state: bug_eyes
@@ -45,7 +45,7 @@
 - type: marking
   id: LizardJaggedTeeth
   bodyPart: Snout # drawn on the snout layer so it hides with the snout under helmets
-  markingCategory: Face # Face category so it doesn't use the reptilian's single Snout slot
+  markingCategory: SnoutCover # Face category so it doesn't use the reptilian's single Snout slot
   speciesRestriction: [Reptilian]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Reptilian/face_markings.rsi

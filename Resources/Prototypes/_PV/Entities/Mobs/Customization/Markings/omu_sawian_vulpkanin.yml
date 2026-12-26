@@ -215,8 +215,8 @@
 
 - type: marking
   id: VulpWedgeCheekScarLeft
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -224,8 +224,8 @@
 
 - type: marking
   id: VulpWedgeCheekScarRight
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -233,8 +233,8 @@
 
 - type: marking
   id: VulpWedgeForeheadScarLeft
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -242,8 +242,8 @@
 
 - type: marking
   id: VulpWedgeForeheadScarRight
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -251,8 +251,8 @@
 
 - type: marking
   id: VulpWedgeHighCheekScarLeft
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -260,8 +260,8 @@
 
 - type: marking
   id: VulpWedgeHighCheekScarRight
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -269,8 +269,8 @@
 
 - type: marking
   id: VulpWedgeJowlBackScarLeft
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -278,8 +278,8 @@
 
 - type: marking
   id: VulpWedgeJowlBackScarRight
-  markingCategory: Face
-  bodyPart: Face
+  markingCategory: Head
+  bodyPart: Head
   speciesRestriction: [Vulpkanin]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
@@ -287,9 +287,9 @@
 
 - type: marking
   id: VulpBigEyeLeft
-  markingCategory: Face
-  bodyPart: Face
-  speciesRestriction: [Human, Dwarf, Reptilian, SlimePerson, Arachnid, Vulpkanin, Rodentia] # most species have eyes in the same place
+  markingCategory: Eyes
+  bodyPart: Eyes
+  speciesRestriction: [Vulpkanin, Reptilian] # most species have eyes in the same place
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
     state: big_eye_l
@@ -299,9 +299,9 @@
 
 - type: marking
   id: VulpBigEyeRight
-  markingCategory: Face
-  bodyPart: Face
-  speciesRestriction: [Human, Dwarf, Reptilian, SlimePerson, Arachnid, Vulpkanin, Rodentia]
+  markingCategory: Eyes
+  bodyPart: Eyes
+  speciesRestriction: [Vulpkanin, Reptilian]
   sprites:
   - sprite: _PV/Mobs/Customization/OmuSawian/Vulpkanin/face_markings.rsi
     state: big_eye_r
