@@ -15,6 +15,8 @@ namespace Content.Server._PV.Voice;
 
 public sealed partial class PVBarkSystem : EntitySystem
 {
+    private static readonly ProtoId<VoicePrototype> DefaultBark = "PVBarkAlto";
+
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;
     [Dependency] private LanguageSystem _language = default!;
@@ -56,7 +58,7 @@ public sealed partial class PVBarkSystem : EntitySystem
 
         // Old saved humanoid profiles still contain a TTS voice ID.
         if (humanoid && HasComp<TextToSpeechComponent>(uid)
-            && _prototypes.TryIndex("PVBarkAlto", out VoicePrototype? fallback))
+            && _prototypes.TryIndex(DefaultBark, out VoicePrototype? fallback))
         {
             voice = fallback;
             return true;
