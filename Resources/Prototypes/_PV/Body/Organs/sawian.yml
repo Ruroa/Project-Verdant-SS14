@@ -1,0 +1,12 @@
+- type: entity
+  id: PVSawianVulpkaninEyes
+  parent: OrganVulpkaninEyes
+  name: bioluminescent vulpkanin eyes
+  suffix: Sawian trait
+  components:
+  - type: FunctionalOrgan
+    comps:
+      - type: PointLight
+        color: orange
+      - type: FlashImmunityTogglePointLight
+        invert: true

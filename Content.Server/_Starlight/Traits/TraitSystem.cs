@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Shared._FarHorizons.Traits;
 using Content.Shared._Starlight.Traits;
 using Content.Shared._Starlight.Traits.Effects;
+using Content.Shared._PV.Traits;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -222,6 +223,8 @@ public sealed partial class TraitSystem : EntitySystem
                 // Handle SpawnItemAsImplantEffect specially since it needs server-side systems
                 else if (effect is SpawnItemAsImplantEffect spawnImplantEffect)
                     ApplySpawnImplantEffect(player, spawnImplantEffect, transform);
+                else if (effect is ReplaceOrganEffect replaceOrganEffect)
+                    ApplyReplaceOrganEffect(player, replaceOrganEffect, transform);
                 else
                     effect.Apply(effectCtx);
             }
@@ -269,5 +272,40 @@ public sealed partial class TraitSystem : EntitySystem
             if(_body.CanInsertOrgan(part.Id, effect.Slot) && _body.InsertOrgan(part.Id, item, effect.Slot))
                 return;
         }
+    }
+
+    private void ApplyReplaceOrganEffect(EntityUid player, ReplaceOrganEffect effect, TransformComponent transform)
+    {
+        if (!HasComp<BodyComponent>(player))
+            return;
+
+        foreach (var part in _body.GetBodyChildren(player))
+        {
+            foreach (var organ in _body.GetPartOrgans(part.Id))
+            {
+                if (MetaData(organ.Id).EntityPrototype?.ID != effect.Original)
+                    continue;
+
+                var replacement = SpawnAttachedTo(effect.Replacement, transform.Coordinates);
+                if (!_body.RemoveOrgan(organ.Id))
+                {
+                    QueueDel(replacement);
+                    return;
+                }
+
+                if (_body.InsertOrgan(part.Id, replacement, effect.Slot))
+                {
+                    QueueDel(organ.Id);
+                    return;
+                }
+
+                _body.InsertOrgan(part.Id, organ.Id, effect.Slot);
+                QueueDel(replacement);
+                Log.Warning($"Could not insert replacement organ {effect.Replacement}.");
+                return;
+            }
+        }
+
+        Log.Warning($"Could not find organ {effect.Original} for trait on {player}.");
     }
 }

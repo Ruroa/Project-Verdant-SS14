@@ -601,7 +601,7 @@ namespace Content.Shared.Preferences
 
             var speciesPrototype = ResolveSpecies(prototypeManager); // Starlight, species migrations
 
-            if (speciesPrototype is null || !speciesPrototype.RoundStart) // Starlight, species migrations
+            if (speciesPrototype is null || (!speciesPrototype.RoundStart && !speciesPrototype.Legacy)) // Starlight, species migrations
             {
                 Species = SharedHumanoidAppearanceSystem.DefaultSpecies;
                 speciesPrototype = prototypeManager.Index(Species);

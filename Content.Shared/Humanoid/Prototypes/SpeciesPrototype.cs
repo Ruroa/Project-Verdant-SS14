@@ -34,6 +34,10 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField(required: true)]
     public bool RoundStart { get; private set; } = false;
 
+    /// <summary>Whether existing profiles may retain this species after selection is disabled.</summary>
+    [DataField]
+    public bool Legacy { get; private set; }
+
     // The below two are to avoid fetching information about the species from the entity
     // prototype.
 

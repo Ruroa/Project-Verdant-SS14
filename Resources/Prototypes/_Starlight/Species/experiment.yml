@@ -1,7 +1,8 @@
 - type: species
   id: Experiment
   name: species-name-experiment
-  roundStart: true
+  roundStart: false
+  legacy: true
   prototype: MobExperiment
   sprites: MobExperimentSprites
   markingLimits: MobExperimentMarkingLimits

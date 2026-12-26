@@ -1,0 +1,75 @@
+- type: trait
+  id: PVSawianChipped
+  name: trait-pv-sawian-chipped-name
+  description: trait-pv-sawian-chipped-desc
+  category: SawianTraits
+  cost: 1
+  requirements:
+    - !type:SpeciesRequirement
+      species: [Vulpkanin, Reptilian]
+  effects:
+    - !type:SpawnItemAsImplantEffect
+      item: BrainImplantExpiScan
+      slot: brain_implant
+
+- type: trait
+  id: PVSawianBioluminescent
+  name: trait-pv-sawian-bioluminescent-name
+  description: trait-pv-sawian-bioluminescent-desc
+  category: SawianTraits
+  cost: 1
+  requirements:
+    - !type:SpeciesRequirement
+      species: [Vulpkanin]
+  effects:
+    - !type:ReplaceOrganEffect
+      original: OrganVulpkaninEyes
+      replacement: PVSawianVulpkaninEyes
+      slot: eyes
+
+- type: trait
+  id: PVSawianHighMetabolism
+  name: trait-pv-sawian-metabolism-name
+  description: trait-pv-sawian-metabolism-desc
+  category: SawianTraits
+  cost: 0
+  requirements:
+    - !type:SpeciesRequirement
+      species: [Vulpkanin, Reptilian]
+  effects:
+    - !type:OverrideCompsEffect
+      components:
+        - type: Hunger
+          baseDecayRate: 0.050
+          starvationDamage:
+            types:
+              Caustic: 0.5
+          passiveDamage:
+            types:
+              Heat: -0.07
+              Blunt: -0.05
+              Slash: -0.05
+              Piercing: -0.05
+          passiveThreshold: Peckish
+          passiveCap: 150
+        - type: PassiveDamage
+          allowedStates: [Alive]
+          damage:
+            types:
+              Heat: -0.07
+              Blunt: -0.05
+              Slash: -0.05
+              Piercing: -0.05
+        - type: MobState
+          allowedStates: [Alive, SoftCritical, Critical, Dead]
+        - type: MobThresholds
+          stateAlertDict:
+            Alive: HumanHealth
+            SoftCritical: HumanCrit
+            Critical: HumanCrit
+            Dead: HumanDead
+          thresholds:
+            0: Alive
+            100: SoftCritical
+            150: Critical
+            200: Dead
