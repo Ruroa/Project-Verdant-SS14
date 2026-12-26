@@ -33,6 +33,22 @@ public sealed partial class VoicePrototype : IPrototype
     [DataField]
     public VoicePitch? Pitch { get; private set; } = null;
 
+    // Short audio samples used for character speech and editor previews.
+    [DataField]
+    public List<string> BarkSounds { get; private set; } = new();
+
+    [DataField]
+    public float BarkVolume { get; private set; } = 1f;
+
+    [DataField]
+    public float BarkFrequency { get; private set; } = 0.5f;
+
+    [DataField]
+    public float BarkMinPitch { get; private set; } = 0.9f;
+
+    [DataField]
+    public float BarkMaxPitch { get; private set; } = 1.1f;
+
     [DataField]
     public List<ProtoId<VoiceTagPrototype>> Tags { get; private set; } = new();
 }

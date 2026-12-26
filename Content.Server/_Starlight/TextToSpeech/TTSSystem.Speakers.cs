@@ -21,6 +21,9 @@ public sealed partial class TTSSystem
         ProtoId<RadioChannelPrototype> channel,
         IReadOnlyList<(EntityUid Speaker, Filter Listeners, float Volume)> groups)
     {
+        if (_barks.PlayAtSpeakers(source, text, language, groups))
+            return;
+
         if (!_isEnabled || groups.Count == 0 || text.Length > MaxChars)
             return;
 

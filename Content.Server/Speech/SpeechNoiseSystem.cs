@@ -1,4 +1,5 @@
 using Content.Shared.Chat;
+using Content.Server._PV.Voice;
 using Content.Shared._Omu.Traits;
 using Content.Shared.Speech;
 using Robust.Shared.Audio;
@@ -11,6 +12,7 @@ namespace Content.Server.Speech
 {
     public sealed partial class SpeechSoundSystem : EntitySystem
     {
+        [Dependency] private PVBarkSystem _barks = default!;
         [Dependency] private IGameTiming _gameTiming = default!;
         [Dependency] private IPrototypeManager _protoManager = default!;
         [Dependency] private IRobustRandom _random = default!;
@@ -70,7 +72,7 @@ namespace Content.Server.Speech
 
         private void OnEntitySpoke(EntityUid uid, SpeechComponent component, EntitySpokeEvent args)
         {
-            if (component.SpeechSounds == null)
+            if (_barks.TryGetVoice(uid, out _) || component.SpeechSounds == null)
                 return;
 
             var currentTime = _gameTiming.CurTime;

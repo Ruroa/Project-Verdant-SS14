@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Client._Starlight.TextToSpeech;
+using Content.Client._PV.Voice;
 using Content.Shared._Starlight.TextToSpeech;
 
 namespace Content.Client._Starlight.Lobby.UI;
@@ -19,7 +19,7 @@ public sealed partial class HumanoidProfileEditor
     {
         _voices = [.. _prototypeManager
             .EnumeratePrototypes<VoicePrototype>()
-            .Where(voice => !voice.Silicon)];
+            .Where(voice => !voice.Silicon && voice.BarkSounds.Count > 0)];
 
         _voicePicker = new VoicePicker(_voices, _prototypeManager);
         _voicePicker.OnVoiceSelected += voice =>
@@ -32,7 +32,7 @@ public sealed partial class HumanoidProfileEditor
 
         _siliconVoices = [.. _prototypeManager
             .EnumeratePrototypes<VoicePrototype>()
-            .Where(voice => voice.Silicon)];
+            .Where(voice => voice.Silicon && voice.BarkSounds.Count > 0)];
 
         _siliconVoicePicker = new VoicePicker(_siliconVoices, _prototypeManager) { Visible = false };
         _siliconVoicePicker.OnVoiceSelected += voice =>
@@ -59,7 +59,7 @@ public sealed partial class HumanoidProfileEditor
     }
 
     private void PreviewVoice(VoicePrototype voice)
-        => _entManager.System<TextToSpeechSystem>().RequestPreviewTts(voice.ID);
+        => _entManager.System<PVBarkSystem>().Preview(voice);
 
     private void UpdateCurrentVoiceLabel()
     {
@@ -76,8 +76,8 @@ public sealed partial class HumanoidProfileEditor
         if (Profile is null)
             return;
 
-        if (string.IsNullOrEmpty(Profile.Voice) && _voices.Count > 0)
-            Profile.Voice = _voices[Random.Shared.Next(_voices.Count)].ID;
+        if (!_voices.Any(v => v.ID == Profile.Voice) && _voices.Count > 0)
+            Profile.Voice = _voices.FirstOrDefault(v => v.ID == "PVBarkAlto")?.ID ?? _voices[0].ID;
 
         _voicePicker.Select(Profile.Voice);
         UpdateCurrentVoiceLabel();
@@ -88,8 +88,8 @@ public sealed partial class HumanoidProfileEditor
         if (Profile is null)
             return;
 
-        if (string.IsNullOrEmpty(Profile.SiliconVoice) && _siliconVoices.Count > 0)
-            Profile.SiliconVoice = _siliconVoices[Random.Shared.Next(_siliconVoices.Count)].ID;
+        if (!_siliconVoices.Any(v => v.ID == Profile.SiliconVoice) && _siliconVoices.Count > 0)
+            Profile.SiliconVoice = _siliconVoices.FirstOrDefault(v => v.ID == "PVBarkBorg")?.ID ?? _siliconVoices[0].ID;
 
         _siliconVoicePicker.Select(Profile.SiliconVoice);
         UpdateCurrentVoiceLabel();

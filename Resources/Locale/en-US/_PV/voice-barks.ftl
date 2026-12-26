@@ -1,0 +1,16 @@
+pv-bark-alto = Alto
+pv-bark-baritone = Baritone
+pv-bark-bass = Bass
+pv-bark-tenor = Tenor
+pv-bark-lizard = Lizard
+pv-bark-vulp = Vulpkanin
+pv-bark-slime = Slime
+pv-bark-vox = Vox
+pv-bark-arachnid = Arachnid
+pv-bark-borg = Borg
+pv-bark-pai = PAI
+pv-bark-mortis = Mortis
+pv-bark-moth = Moth Squeak
+pv-bark-hydra = Hydra Chirp
+pv-bark-breathy = Breathy
+pv-bark-st = ST

@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Content.Server._PV.Voice;
 using System.Threading.Tasks;
 using Content.Server._Starlight.Language;
 using Content.Server._Starlight.Radio.Systems;
@@ -19,6 +20,7 @@ namespace Content.Server._Starlight.TextToSpeech;
 
 public sealed partial class TTSSystem : EntitySystem
 {
+    [Dependency] private PVBarkSystem _barks = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;
     [Dependency] private RadioChimeSystem _chime = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
@@ -63,7 +65,7 @@ public sealed partial class TTSSystem : EntitySystem
         await Task.Yield();
         try
         {
-            if (!_prototypeManager.TryIndex<VoicePrototype>(ev.VoiceId, out var protoVoice))
+            if (!_prototypeManager.TryIndex<VoicePrototype>(ev.VoiceId, out var protoVoice) || protoVoice.BarkSounds.Count > 0)
                 return;
 
             var previewText = _rng.Pick(_sampleText);
@@ -83,6 +85,9 @@ public sealed partial class TTSSystem : EntitySystem
 
     private async void OnRadioReceiveEvent(RadioSpokeEvent args)
     {
+        if (_barks.TryGetVoice(args.Source, out _))
+            return;
+
         args.Message.Tts ??= args.Message.Text;
         if (!_isEnabled
             || args.Message.Tts.Length > MaxChars
@@ -157,6 +162,9 @@ public sealed partial class TTSSystem : EntitySystem
 
     private async void OnEntitySpoke(EntityUid uid, TextToSpeechComponent component, EntitySpokeEvent args)
     {
+        if (_barks.TryGetVoice(args.Source, out _))
+            return;
+
         args.Message.Tts ??= args.Message.Text;
         if (!_isEnabled
             || args.Message.Tts.Length > MaxChars

@@ -16,7 +16,7 @@ public sealed partial class TTSSystem
 
         if (component.VoicePrototypeId is { } voiceId
             && _prototypeManager.TryIndex(voiceId, out var proto))
-            return proto.Voice;
+            return proto.BarkSounds.Count > 0 ? fallbackVoice.Value : proto.Voice;
 
         var isHumanoid = false;
         Sex? sex = null;
@@ -38,7 +38,7 @@ public sealed partial class TTSSystem
                 {
                     component.VoicePrototypeId = mindVoiceId;
                     Dirty(uid, component);
-                    return mindVoice.Voice;
+                    return mindVoice.BarkSounds.Count > 0 ? fallbackVoice.Value : mindVoice.Voice;
                 }
             }
             else
@@ -56,9 +56,9 @@ public sealed partial class TTSSystem
             return fallbackVoice.Value;
 
         return isHumanoid
-            ? AssignRandomVoice([.. voices.Where(x => !x.Value.Silicon
+            ? AssignRandomVoice([.. voices.Where(x => !x.Value.Silicon && x.Value.BarkSounds.Count == 0
                 && (x.Value.Sex == Sex.Unsexed || sex == Sex.Unsexed || x.Value.Sex == sex))])
-            : AssignRandomVoice([.. voices.Where(x => x.Value.Silicon)]);
+            : AssignRandomVoice([.. voices.Where(x => x.Value.Silicon && x.Value.BarkSounds.Count == 0)]);
 
         int AssignRandomVoice(KeyValuePair<string, VoicePrototype>[] voicePrototypes)
         {
