@@ -12,7 +12,7 @@
   femaleFirstNames: names_vulpkanin_female
   lastNames: names_vulpkanin_last
   # starlight start
-  minHeight: 0.9
+  minHeight: 0.7058824 # 70 cm with the character editor's height conversion
   defaultHeight: 1
   maxHeight: 1.2
   standardSize: 170
