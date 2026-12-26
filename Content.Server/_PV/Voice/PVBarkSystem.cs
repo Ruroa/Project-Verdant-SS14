@@ -13,7 +13,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._PV.Voice;
 
-public sealed class PVBarkSystem : EntitySystem
+public sealed partial class PVBarkSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;

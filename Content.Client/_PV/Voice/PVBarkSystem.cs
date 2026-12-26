@@ -8,7 +8,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._PV.Voice;
 
-public sealed class PVBarkSystem : EntitySystem
+public sealed partial class PVBarkSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
