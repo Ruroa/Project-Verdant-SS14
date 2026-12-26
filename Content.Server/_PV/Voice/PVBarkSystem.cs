@@ -21,13 +21,6 @@ public sealed partial class PVBarkSystem : EntitySystem
     [Dependency] private SharedTransformSystem _xforms = default!;
     [Dependency] private LanguageSystem _language = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-        SubscribeLocalEvent<TextToSpeechComponent, EntitySpokeEvent>(OnSpoke);
-        SubscribeLocalEvent<RadioSpokeEvent>(OnRadio);
-    }
-
     public bool TryGetVoice(EntityUid uid, [NotNullWhen(true)] out VoicePrototype? voice)
     {
         voice = null;
@@ -67,7 +60,7 @@ public sealed partial class PVBarkSystem : EntitySystem
         return false;
     }
 
-    private void OnSpoke(EntityUid uid, TextToSpeechComponent component, EntitySpokeEvent args)
+    public void PlaySpoke(EntityUid uid, EntitySpokeEvent args)
     {
         if (!args.Language.Speech.RequireSpeech || !TryGetVoice(args.Source, out var voice))
             return;
@@ -82,7 +75,7 @@ public sealed partial class PVBarkSystem : EntitySystem
         SendBark(voice, args.Message.Text, filter, uid, args.IsWhisper);
     }
 
-    private void OnRadio(RadioSpokeEvent args)
+    public void PlayRadio(RadioSpokeEvent args)
     {
         if (args.SuppressTTS || !TryGetVoice(args.Source, out var voice))
             return;

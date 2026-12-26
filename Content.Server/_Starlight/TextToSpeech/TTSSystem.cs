@@ -86,7 +86,10 @@ public sealed partial class TTSSystem : EntitySystem
     private async void OnRadioReceiveEvent(RadioSpokeEvent args)
     {
         if (_barks.TryGetVoice(args.Source, out _))
+        {
+            _barks.PlayRadio(args);
             return;
+        }
 
         args.Message.Tts ??= args.Message.Text;
         if (!_isEnabled
@@ -163,7 +166,10 @@ public sealed partial class TTSSystem : EntitySystem
     private async void OnEntitySpoke(EntityUid uid, TextToSpeechComponent component, EntitySpokeEvent args)
     {
         if (_barks.TryGetVoice(args.Source, out _))
+        {
+            _barks.PlaySpoke(uid, args);
             return;
+        }
 
         args.Message.Tts ??= args.Message.Text;
         if (!_isEnabled
