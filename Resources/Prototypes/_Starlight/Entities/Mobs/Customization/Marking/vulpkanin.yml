@@ -57,6 +57,7 @@
 
 - type: marking
   id: FoxEar
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -123,6 +124,7 @@
 
 - type: marking
   id: VulpEar
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -134,6 +136,7 @@
 
 - type: marking
   id: VulpEarFade
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -145,6 +148,7 @@
 
 - type: marking
   id: VulpEarSharp
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -156,6 +160,7 @@
 
 - type: marking
   id: VulpEarJackal
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -167,6 +172,7 @@
 
 - type: marking
   id: VulpEarTerrier
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -178,6 +184,7 @@
 
 - type: marking
   id: VulpEarWolf
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -189,6 +196,7 @@
 
 - type: marking
   id: VulpEarFennec
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -200,6 +208,7 @@
 
 - type: marking
   id: VulpEarFox
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -209,6 +218,7 @@
 
 - type: marking
   id: VulpEarOtie
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -220,6 +230,7 @@
 
 - type: marking
   id: VulpEarTajaran
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -231,6 +242,7 @@
 
 - type: marking
   id: VulpEarShock
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -240,6 +252,7 @@
 
 - type: marking
   id: VulpEarCoyote
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -249,6 +262,7 @@
 
 - type: marking
   id: VulpEarDalmatian
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin, NeoVulpkanin, Neocyte] # FH + Starlight
@@ -258,6 +272,7 @@
 
 - type: marking
   id: VulpEarPossum
+  exclusiveGroup: VulpHeadAppendage
   bodyPart: HeadTop
   markingCategory: HeadTop
   speciesRestriction: [Vulpkanin]

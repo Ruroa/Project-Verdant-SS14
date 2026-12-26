@@ -21,6 +21,10 @@ namespace Content.Shared.Humanoid.Markings
         [DataField("speciesRestriction")]
         public List<string>? SpeciesRestrictions { get; private set; }
 
+        // Markings in the same category and group replace one another.
+        [DataField]
+        public string? ExclusiveGroup { get; private set; }
+
         [DataField("sexRestriction")]
         public Sex? SexRestriction { get; private set; }
 

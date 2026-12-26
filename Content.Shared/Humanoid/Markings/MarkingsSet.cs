@@ -270,6 +270,30 @@ public sealed partial class MarkingSet
             {
                 Remove(category, toRemove[i]);
             }
+
+            // Keep the most recent non-default choice in older profiles with stacked markings.
+            var winners = new Dictionary<string, (int Index, bool IsDefault)>();
+            for (var i = 0; i < list.Count; i++)
+            {
+                if (list[i].Forced || !markingManager.TryGetMarking(list[i], out var prototype)
+                    || prototype.ExclusiveGroup is not { } group)
+                    continue;
+
+                var isDefault = Points.TryGetValue(category, out var points)
+                    && points.DefaultMarkings.Any(id => id.Id == prototype.ID);
+                if (!winners.TryGetValue(group, out var winner) || !isDefault || winner.IsDefault)
+                    winners[group] = (i, isDefault);
+            }
+
+            for (var i = list.Count - 1; i >= 0; i--)
+            {
+                if (list[i].Forced || !markingManager.TryGetMarking(list[i], out var prototype)
+                    || prototype.ExclusiveGroup is not { } group)
+                    continue;
+
+                if (winners[group].Index != i)
+                    Remove(category, i);
+            }
         }
     }
 
@@ -303,6 +327,9 @@ public sealed partial class MarkingSet
                 if (!markingManager.Markings.TryGetValue(defaultMarking, out var prototype))
                     continue;
 
+                if (prototype.ExclusiveGroup is { } group && HasExclusiveGroup(category, group, markingManager))
+                    continue;
+
                 var colors = MarkingColoring.GetMarkingLayerColors(
                     prototype,
                     skinColor,
@@ -315,6 +342,44 @@ public sealed partial class MarkingSet
             }
             #endregion
         }
+    }
+
+    private bool HasExclusiveGroup(MarkingCategories category, string group, MarkingManager manager)
+    {
+        if (!Markings.TryGetValue(category, out var markings))
+            return false;
+
+        foreach (var marking in markings)
+        {
+            if (manager.TryGetMarking(marking, out var prototype) && prototype.ExclusiveGroup == group)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Remove replaceable markings in the same group before adding a new selection.
+    /// </summary>
+    public bool RemoveConflictingMarkings(MarkingPrototype selected, MarkingManager manager)
+    {
+        if (selected.ExclusiveGroup is not { } group
+            || !Markings.TryGetValue(selected.MarkingCategory, out var markings))
+            return false;
+
+        var removed = false;
+        for (var i = markings.Count - 1; i >= 0; i--)
+        {
+            var marking = markings[i];
+            if (marking.Forced || !manager.TryGetMarking(marking, out var prototype)
+                || prototype.ExclusiveGroup != group || prototype.ID == selected.ID)
+                continue;
+
+            Remove(selected.MarkingCategory, i);
+            removed = true;
+        }
+
+        return removed;
     }
 
     /// <summary>

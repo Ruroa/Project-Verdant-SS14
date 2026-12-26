@@ -515,12 +515,12 @@ public sealed partial class MarkingPicker : Control
     {
         if (_selectedUnusedMarking is null) return;
 
-        if (_currentMarkings.PointsLeft(_selectedMarkingCategory) == 0 && !Forced)
-        {
-            return;
-        }
-
         var marking = (MarkingPrototype)_selectedUnusedMarking.Metadata!;
+        var replaced = _currentMarkings.RemoveConflictingMarkings(marking, _markingManager);
+
+        if (_currentMarkings.PointsLeft(_selectedMarkingCategory) == 0 && !Forced)
+            return;
+
         var markingObject = marking.AsMarking();
 
         // We need add hair markings in cloned set manually because _currentMarkings doesn't have it
@@ -561,6 +561,14 @@ public sealed partial class MarkingPicker : Control
         markingObject.Forced = Forced;
 
         _currentMarkings.AddBack(_selectedMarkingCategory, markingObject);
+
+        if (replaced)
+        {
+            Populate(CMarkingSearch.Text);
+            PopulateUsed();
+            OnMarkingAdded?.Invoke(_currentMarkings);
+            return;
+        }
 
         UpdatePoints();
 

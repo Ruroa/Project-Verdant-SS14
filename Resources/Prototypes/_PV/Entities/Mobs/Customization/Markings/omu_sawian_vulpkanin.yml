@@ -31,6 +31,7 @@
 
 - type: marking
   id: VulpThreeSpurs
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -40,6 +41,7 @@
 
 - type: marking
   id: VulpThreeSpursThick
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -49,6 +51,7 @@
 
 - type: marking
   id: VulpThreeSpursKnobby
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -58,6 +61,7 @@
 
 - type: marking
   id: VulpThreeSpursMalformed
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -67,6 +71,7 @@
 
 - type: marking
   id: VulpThreeSpursMissing
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -76,6 +81,7 @@
 
 - type: marking
   id: VulpThreeSpursRounded
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -85,6 +91,7 @@
 
 - type: marking
   id: VulpThreeSpursThin
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -94,6 +101,7 @@
 
 - type: marking
   id: VulpTwoSpurs
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -103,6 +111,7 @@
 
 - type: marking
   id: VulpTwoSpursMid
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
@@ -112,6 +121,7 @@
 
 - type: marking
   id: VulpTwoSpursTall
+  exclusiveGroup: VulpHeadAppendage
   markingCategory: HeadTop
   bodyPart: Head
   speciesRestriction: [Vulpkanin]
