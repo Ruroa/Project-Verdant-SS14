@@ -73,3 +73,16 @@
             100: SoftCritical
             150: Critical
             200: Dead
+
+- type: trait
+  id: PVSawianBlood
+  name: trait-pv-sawian-blood-name
+  description: trait-pv-sawian-blood-desc
+  category: SawianTraits
+  cost: 1
+  requirements:
+    - !type:SpeciesRequirement
+      species: [Vulpkanin, Reptilian]
+  effects:
+    - !type:SetBloodColorEffect
+      bloodColor: "#f4e65a"

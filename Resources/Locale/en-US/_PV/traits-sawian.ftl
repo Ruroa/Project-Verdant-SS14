@@ -5,3 +5,5 @@ trait-pv-sawian-bioluminescent-name = Bioluminescent
 trait-pv-sawian-bioluminescent-desc = Your eyes emit an orange light. Flashing them temporarily suppresses the glow.
 trait-pv-sawian-metabolism-name = High Metabolism
 trait-pv-sawian-metabolism-desc = You heal naturally and can enter soft critical condition, but need more food and take caustic damage while starving.
+trait-pv-sawian-blood-name = Sawian Blood
+trait-pv-sawian-blood-desc = Your blood is the bright yellow color associated with Sawians.
