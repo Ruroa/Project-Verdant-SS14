@@ -186,6 +186,9 @@ public partial class ChatBox : UIWidget
 
     public void CycleChatChannel(bool forward)
     {
+        if (!_controller.IsInGameplay)
+            return;
+
         var idx = Array.IndexOf(ChannelSelectorPopup.ChannelSelectorOrder, SelectedChannel);
         do
         {
@@ -215,6 +218,9 @@ public partial class ChatBox : UIWidget
             args.Handle();
             return;
         }
+
+        if (!_controller.IsInGameplay)
+            return;
 
         if (args.Function == ContentKeyFunctions.CycleChatChannelForward)
         {

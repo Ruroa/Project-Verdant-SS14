@@ -427,8 +427,13 @@ public sealed partial class ChatUIController : UIController
         // Starlight END
     }
 
+    internal bool IsInGameplay => _state.CurrentState is GameplayState;
+
     private void CycleChatChannel(bool forward)
     {
+        if (!IsInGameplay)
+            return;
+
         foreach (var chat in _chats)
         {
             if (!chat.Main)

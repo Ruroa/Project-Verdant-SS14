@@ -11,9 +11,9 @@ public sealed class ChannelSelectorPopup : Popup
     {
         ChatSelectChannel.Local,
         ChatSelectChannel.Whisper,
-        ChatSelectChannel.Emotes,
         ChatSelectChannel.Radio,
         ChatSelectChannel.LOOC,
+        ChatSelectChannel.Emotes,
         ChatSelectChannel.OOC,
         ChatSelectChannel.Dead,
         ChatSelectChannel.Admin,
