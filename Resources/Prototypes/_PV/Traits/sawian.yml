@@ -85,4 +85,4 @@
       species: [Vulpkanin, Reptilian]
   effects:
     - !type:SetBloodColorEffect
-      bloodColor: "#efbd45"
+      bloodColor: "#E69929"
