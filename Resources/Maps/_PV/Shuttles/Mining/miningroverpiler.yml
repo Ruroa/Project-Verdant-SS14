@@ -2029,7 +2029,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -1.5,1.5
-- proto: PVMiningRoverDock
+- proto: AirlockGlassShuttle
   entities:
   - uid: 281
     components:
@@ -2043,6 +2043,9 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,-1.5
+
+- proto: PVMiningRoverDock
+  entities:
   - uid: 283
     components:
     - type: Transform

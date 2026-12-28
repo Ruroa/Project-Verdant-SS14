@@ -6,6 +6,7 @@
   components:
   - type: GridFill
     path: /Maps/_PV/Shuttles/Mining/miningroverpiler.yml
+    preferredDock: PVMiningRoverDock
 
 - type: entity
   parent: AirlockGlassShuttle

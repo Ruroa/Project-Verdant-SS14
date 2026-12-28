@@ -1,3 +1,4 @@
+using Robust.Shared.Prototypes;
 using System.Numerics;
 using Content.Server._PV.OrbitalAccessPoint;
 using Content.Server.Shuttles.Components;
@@ -389,7 +390,7 @@ public sealed partial class ShuttleSystem
         {
             AlignSpawnedGrid(xform.GridUid.Value, grid.Value);
 
-            var escape = GetSingleDock(grid.Value);
+            var escape = GetSingleDock(grid.Value, component.PreferredDock);
 
             if (escape != null)
             {
@@ -510,7 +511,7 @@ public sealed partial class ShuttleSystem
     }
     // Starlight end
 
-    private (EntityUid Entity, DockingComponent Component)? GetSingleDock(EntityUid uid)
+    private (EntityUid Entity, DockingComponent Component)? GetSingleDock(EntityUid uid, EntProtoId? preferredDock = null)
     {
         var dockQuery = GetEntityQuery<DockingComponent>();
         var xformQuery = GetEntityQuery<TransformComponent>();
@@ -521,6 +522,9 @@ public sealed partial class ShuttleSystem
         while (rator.MoveNext(out var child))
         {
             if (!dockQuery.TryGetComponent(child, out var dock))
+                continue;
+
+            if (preferredDock is { } prototype && MetaData(child).EntityPrototype?.ID != prototype.Id)
                 continue;
 
             return (child, dock);

@@ -14,6 +14,12 @@ public sealed partial class GridFillComponent : Component
     public ResPath Path = new("/Maps/Shuttles/escape_pod_small.yml");
 
     /// <summary>
+    /// Optional prototype of the dock to use when attaching the spawned grid.
+    /// </summary>
+    [DataField]
+    public EntProtoId? PreferredDock;
+
+    /// <summary>
     /// Components to be added to any spawned grids.
     /// </summary>
     [DataField]
