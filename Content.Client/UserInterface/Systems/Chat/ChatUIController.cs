@@ -32,6 +32,7 @@ using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
+using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -427,21 +428,34 @@ public sealed partial class ChatUIController : UIController
         // Starlight END
     }
 
-    internal bool IsInGameplay => _state.CurrentState is GameplayState;
+    internal bool IsInGameplay => _state.CurrentState is GameplayStateBase;
+
+    // Older saved bindings can give text completion the same priority as channel cycling.
+    // Let the chat input resolve that overlap without changing the player's bindings.
+    internal bool CycleOnTextTabComplete()
+    {
+        var cycleBindings = _input.GetKeyBindings(ContentKeyFunctions.CycleChatChannelForward);
+        var completeBindings = _input.GetKeyBindings(EngineKeyFunctions.TextTabComplete);
+        return cycleBindings.Any(cycle => completeBindings.Any(complete =>
+            cycle.BaseKey == complete.BaseKey &&
+            cycle.Mod1 == complete.Mod1 &&
+            cycle.Mod2 == complete.Mod2 &&
+            cycle.Mod3 == complete.Mod3));
+    }
 
     private void CycleChatChannel(bool forward)
     {
         if (!IsInGameplay)
             return;
 
-        foreach (var chat in _chats)
+        // The active screen owns the visible chat. Other registered boxes can be hidden.
+        var chat = UIManager.ActiveScreen switch
         {
-            if (!chat.Main)
-                continue;
-
-            chat.CycleChatChannel(forward);
-            break;
-        }
+            DefaultGameScreen screen => screen.ChatBox,
+            SeparatedChatGameScreen screen => screen.ChatBox,
+            _ => UIManager.ActiveScreen?.GetWidget<ChatBox>(),
+        };
+        chat?.CycleChatChannel(forward);
     }
 
     private void StateChanged(StateChangedEventArgs args)

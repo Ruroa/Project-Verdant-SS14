@@ -222,6 +222,15 @@ public partial class ChatBox : UIWidget
         if (!_controller.IsInGameplay)
             return;
 
+        // A saved keybind can let text completion win over the channel-cycle binding.
+        // In the chat input, prefer cycling when both actions share the same binding.
+        if (args.Function == EngineKeyFunctions.TextTabComplete && _controller.CycleOnTextTabComplete())
+        {
+            CycleChatChannel(true);
+            args.Handle();
+            return;
+        }
+
         if (args.Function == ContentKeyFunctions.CycleChatChannelForward)
         {
             CycleChatChannel(true);
