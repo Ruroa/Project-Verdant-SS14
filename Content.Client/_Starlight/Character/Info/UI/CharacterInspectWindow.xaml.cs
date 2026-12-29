@@ -13,6 +13,7 @@ public sealed partial class CharacterInspectWindow : FancyWindow
         InspectTabs.SetTabTitle(0, Loc.GetString("character-info-ic"));
         InspectTabs.SetTabTitle(1, Loc.GetString("character-info-ooc"));
         InspectTabs.SetTabTitle(2, Loc.GetString("character-info-background"));
+        InspectTabs.SetTabVisible(BackgroundTab, false);
         OnClose += ClearCharacter;
     }
 
@@ -20,7 +21,14 @@ public sealed partial class CharacterInspectWindow : FancyWindow
     {
         ICInfo.SetCharacter(entityUid, entityManager, viewer);
         OOCInfo.SetCharacter(entityUid, entityManager, viewer);
-        BackgroundInfo.SetCharacter(entityUid, entityManager, viewer);
+        InspectTabs.SetTabVisible(BackgroundTab, false);
+        BackgroundInfo.ClearCharacter();
+    }
+
+    public void SetBackground(string name, string description)
+    {
+        BackgroundInfo.SetBackground(name, description);
+        InspectTabs.SetTabVisible(BackgroundTab, true);
     }
 
     public void ClearCharacter()

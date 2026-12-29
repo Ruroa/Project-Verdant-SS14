@@ -295,6 +295,7 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
             window.SetCharacter(target, EntityManager, viewer);
             window.OpenCentered();
             EmbedWindowInRemoteControl(window);
+            EntityManager.System<SLCharacterInfoSystem>().RequestBackground(target);
             return;
         }
 
@@ -307,6 +308,13 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
         window.Title = Loc.GetString("character-info-window-title", ("player", target));
         window.OpenCentered();
         EmbedWindowInRemoteControl(window);
+        EntityManager.System<SLCharacterInfoSystem>().RequestBackground(target);
+    }
+
+    public void SetBackground(EntityUid target, string name, string description)
+    {
+        if (_openInspectionWindows.TryGetValue(target, out var window))
+            window.SetBackground(name, description);
     }
 
     /// <summary>
@@ -343,7 +351,7 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
 
         _window.InfoIC.SetCharacter(ent, EntityManager, ent.Value);
         _window.InfoOOC.SetCharacter(ent, EntityManager, ent);
-        _window.InfoBackground.SetCharacter(ent, EntityManager, ent);
+        _window.InfoBackground.Visible = false;
     }
 
     /// <summary>

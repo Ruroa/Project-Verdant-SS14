@@ -10,6 +10,21 @@ public sealed partial class SLCharacterInfoSystem : SLSharedCharacterInfoSystem
 
     private CharacterUIController _controller => _ui.GetUIController<CharacterUIController>();
 
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeNetworkEvent<CharacterBackgroundEvent>(OnBackground);
+    }
+
+    public void RequestBackground(EntityUid target)
+        => RaiseNetworkEvent(new RequestCharacterBackgroundEvent(GetNetEntity(target)));
+
+    private void OnBackground(CharacterBackgroundEvent msg)
+    {
+        if (TryGetEntity(msg.Target, out var target))
+            _controller.SetBackground(target.Value, msg.Name, msg.Description);
+    }
+
     protected override void OpenCharacterWindow(EntityUid target, EntityUid requester)
         => _controller.OpenInspectCharacterWindow(target, requester);
 }
