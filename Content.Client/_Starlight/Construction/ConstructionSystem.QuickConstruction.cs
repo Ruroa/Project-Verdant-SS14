@@ -8,7 +8,7 @@ namespace Content.Client.Construction;
 
 public sealed partial class ConstructionSystem
 {
-    [Dependency] private PlacementSystem _quickConstructionPlacementManager = null!;
+    private PlacementSystem _quickConstructionPlacementManager => EntityManager.System<PlacementSystem>();
 
     public void StartQuickConstructionPlacement(ConstructionPrototype prototype)
     {

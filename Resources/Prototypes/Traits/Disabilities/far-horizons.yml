@@ -4,9 +4,13 @@
   description: trait-wheelchair-bound-desc
   category: Disabilities
   cost: 0
+  blacklist:
+    components:
+    - BorgChassis
   effects:
   - !type:AddCompsEffect
     components:
     - type: BuckleOnTraitsApplied
       prototype: VehicleWheelchair
     - type: LegsParalyzed
+    allowCrawling: true

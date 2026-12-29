@@ -26,7 +26,7 @@ namespace Content.Client.Construction.UI
         [Dependency] private EntityManager _entManager = default!;
         [Dependency] private IEntitySystemManager _systemManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private PlacementSystem _placementManager = default!;
+        private PlacementSystem _placementManager => _entManager.System<PlacementSystem>();
         [Dependency] private IUserInterfaceManager _uiManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IClientPreferencesManager _preferencesManager = default!;

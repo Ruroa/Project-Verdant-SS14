@@ -25,7 +25,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
     private const string RpdPlacementMode = nameof(AlignRPDAtmosPipeLayers); // Starlight RPD
 
     [Dependency] private IPlayerManager _playerManager = default!;
-    [Dependency] private PlacementSystem _placementManager = default!;
+    private PlacementSystem _placementManager => EntityManager.System<PlacementSystem>();
     [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private RemoteControlInterface _remoteControl = default!; // Starlight
