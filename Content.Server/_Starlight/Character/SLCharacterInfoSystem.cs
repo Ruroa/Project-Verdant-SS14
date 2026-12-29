@@ -6,7 +6,7 @@ using Robust.Shared.Player;
 
 namespace Content.Server._Starlight.Character;
 
-public sealed class SLCharacterInfoSystem : SLSharedCharacterInfoSystem
+public sealed partial class SLCharacterInfoSystem : SLSharedCharacterInfoSystem
 {
     [Dependency] private IAdminManager _admins = default!;
 
