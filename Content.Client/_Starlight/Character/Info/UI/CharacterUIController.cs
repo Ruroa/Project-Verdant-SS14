@@ -315,6 +315,12 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
     {
         if (_openInspectionWindows.TryGetValue(target, out var window))
             window.SetBackground(name, description);
+
+        if (_window is { IsOpen: true } && _player.LocalEntity == target)
+        {
+            _window.InfoBackground.SetBackground(name, description);
+            _window.InfoBackground.Visible = true;
+        }
     }
 
     /// <summary>
@@ -351,7 +357,9 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
 
         _window.InfoIC.SetCharacter(ent, EntityManager, ent.Value);
         _window.InfoOOC.SetCharacter(ent, EntityManager, ent);
+        _window.InfoBackground.ClearCharacter();
         _window.InfoBackground.Visible = false;
+        EntityManager.System<SLCharacterInfoSystem>().RequestBackground(ent.Value);
     }
 
     /// <summary>
