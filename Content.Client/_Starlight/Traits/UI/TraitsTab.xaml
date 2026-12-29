@@ -45,14 +45,14 @@
                   Margin="10 8"/>
     </PanelContainer>
 
-    <!-- Categories Container (Scrollable) -->
-    <ScrollContainer VerticalExpand="True"
-                     HScrollEnabled="False">
-        <BoxContainer Name="CategoriesContainer"
-                      Orientation="Vertical"
-                      HorizontalExpand="True"
-                      Margin="0 0 4 0"/>
-    </ScrollContainer>
+    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="8">
+        <ScrollContainer SetWidth="170" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="CategoryButtons" Orientation="Vertical" SeparationOverride="4" Margin="4"/>
+        </ScrollContainer>
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="CategoriesContainer" Orientation="Vertical" HorizontalExpand="True" Margin="0 0 4 0"/>
+        </ScrollContainer>
+    </BoxContainer>
 
     <!-- Footer Info -->
     <PanelContainer StyleClasses="TraitsFooterPanel" Margin="0 8 0 0">

@@ -61,6 +61,14 @@ public sealed partial class TraitCategory : BoxContainer
     private void OnTraitEntryToggled(ProtoId<TraitPrototype> traitId, bool selected)
         => OnTraitToggled?.Invoke(traitId, selected);
 
+    public void ShowAsTabContent()
+    {
+        HeaderPanel.Visible = false;
+        AccentBar.Visible = false;
+        _isExpanded = true;
+        UpdateExpandedState();
+    }
+
     private void ToggleExpanded()
     {
         _isExpanded = !_isExpanded;

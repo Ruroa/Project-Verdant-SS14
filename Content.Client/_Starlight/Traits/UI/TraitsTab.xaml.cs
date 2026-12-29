@@ -22,6 +22,8 @@ public sealed partial class TraitsTab : BoxContainer
     public event Action<HashSet<ProtoId<TraitPrototype>>>? OnTraitsChanged;
 
     private readonly Dictionary<ProtoId<TraitCategoryPrototype>, TraitCategory> _categoryUis = new();
+    private readonly Dictionary<ProtoId<TraitCategoryPrototype>, Button> _categoryButtons = new();
+    private ProtoId<TraitCategoryPrototype>? _activeCategory;
     private readonly HashSet<ProtoId<TraitPrototype>> _selectedTraits = new();
 
     private int _maxGlobalTraits;
@@ -79,7 +81,9 @@ public sealed partial class TraitsTab : BoxContainer
     private void PopulateCategories()
     {
         CategoriesContainer.RemoveAllChildren();
+        CategoryButtons.RemoveAllChildren();
         _categoryUis.Clear();
+        _categoryButtons.Clear();
 
         var categories = _prototype.EnumeratePrototypes<TraitCategoryPrototype>()
             .OrderBy(c => c.Priority)
@@ -96,9 +100,21 @@ public sealed partial class TraitsTab : BoxContainer
                 continue;
 
             var categoryUi = new TraitCategory(category, traits);
+            categoryUi.ShowAsTabContent();
             categoryUi.OnTraitToggled += OnTraitToggled;
             _categoryUis[category.ID] = categoryUi;
             CategoriesContainer.AddChild(categoryUi);
+
+            var categoryId = new ProtoId<TraitCategoryPrototype>(category.ID);
+            var button = new Button
+            {
+                Text = Loc.GetString(category.Name),
+                ToggleMode = true,
+                HorizontalExpand = true,
+            };
+            button.OnPressed += _ => SelectCategory(categoryId);
+            _categoryButtons[categoryId] = button;
+            CategoryButtons.AddChild(button);
         }
 
         // Apply current filters and conditions
@@ -253,11 +269,43 @@ public sealed partial class TraitsTab : BoxContainer
         ApplySearchFilter();
     }
 
+    private void SelectCategory(ProtoId<TraitCategoryPrototype> categoryId)
+    {
+        _activeCategory = categoryId;
+        foreach (var (id, categoryUi) in _categoryUis)
+            categoryUi.Visible = id.Equals(categoryId);
+
+        foreach (var (id, button) in _categoryButtons)
+            button.Pressed = id.Equals(categoryId);
+    }
+
     private void ApplySearchFilter()
     {
-        foreach (var (_, categoryUi) in _categoryUis)
+        ProtoId<TraitCategoryPrototype>? firstMatch = null;
+        var activeMatches = false;
+
+        foreach (var (id, categoryUi) in _categoryUis)
         {
             categoryUi.FilterTraits(_currentSearchText);
+            var matches = categoryUi.Visible;
+            _categoryButtons[id].Visible = matches;
+            if (!matches)
+                continue;
+
+            firstMatch ??= id;
+            if (_activeCategory is { } active && id.Equals(active))
+                activeMatches = true;
+        }
+
+        if (activeMatches && _activeCategory is { } selected)
+            SelectCategory(selected);
+        else if (firstMatch is { } first)
+            SelectCategory(first);
+        else
+        {
+            _activeCategory = null;
+            foreach (var (_, categoryUi) in _categoryUis)
+                categoryUi.Visible = false;
         }
     }
 

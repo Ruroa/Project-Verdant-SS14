@@ -1,64 +1,4 @@
 - type: trait
-  id: Civilian
-  name: trait-background-civilian-name
-  description: trait-background-civilian-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: Civilian
-
-- type: trait
-  id: Fringe
-  name: trait-background-fringe-name
-  description: trait-background-fringe-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: Fringe
-
-- type: trait
-  id: Frontier
-  name: trait-background-frontier-name
-  description: trait-background-frontier-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: Frontier
-
-- type: trait
-  id: FormerSoldier
-  name: trait-background-former-soldier-name
-  description: trait-background-former-soldier-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: FormerSoldier
-
-- type: trait
-  id: RomerolDisasterSurvivor
-  name: trait-background-romerol-disaster-survivor-name
-  description: trait-background-romerol-disaster-survivor-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: RomerolDisasterSurvivor
-
-- type: trait
-  id: XenosDisasterSurvivor
-  name: trait-background-xenos-disaster-survivor-name
-  description: trait-background-xenos-disaster-survivor-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: XenosDisasterSurvivor
-
-- type: trait
   id: DeificEncounter
   name: trait-background-deific-encounter-name
   description: trait-background-deific-encounter-description
@@ -151,14 +91,4 @@
   effects:
     - !type:BackgroundEffect
       background: ParadoxClone
-
-- type: trait
-  id: USSP
-  name: trait-background-ussp-name
-  description: trait-background-ussp-description
-  category: BackgroundTraits
-  cost: 0
-  effects:
-    - !type:BackgroundEffect
-      background: USSP
 
