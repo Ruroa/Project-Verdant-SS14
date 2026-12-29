@@ -24,7 +24,7 @@
 
 - type: entity
   abstract: true
-  parent: [SolutionSmall, DrinkCartonBase ]
+  parent: [SolutionNormal, DrinkCartonBase ]
   id: DrinkCartonNormalBase
   components:
   - type: ItemPrice
@@ -43,7 +43,7 @@
 
 - type: entity
   abstract: true
-  parent: [SolutionSmall, DrinkCartonBase ]
+  parent: [SolutionLarge, DrinkCartonBase ]
   id: DrinkCartonBaseLarge
   components:
   - type: Item
@@ -221,7 +221,7 @@
     solution:
       reagents:
       - ReagentId: Milk
-        Quantity: 60
+        Quantity: 120
   - type: Tag # Starlight
     tags:
     - DrinkCarton
@@ -249,7 +249,7 @@
     solution:
       reagents:
       - ReagentId: MilkSoy
-        Quantity: 60
+        Quantity: 120
   - type: Tag # Starlight
     tags:
     - DrinkCarton
@@ -277,7 +277,7 @@
     solution:
       reagents:
       - ReagentId: MilkOat
-        Quantity: 60
+        Quantity: 120
   - type: Tag # Starlight
     tags:
     - DrinkCarton
@@ -296,7 +296,7 @@
     solution:
       reagents:
       - ReagentId: JuiceLime
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-juice-lime
   - type: Sprite
@@ -312,7 +312,7 @@
     solution:
       reagents:
       - ReagentId: JuiceOrange
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-juice-orange
   - type: Sprite
@@ -328,7 +328,7 @@
     solution:
       reagents:
       - ReagentId: Cream
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-cream
   - type: Sprite

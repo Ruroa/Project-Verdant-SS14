@@ -9,7 +9,7 @@
     solution:
       reagents:
       - ReagentId: Vodkizine
-        Quantity: 60
+        Quantity: 90
   - type: Label
     currentLabel: reagent-name-vodkizine
   - type: Sprite

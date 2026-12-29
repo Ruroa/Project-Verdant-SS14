@@ -69,7 +69,7 @@
         Quantity: 240
 
 - type: entity
-  parent: [DrinkBaseMaterialGlass, SolutionSmall, DrinkBase]
+  parent: [DrinkBaseMaterialGlass, DrinkBase]
   id: DrinkJarWhat
   name: jar of something
   description: You can't really tell what this is.

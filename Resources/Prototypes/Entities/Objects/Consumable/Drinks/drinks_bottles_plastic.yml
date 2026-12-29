@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ DrinkBaseMaterialPlastic, SolutionSmall, DrinkBase, DrinkBaseOpenable ]
+  parent: [ DrinkBaseMaterialPlastic, SolutionNormal, DrinkBase, DrinkBaseOpenable ]
   id: DrinkBottlePlasticBaseFull
   suffix: Full
   components:
@@ -35,7 +35,7 @@
 # Empty
 
 - type: entity
-  parent: [DrinkVisualsOpenable, SolutionSmall, DrinkBottlePlasticBaseFull]
+  parent: [DrinkVisualsOpenable, SolutionLarge, DrinkBottlePlasticBaseFull]
   id: CustomDrinkJug
   name: beverage jug
   description: A jug for storing custom made drinks.
@@ -75,7 +75,7 @@
     solution:
       reagents:
       - ReagentId: Cola
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-cola
   - type: Sprite
@@ -91,7 +91,7 @@
     solution:
       reagents:
       - ReagentId: SpaceMountainWind
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-space-mountain-wind
   - type: Sprite
@@ -107,7 +107,7 @@
     solution:
       reagents:
       - ReagentId: SpaceUp
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-space-up
   - type: Sprite
@@ -123,7 +123,7 @@
     solution:
       reagents:
       - ReagentId: SodaWater
-        Quantity: 60
+        Quantity: 120
   - type: Sprite
     sprite: Objects/Consumable/Drinks/sodawater-bottle.rsi
   - type: Label
@@ -139,7 +139,7 @@
     solution:
       reagents:
       - ReagentId: TonicWater
-        Quantity: 60
+        Quantity: 120
   - type: Sprite
     sprite: Objects/Consumable/Drinks/tonic-bottle.rsi
   - type: Label
@@ -158,7 +158,7 @@
     solution:
       reagents:
       - ReagentId: Sugar
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-sugar
   # TODO new sprite
@@ -173,7 +173,7 @@
     solution:
       reagents:
       - ReagentId: LemonLime
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-lemon-lime
   # TODO new sprite
@@ -188,7 +188,7 @@
     solution:
       reagents:
       - ReagentId: Mead
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-mead
   # TODO new sprite
@@ -203,7 +203,7 @@
     solution:
       reagents:
       - ReagentId: Ice
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-ice
   # TODO new sprite
@@ -218,7 +218,7 @@
     solution:
       reagents:
       - ReagentId: CoconutWater
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-coconut-water
   # TODO new sprite
@@ -233,7 +233,7 @@
     solution:
       reagents:
       - ReagentId: Coffee
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-coffee
   # TODO new sprite
@@ -248,7 +248,7 @@
     solution:
       reagents:
       - ReagentId: Tea
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-tea
   # TODO new sprite
@@ -263,7 +263,7 @@
     solution:
       reagents:
       - ReagentId: GreenTea
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-green-tea
   # TODO new sprite
@@ -278,7 +278,7 @@
     solution:
       reagents:
       - ReagentId: IcedTea
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-iced-tea
   # TODO new sprite
@@ -293,7 +293,7 @@
     solution:
       reagents:
       - ReagentId: DrGibb
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-dr-gibb
   # TODO new sprite
@@ -308,7 +308,7 @@
     solution:
       reagents:
       - ReagentId: RootBeer
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-root-beer
   # TODO new sprite
@@ -323,7 +323,7 @@
     solution:
       reagents:
       - ReagentId: JuiceWatermelon
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-juice-watermelon
   # TODO new sprite
@@ -338,7 +338,7 @@
     solution:
       reagents:
       - ReagentId: EnergyDrink
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-energy-drink
   # TODO new sprite

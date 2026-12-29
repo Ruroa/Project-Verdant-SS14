@@ -2,7 +2,7 @@
 
 - type: entity
   abstract: true
-  parent: [ DrinkBaseMaterialGlass, SolutionSmall, DrinkBase, DrinkBaseOpenable, DrinkBaseEmptyTrash ]
+  parent: [ DrinkBaseMaterialGlass, SolutionNormal, DrinkBase, DrinkBaseOpenable, DrinkBaseEmptyTrash ]
   id: DrinkBottleGlassBase
   components:
   - type: Openable
@@ -78,7 +78,7 @@
 
 - type: entity
   abstract: true
-  parent: [ SolutionSmall, DrinkBottleGlassBase ]
+  parent: [ SolutionLarge, DrinkBottleGlassBase ]
   id: DrinkBottleGlassLargeBaseFull
   suffix: Full
   components:
@@ -109,7 +109,7 @@
     solution:
       reagents:
       - ReagentId: Absinthe
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -138,7 +138,7 @@
     solution:
       reagents:
       - ReagentId: BlueCuracao
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsOpenable, DrinkBottleGlassBaseFull]
@@ -150,7 +150,7 @@
     solution:
       reagents:
       - ReagentId: Nothing
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-nothing
   - type: Sprite
@@ -166,7 +166,7 @@
     solution:
       reagents:
       - ReagentId: Champagne
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-champagne
   - type: Sprite
@@ -196,7 +196,7 @@
     solution:
       reagents:
       - ReagentId: Cognac
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBaseFull]
@@ -208,7 +208,7 @@
     solution:
       reagents:
       - ReagentId: Grenadine
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-grenadine
   - type: Sprite
@@ -241,7 +241,7 @@
     solution:
       reagents:
       - ReagentId: Gin
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -263,7 +263,7 @@
     solution:
       reagents:
       - ReagentId: Gildlager
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [ DrinkVisualsOpenable, DrinkBottleGlassBase ]
@@ -285,7 +285,7 @@
     solution:
       reagents:
       - ReagentId: CoffeeLiqueur
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBaseFull]
@@ -297,7 +297,7 @@
     solution:
       reagents:
       - ReagentId: MelonLiquor
-        Quantity: 60
+        Quantity: 120
   - type: Label
     currentLabel: reagent-name-melon-liquor
   - type: Sprite
@@ -330,7 +330,7 @@
     solution:
       reagents:
       - ReagentId: Patron
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsOpenable, DrinkBottleGlassBase]
@@ -356,7 +356,7 @@
     solution:
       reagents:
       - ReagentId: PoisonWine
-        Quantity: 60
+        Quantity: 120
   - type: Tag
     tags:
     - Wine
@@ -382,7 +382,7 @@
     solution:
       reagents:
       - ReagentId: Rum
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -404,7 +404,7 @@
     solution:
       reagents:
       - ReagentId: Tequila
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -426,7 +426,7 @@
     solution:
       reagents:
       - ReagentId: Vermouth
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -448,7 +448,7 @@
     solution:
       reagents:
       - ReagentId: Vodka
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsAllFilled, DrinkBottleGlassBase]
@@ -470,7 +470,7 @@
     solution:
       reagents:
       - ReagentId: Whiskey
-        Quantity: 60
+        Quantity: 120
 
 - type: entity
   parent: [DrinkVisualsOpenable, DrinkBottleGlassBase]
@@ -497,7 +497,7 @@
     solution:
       reagents:
       - ReagentId: Wine
-        Quantity: 60
+        Quantity: 120
   - type: Tag
     tags:
     - Wine
@@ -526,7 +526,7 @@
     solution:
       reagents:
       - ReagentId: NTCahors
-        Quantity: 60
+        Quantity: 120
   - type: Tag
     tags:
     - Wine
@@ -544,7 +544,7 @@
     solution:
       reagents:
       - ReagentId: Beer
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-beer
   - type: Sprite
@@ -568,7 +568,7 @@
     solution:
       reagents:
       - ReagentId: Ale
-        Quantity: 60
+        Quantity: 240
   - type: Label
     currentLabel: reagent-name-ale
   - type: Sprite

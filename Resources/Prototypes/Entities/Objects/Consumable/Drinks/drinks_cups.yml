@@ -49,7 +49,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 60
+      maxVol: 17
   - type: Sprite
     sprite: Objects/Consumable/Drinks/teacup.rsi
   - type: SolutionContainerVisuals
@@ -76,7 +76,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 60
+      maxVol: 10
   - type: Sprite
     sprite: Objects/Consumable/Drinks/water_cup.rsi
   - type: SolutionContainerVisuals

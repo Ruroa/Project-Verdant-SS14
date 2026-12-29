@@ -27,4 +27,4 @@
   components:
   - type: Solution
     solution:
-      maxVol: 60
+      maxVol: 60 # MRE bottles were always at the small beaker standard
