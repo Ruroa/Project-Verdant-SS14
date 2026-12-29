@@ -28,7 +28,7 @@ public sealed class ZpmVerticalBar : Range
 
     public bool Segmented { get; set; }
     public bool Disabled { get; set; }
-    public float Step { get; set; } = 5f;
+    public new float Step { get; set; } = 5f;
     public Color FillColor { get; set; } = Color.Orange;
     public Color TrackColor { get; set; } = Color.FromHex("#17191F");
     public Color MarkerColor { get; set; } = Color.White;

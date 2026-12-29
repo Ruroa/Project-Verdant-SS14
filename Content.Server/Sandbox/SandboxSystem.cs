@@ -23,7 +23,6 @@ namespace Content.Server.Sandbox
     public sealed partial class SandboxSystem : SharedSandboxSystem
     {
         [Dependency] private IPlayerManager _playerManager = default!;
-        [Dependency] private IPlacementManager _placementManager = default!;
         [Dependency] private IConGroupController _conGroupController = default!;
         [Dependency] private IServerConsoleHost _host = default!;
         [Dependency] private SharedAccessSystem _access = default!;
@@ -58,23 +57,20 @@ namespace Content.Server.Sandbox
 
             _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
 
-            _placementManager.AllowPlacementFunc = placement =>
-            {
-                // Starlight start - attach tiles placed in space to adjacent grids
-                if (!CanPlace(placement))
-                    return false;
-
-                TryRedirectToAdjacentGrid(placement);
-                return true;
-                // Starlight end
-            };
+            SubscribeLocalEvent<Robust.Shared.Placement.PlacementRequestAttemptEvent>(OnPlacementRequest);
+            SubscribeLocalEvent<Robust.Server.Placement.PlacementTilesRequestEvent>(TryRedirectToAdjacentGrid);
         }
 
         public override void Shutdown()
         {
             base.Shutdown();
-            _placementManager.AllowPlacementFunc = null;
             _playerManager.PlayerStatusChanged -= OnPlayerStatusChanged;
+        }
+
+        private void OnPlacementRequest(ref Robust.Shared.Placement.PlacementRequestAttemptEvent ev)
+        {
+            if (!IsSandboxEnabled && !_conGroupController.CanAdminPlace(ev.Session))
+                ev.Cancelled = true;
         }
 
         private void GameTickerOnOnRunLevelChanged(GameRunLevelChangedEvent obj)

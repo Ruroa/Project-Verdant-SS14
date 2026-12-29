@@ -13,7 +13,7 @@ public sealed partial class PlanetaryGridTargetSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private IPlacementManager _placement = default!;
+    [Dependency] private PlacementSystem _placement = default!;
 
     public bool IgnoreMapRootGrid { get; set; }
     public event Action<bool>? IgnoreMapRootGridChanged;

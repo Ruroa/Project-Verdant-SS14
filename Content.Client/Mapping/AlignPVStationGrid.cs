@@ -14,7 +14,7 @@ public sealed partial class AlignPVStationGrid : PlacementMode
     private readonly SharedTransformSystem _transform;
     private bool _upperGridSelected;
 
-    public AlignPVStationGrid(PlacementManager manager) : base(manager)
+    public AlignPVStationGrid(PlacementSystem manager) : base(manager)
     {
         IoCManager.InjectDependencies(this);
         _targeting = _entities.System<PlanetaryGridTargetSystem>();
