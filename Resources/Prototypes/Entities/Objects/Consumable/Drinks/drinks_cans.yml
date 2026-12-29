@@ -6,7 +6,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 40 # Cans are about 330ml which translates to about 40u
+      maxVol: 60
   - type: SolutionManager
     solutions:
     - SolutionCanComposite

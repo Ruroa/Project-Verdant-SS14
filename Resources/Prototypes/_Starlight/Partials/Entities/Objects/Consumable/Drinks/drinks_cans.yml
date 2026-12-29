@@ -3,7 +3,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 30 # Cans can hold exactly one drink's worth like every other drink container.
+      maxVol: 60
 
 ## Filled
 - type: !PartialOnly entity

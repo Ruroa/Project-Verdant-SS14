@@ -1,7 +1,7 @@
 # A cup is a small container used to hold liquids for drinking.[1]
 - type: entity
   abstract: true
-  parent: [SolutionTiny, DrinkBase]
+  parent: [SolutionSmall, DrinkBase]
   id: DrinkBaseCup
   components:
   - type: Item
@@ -49,7 +49,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 17
+      maxVol: 60
   - type: Sprite
     sprite: Objects/Consumable/Drinks/teacup.rsi
   - type: SolutionContainerVisuals
@@ -76,7 +76,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 10
+      maxVol: 60
   - type: Sprite
     sprite: Objects/Consumable/Drinks/water_cup.rsi
   - type: SolutionContainerVisuals

@@ -13,18 +13,18 @@
   components:
   - type: Solution
     solution:
-      maxVol: 30 # Return half liter flasks
+      maxVol: 60
 
 - type: !PartialOnly entity
   id: DrinkFlaskOld
   components:
   - type: Solution
     solution:
-      maxVol: 30 # Return half liter flasks
+      maxVol: 60
 
 - type: !PartialOnly entity
   id: DrinkMREFlask
   components:
   - type: Solution
     solution:
-      maxVol: 60 # MRE bottles were always at the small beaker standard
+      maxVol: 60

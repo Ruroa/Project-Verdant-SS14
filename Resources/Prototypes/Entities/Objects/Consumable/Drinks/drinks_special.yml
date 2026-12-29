@@ -6,7 +6,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 5 # Shot glass translates to about 5.3u so we round down because Nanotrasen is cheap.
+      maxVol: 60
   - type: Item
     size: Tiny
   - type: Sprite
@@ -18,7 +18,7 @@
     solution: drink
 
 - type: entity
-  parent: [DrinkBaseMaterialMetal, SolutionLarge, DrinkBase]
+  parent: [DrinkBaseMaterialMetal, SolutionSmall, DrinkBase]
   id: DrinkIceBucket
   name: ice bucket
   description: A special bucket of refreshy ice. Prohibited use for challenge with the same name!
@@ -29,7 +29,7 @@
     solution:
       reagents:
       - ReagentId: Ice
-        Quantity: 240
+        Quantity: 60
   - type: Sprite
     sprite: Objects/Consumable/Drinks/icebucket.rsi
     state: icon
@@ -38,7 +38,7 @@
       Steel: 75
 
 - type: entity
-  parent: [DrinkBaseMaterialPorcelain, SolutionNormal, DrinkBase]
+  parent: [DrinkBaseMaterialPorcelain, SolutionSmall, DrinkBase]
   id: DrinkTeapot
   name: teapot  # short and stout
   description: An elegant teapot. It simply oozes class.
@@ -49,7 +49,7 @@
     solution:
       reagents:
       - ReagentId: Tea
-        Quantity: 120
+        Quantity: 60
   - type: Sprite
     sprite: Objects/Consumable/Drinks/teapot.rsi
   - type: FitsInDispenser
@@ -115,7 +115,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 90 # Shakers are often about 700ml give or take and I like weird sizes so.
+      maxVol: 60
   - type: FitsInDispenser
     solution: drink
   - type: ExaminableSolution
@@ -161,7 +161,7 @@
     size: Tiny
   - type: Solution
     solution:
-      maxVol: 10 # Two shot glasses in size
+      maxVol: 60
   - type: SolutionTransfer
     canChangeTransferAmount: true
     minTransferAmount: 1
@@ -179,7 +179,7 @@
       Steel: 20
 
 - type: entity
-  parent: [DrinkBaseMaterialStrongMetal, SolutionNormal, DrinkBase, DrinkVisualsFill]
+  parent: [DrinkBaseMaterialStrongMetal, SolutionSmall, DrinkBase, DrinkVisualsFill]
   id: Pitcher
   name: metal pitcher
   description: A stainless steel insulated pitcher. Everyone's best friend in the morning.
@@ -198,7 +198,7 @@
 
 - type: entity
   abstract: true
-  parent: [DrinkBaseMaterialGlass, DrinkBase]
+  parent: [DrinkBaseMaterialGlass, SolutionSmall, DrinkBase]
   id: DrinkShakeBase
   description: ''
   components:

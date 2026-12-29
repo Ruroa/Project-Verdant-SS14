@@ -26,7 +26,7 @@
   components:
   - type: Solution
     solution:
-      maxVol: 30 # Return half liter bottles
+      maxVol: 60
 
 - type: !PartialOnly entity
   id: DrinkWaterBottleFull

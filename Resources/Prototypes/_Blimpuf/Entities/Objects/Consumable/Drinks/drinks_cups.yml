@@ -8,7 +8,7 @@
   - type: Solution
     id: drink
     solution:
-      maxVol: 20
+      maxVol: 60
       reagents:
       - ReagentId: Pax
         Quantity: 10
