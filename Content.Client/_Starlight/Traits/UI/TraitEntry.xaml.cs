@@ -39,12 +39,18 @@ public sealed partial class TraitEntry : PanelContainer
         // Enable mouse events so tooltips work
         MouseFilter = MouseFilterMode.Pass;
 
-        var cost = trait.Cost > 0 ? $"+{trait.Cost}" : trait.Cost.ToString();
+        var cost = FormatPointChange(trait.Cost);
         TraitCheckbox.Text = $"[{cost}] {Loc.GetString(trait.Name)}";
         TraitCheckbox.ToolTip = Loc.GetString(trait.Description);
 
         TraitCheckbox.OnToggled += OnCheckboxToggled;
     }
+
+    /// <summary>
+    /// Displays the change to available points when this trait is selected.
+    /// </summary>
+    public static string FormatPointChange(int cost)
+        => cost > 0 ? $"-{cost}" : cost < 0 ? $"+{-(long) cost}" : "0";
 
     /// <summary>
     /// Updates whether conditions are met based on current job/species.

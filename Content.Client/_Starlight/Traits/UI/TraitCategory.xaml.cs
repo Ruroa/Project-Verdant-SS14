@@ -77,7 +77,7 @@ public sealed partial class TraitCategory : BoxContainer
                 _groups[group] = variants;
                 var button = new Button
                 {
-                    Text = $"[{trait.Cost}] {Loc.GetString(group)} ›",
+                    Text = $"[{TraitEntry.FormatPointChange(trait.Cost)}] {Loc.GetString(group)} ›",
                     ToggleMode = true,
                     HorizontalExpand = true,
                 };
@@ -114,7 +114,7 @@ public sealed partial class TraitCategory : BoxContainer
         foreach (var (group, variants) in _groups)
         {
             var hasSelection = variants.Any(t => _traitEntries[t.ID].IsSelected);
-            var cost = variants[0].Cost;
+            var cost = TraitEntry.FormatPointChange(variants[0].Cost);
             _groupButtons[group].Text = $"[{cost}] {Loc.GetString(group)} {(hasSelection ? "•" : "›")}";
             foreach (var trait in variants)
             {
