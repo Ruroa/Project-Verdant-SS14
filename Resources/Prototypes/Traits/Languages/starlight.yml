@@ -153,10 +153,6 @@
       traits:
         - Iterator
       inverted: true
-    - !type:TraitsRequirement
-      traits:
-        - CaveElf
-      inverted: true
 
 # Species Languages // Should cost: 2
 
@@ -250,10 +246,6 @@
     - !type:TraitsRequirement
       traits:
         - Iterator
-      inverted: true
-    - !type:TraitsRequirement
-      traits:
-        - HighElf
       inverted: true
 
 - type: trait
@@ -434,10 +426,6 @@
       species:
         - Diona
         - NeoDiona
-      inverted: true
-    - !type:TraitsRequirement
-      traits:
-        - WoodElf
       inverted: true
     - !type:TraitsRequirement
       traits:
