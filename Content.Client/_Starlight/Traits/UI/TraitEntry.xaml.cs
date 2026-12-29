@@ -25,6 +25,7 @@ public sealed partial class TraitEntry : PanelContainer
 
     private readonly TraitPrototype _trait;
     private bool _isUpdating;
+    private bool _groupLocked;
     private FormattedMessage _requirements = new();
 
     public TraitEntry(TraitPrototype trait)
@@ -38,19 +39,9 @@ public sealed partial class TraitEntry : PanelContainer
         // Enable mouse events so tooltips work
         MouseFilter = MouseFilterMode.Pass;
 
-        TraitNameLabel.Text = Loc.GetString(trait.Name);
-        TraitDescriptionLabel.SetMessage(Loc.GetString(trait.Description));
-
-        // Format cost display
-        var costPrefix = trait.Cost > 0 ? "+" : "";
-        TraitCostLabel.Text = $"{costPrefix}{trait.Cost}";
-        // Theme colors: spending points reads as negative, gaining them as positive.
-        if (trait.Cost > 0)
-            TraitCostLabel.AddStyleClass(StyleClass.Negative);
-        else if (trait.Cost < 0)
-            TraitCostLabel.AddStyleClass(StyleClass.Positive);
-        else
-            TraitCostLabel.AddStyleClass(StyleClass.LabelSubText);
+        var cost = trait.Cost > 0 ? $"+{trait.Cost}" : trait.Cost.ToString();
+        TraitCheckbox.Text = $"[{cost}] {Loc.GetString(trait.Name)}";
+        TraitCheckbox.ToolTip = Loc.GetString(trait.Description);
 
         TraitCheckbox.OnToggled += OnCheckboxToggled;
     }
@@ -77,8 +68,7 @@ public sealed partial class TraitEntry : PanelContainer
         if (!MeetsConditions)
         {
             // Hide checkbox, show lock icon
-            TraitCheckbox.Visible = false;
-            LockIcon.Visible = true;
+            TraitCheckbox.Disabled = true;
 
             // Deselect if conditions no longer met
             if (TraitCheckbox.Pressed)
@@ -101,12 +91,19 @@ public sealed partial class TraitEntry : PanelContainer
         else
         {
             // Show checkbox, hide lock icon
-            TraitCheckbox.Visible = true;
-            LockIcon.Visible = false;
+            TraitCheckbox.Disabled = _groupLocked;
 
             // Remove disabled styling - stylesheet restores normal colors
             RemoveStyleClass("TraitsEntryDisabled");
         }
+    }
+
+    public void SetGroupLocked(bool locked)
+    {
+        _groupLocked = locked;
+        TraitCheckbox.Disabled = locked || !MeetsConditions;
+        if (MeetsConditions)
+            TraitPanel.TooltipSupplier = null;
     }
 
     private void OnCheckboxToggled(BaseButton.ButtonToggledEventArgs args)
@@ -137,9 +134,6 @@ public sealed partial class TraitEntry : PanelContainer
 
     private void UpdateSelectedStyle()
     {
-        if (TraitCheckbox.Pressed)
-            AddStyleClass("TraitsEntrySelected");
-        else
-            RemoveStyleClass("TraitsEntrySelected");
+        // The toggle button displays its own selected state.
     }
 }

@@ -42,9 +42,12 @@
 
     <!-- Traits Container -->
     <PanelContainer Name="ContentPanel" StyleClasses="TraitsCategoryContent">
-        <BoxContainer Name="TraitsContainer"
-                      Orientation="Vertical"
-                      HorizontalExpand="True"
-                      Margin="8 8"/>
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="8" Margin="8">
+            <BoxContainer Name="TraitsContainer" Orientation="Vertical" MinWidth="190"/>
+            <BoxContainer Name="GroupPanel" Orientation="Vertical" Visible="False" SeparationOverride="4">
+                <Label Name="GroupTitle" StyleClasses="LabelKeyText"/>
+                <BoxContainer Name="GroupOptions" Orientation="Vertical"/>
+            </BoxContainer>
+        </BoxContainer>
     </PanelContainer>
 </BoxContainer>

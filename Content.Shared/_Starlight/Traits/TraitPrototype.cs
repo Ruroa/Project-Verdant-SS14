@@ -34,6 +34,12 @@ public sealed partial class TraitPrototype : IPrototype
     public ProtoId<TraitCategoryPrototype> Category;
 
     /// <summary>
+    /// Optional localization key for a group of trait variants shown in a submenu.
+    /// </summary>
+    [DataField]
+    public string? Group;
+
+    /// <summary>
     /// How many trait points this trait costs (positive) or grants (negative).
     /// </summary>
     [DataField]

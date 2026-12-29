@@ -18,6 +18,11 @@ public sealed partial class TraitCategory : BoxContainer
     private readonly List<TraitPrototype> _allTraits;
     private readonly Dictionary<ProtoId<TraitPrototype>, TraitEntry> _traitEntries = [];
 
+    private readonly Dictionary<string, Button> _groupButtons = [];
+    private readonly Dictionary<string, List<TraitPrototype>> _groups = [];
+    private readonly Dictionary<ProtoId<TraitPrototype>, bool> _matches = [];
+    private string? _activeGroup;
+
     private bool _isExpanded;
 
     public int SelectedCount;
@@ -47,14 +52,75 @@ public sealed partial class TraitCategory : BoxContainer
     private void PopulateTraits()
     {
         TraitsContainer.RemoveAllChildren();
+        GroupOptions.RemoveAllChildren();
         _traitEntries.Clear();
+        _groupButtons.Clear();
+        _groups.Clear();
+        _matches.Clear();
 
         foreach (var trait in _allTraits)
         {
             var entry = new TraitEntry(trait);
             entry.OnToggled += selected => OnTraitEntryToggled(trait.ID, selected);
             _traitEntries[trait.ID] = entry;
-            TraitsContainer.AddChild(entry);
+            _matches[trait.ID] = true;
+
+            if (trait.Group is not { } group)
+            {
+                TraitsContainer.AddChild(entry);
+                continue;
+            }
+
+            if (!_groups.TryGetValue(group, out var variants))
+            {
+                variants = [];
+                _groups[group] = variants;
+                var button = new Button
+                {
+                    Text = $"[{trait.Cost}] {Loc.GetString(group)} ›",
+                    ToggleMode = true,
+                    HorizontalExpand = true,
+                };
+                button.OnPressed += _ => OpenGroup(_activeGroup == group ? null : group);
+                _groupButtons[group] = button;
+                TraitsContainer.AddChild(button);
+            }
+
+            variants.Add(trait);
+            GroupOptions.AddChild(entry);
+        }
+
+        OpenGroup(null);
+    }
+
+    private void OpenGroup(string? group)
+    {
+        _activeGroup = group;
+        GroupPanel.Visible = group != null;
+        GroupTitle.Text = group == null ? string.Empty : Loc.GetString(group);
+
+        foreach (var (key, button) in _groupButtons)
+            button.Pressed = key == group;
+
+        foreach (var trait in _allTraits)
+        {
+            if (trait.Group != null)
+                _traitEntries[trait.ID].Visible = trait.Group == group && _matches[trait.ID];
+        }
+    }
+
+    private void UpdateGroupLocks()
+    {
+        foreach (var (group, variants) in _groups)
+        {
+            var hasSelection = variants.Any(t => _traitEntries[t.ID].IsSelected);
+            var cost = variants[0].Cost;
+            _groupButtons[group].Text = $"[{cost}] {Loc.GetString(group)} {(hasSelection ? "•" : "›")}";
+            foreach (var trait in variants)
+            {
+                var entry = _traitEntries[trait.ID];
+                entry.SetGroupLocked(hasSelection && !entry.IsSelected);
+            }
         }
     }
 
@@ -83,6 +149,7 @@ public sealed partial class TraitCategory : BoxContainer
 
     public void UpdateStats()
     {
+        UpdateGroupLocks();
         SelectedCount = _traitEntries.Values.Count(e => e.IsSelected);
         PointsSpent = _traitEntries.Values
             .Where(e => e.IsSelected)
@@ -116,7 +183,11 @@ public sealed partial class TraitCategory : BoxContainer
     public void SetTraitSelected(ProtoId<TraitPrototype> traitId, bool selected)
     {
         if (_traitEntries.TryGetValue(traitId, out var entry))
+        {
             entry.SetSelected(selected);
+            if (selected && _allTraits.First(t => t.ID == traitId).Group is { } group)
+                OpenGroup(group);
+        }
     }
 
     public void ClearSelection()
@@ -143,24 +214,35 @@ public sealed partial class TraitCategory : BoxContainer
     public void FilterTraits(string searchText)
     {
         var hasVisibleTraits = false;
-
-        foreach (var (traitId, entry) in _traitEntries)
+        foreach (var trait in _allTraits)
         {
-            var trait = _allTraits.First(t => t.ID == traitId);
             var name = Loc.GetString(trait.Name);
             var description = Loc.GetString(trait.Description);
+            var matches = string.IsNullOrEmpty(searchText) ||
+                          name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                          description.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                          (trait.Group is { } group && Loc.GetString(group).Contains(searchText, StringComparison.OrdinalIgnoreCase));
 
-            var matchesSearch = string.IsNullOrEmpty(searchText) ||
-                                name.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                                description.Contains(searchText, StringComparison.OrdinalIgnoreCase);
-
-            entry.Visible = matchesSearch;
-
-            if (entry.Visible)
-                hasVisibleTraits = true;
+            _matches[trait.ID] = matches;
+            if (trait.Group == null)
+                _traitEntries[trait.ID].Visible = matches;
+            hasVisibleTraits |= matches;
         }
 
-        // Hide entire category if no traits match search
+        foreach (var (group, variants) in _groups)
+            _groupButtons[group].Visible = variants.Any(t => _matches[t.ID]);
+
+        if (_activeGroup != null && !_groupButtons[_activeGroup].Visible)
+            OpenGroup(null);
+
+        if (!string.IsNullOrEmpty(searchText) && _activeGroup == null)
+        {
+            var match = _groups.FirstOrDefault(g => g.Value.Any(t => _matches[t.ID]));
+            if (match.Key != null)
+                OpenGroup(match.Key);
+        }
+
+        OpenGroup(_activeGroup);
         Visible = hasVisibleTraits;
     }
 

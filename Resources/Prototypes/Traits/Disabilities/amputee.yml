@@ -1,0 +1,159 @@
+- type: trait
+  id: PVAmputeeLeftHand
+  name: trait-pv-amputee-lefthand-name
+  description: trait-pv-amputee-lefthand-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Hand
+      symmetry: Left
+
+- type: trait
+  id: PVAmputeeLeftArm
+  name: trait-pv-amputee-leftarm-name
+  description: trait-pv-amputee-leftarm-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Arm
+      symmetry: Left
+
+- type: trait
+  id: PVAmputeeRightHand
+  name: trait-pv-amputee-righthand-name
+  description: trait-pv-amputee-righthand-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Hand
+      symmetry: Right
+
+- type: trait
+  id: PVAmputeeRightArm
+  name: trait-pv-amputee-rightarm-name
+  description: trait-pv-amputee-rightarm-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Arm
+      symmetry: Right
+
+- type: trait
+  id: PVAmputeeLeftFoot
+  name: trait-pv-amputee-leftfoot-name
+  description: trait-pv-amputee-leftfoot-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Foot
+      symmetry: Left
+
+- type: trait
+  id: PVAmputeeLeftLeg
+  name: trait-pv-amputee-leftleg-name
+  description: trait-pv-amputee-leftleg-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeRightFoot
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Leg
+      symmetry: Left
+
+- type: trait
+  id: PVAmputeeRightFoot
+  name: trait-pv-amputee-rightfoot-name
+  description: trait-pv-amputee-rightfoot-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightLeg
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Foot
+      symmetry: Right
+
+- type: trait
+  id: PVAmputeeRightLeg
+  name: trait-pv-amputee-rightleg-name
+  description: trait-pv-amputee-rightleg-desc
+  category: Disabilities
+  group: trait-pv-amputee-name
+  cost: -2
+  conflicts:
+    - PVAmputeeLeftHand
+    - PVAmputeeLeftArm
+    - PVAmputeeRightHand
+    - PVAmputeeRightArm
+    - PVAmputeeLeftFoot
+    - PVAmputeeLeftLeg
+    - PVAmputeeRightFoot
+  effects:
+    - !type:RemoveLimbEffect
+      partType: Leg
+      symmetry: Right

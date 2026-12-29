@@ -1,3 +1,5 @@
+using Content.Server._Starlight.Medical.Limbs;
+using Content.Shared.Humanoid;
 using System.Linq;
 using Content.Shared._FarHorizons.Traits;
 using Content.Shared._Starlight.Traits;
@@ -29,6 +31,7 @@ public sealed partial class TraitSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private LimbSystem _limbs = default!;
     [Dependency] private SharedBodySystem _body = default!;
 
     private int _maxTraitCount;
@@ -223,6 +226,8 @@ public sealed partial class TraitSystem : EntitySystem
                 // Handle SpawnItemAsImplantEffect specially since it needs server-side systems
                 else if (effect is SpawnItemAsImplantEffect spawnImplantEffect)
                     ApplySpawnImplantEffect(player, spawnImplantEffect, transform);
+                else if (effect is RemoveLimbEffect removeLimbEffect)
+                    ApplyRemoveLimbEffect(player, removeLimbEffect, transform);
                 else if (effect is ReplaceOrganEffect replaceOrganEffect)
                     ApplyReplaceOrganEffect(player, replaceOrganEffect, transform);
                 else
@@ -233,6 +238,37 @@ public sealed partial class TraitSystem : EntitySystem
                 Log.Error($"Error applying effect {effect.GetType().Name} for trait {trait.ID}: {e}");
             }
         }
+    }
+
+    private void ApplyRemoveLimbEffect(EntityUid player, RemoveLimbEffect effect, TransformComponent transform)
+    {
+        if (!TryComp<BodyComponent>(player, out var body) ||
+            !TryComp<HumanoidAppearanceComponent>(player, out var appearance))
+        {
+            Log.Warning("Cannot apply amputee trait to a non-humanoid body");
+            return;
+        }
+
+        foreach (var (partId, part) in _body.GetBodyChildrenOfType(player, effect.PartType, body))
+        {
+            if (part.Symmetry != effect.Symmetry)
+                continue;
+
+            if (_limbs.Amputatate((player, transform, appearance, body),
+                    (partId, Transform(partId), MetaData(partId), part)))
+            {
+                // Starting characters should not leave a severed limb at their spawn point.
+                QueueDel(partId);
+            }
+            else
+            {
+                Log.Warning($"Could not remove {effect.Symmetry} {effect.PartType} from {ToPrettyString(player)}");
+            }
+
+            return;
+        }
+
+        Log.Warning($"No {effect.Symmetry} {effect.PartType} found on {ToPrettyString(player)}");
     }
 
     /// <summary>

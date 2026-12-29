@@ -39,6 +39,14 @@ Prototype files are grouped under `Resources/Prototypes/Traits/` by editor categ
 | Short-sighted | `PoorVision` | 0 | Your eyes are not what they once were, you have difficulty seeing things far away without corrective glasses. You start with a prescription HUD module. Select modular glasses in your loadout, or get a frame from Medical. |
 | Unrevivable | `Unrevivable` | 0 | You are unable to be revived by defibrillators. |
 | Wheelchair User | `WheelchairBound` | 0 | You finding standing uncomfortable, impractical, or impossible. You use a wheelchair to get around instead. |
+| Amputee – Left Hand | `PVAmputeeLeftHand` | -2 | Starts without the left hand. Only one Amputee option can be selected. |
+| Amputee – Left Arm | `PVAmputeeLeftArm` | -2 | Starts without the left arm. Only one Amputee option can be selected. |
+| Amputee – Right Hand | `PVAmputeeRightHand` | -2 | Starts without the right hand. Only one Amputee option can be selected. |
+| Amputee – Right Arm | `PVAmputeeRightArm` | -2 | Starts without the right arm. Only one Amputee option can be selected. |
+| Amputee – Left Foot | `PVAmputeeLeftFoot` | -2 | Starts without the left foot. Only one Amputee option can be selected. |
+| Amputee – Left Leg | `PVAmputeeLeftLeg` | -2 | Starts without the left leg. Only one Amputee option can be selected. |
+| Amputee – Right Foot | `PVAmputeeRightFoot` | -2 | Starts without the right foot. Only one Amputee option can be selected. |
+| Amputee – Right Leg | `PVAmputeeRightLeg` | -2 | Starts without the right leg. Only one Amputee option can be selected. |
 
 ## Physical
 
