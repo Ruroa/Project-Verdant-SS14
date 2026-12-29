@@ -371,6 +371,11 @@ namespace Content.Server.Database
                 profile.Enabled,
                 speciesLoadout // Far Horizons
             );
+            if (profile.CharacterInfo is { } info)
+            {
+                humanoid.BackgroundName = info.BackgroundName;
+                humanoid.BackgroundDescription = info.BackgroundDescription;
+            }
             // Cosmatic Drift Record System: Rehydrate saved CD records into the mutable profile copy
             if (profile.CDProfile?.CharacterRecords != null)
             {
@@ -402,6 +407,8 @@ namespace Content.Server.Database
             profile.SiliconVoice = humanoid.SiliconVoice; // 🌟Starlight🌟
             profile.FlavorText = string.Empty; //Starlight
             profile.CharacterInfo ??= new StarLightModel.CharacterInfo();//Starlight
+            profile.CharacterInfo.BackgroundName = humanoid.BackgroundName;
+            profile.CharacterInfo.BackgroundDescription = humanoid.BackgroundDescription;
             profile.CharacterInfo.PhysicalDesc = humanoid.PhysicalDescription;//Starlight
             profile.CharacterInfo.PersonalityDesc = humanoid.PersonalityDescription;//Starlight
             profile.CharacterInfo.PersonalNotes = humanoid.PersonalNotes;//Starlight

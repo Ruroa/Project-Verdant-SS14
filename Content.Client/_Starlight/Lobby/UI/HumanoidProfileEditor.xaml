@@ -144,6 +144,9 @@
                 <BoxContainer Name="VoicePickerSlot" Orientation="Vertical" VerticalExpand="True" />
             </BoxContainer>
             <!--  Starlight start  -->
+            <BoxContainer Name="BackgroundTab" Orientation="Vertical" Margin="0 4 0 0">
+                <ui1:BackgroundEditor Name="BackgroundEditor" />
+            </BoxContainer>
             <BoxContainer Name="ICInfoTab" Orientation="Vertical" Margin="0 4 0 0" Visible="False">
                 <ui1:CharacterInfoEditor Name="ICInfoEditor" />
             </BoxContainer>

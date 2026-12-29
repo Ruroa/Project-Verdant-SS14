@@ -82,6 +82,12 @@ public sealed class StarLightModel : DataModelBase
 
         public virtual Profile Profile { get; set; } = null!;
 
+        [MaxLength(100)]
+        public string BackgroundName { get; set; } = string.Empty;
+
+        [MaxLength(4096)]
+        public string BackgroundDescription { get; set; } = string.Empty;
+
         [MaxLength(4096)]
         public string PhysicalDesc { get; set; } = string.Empty;
 

@@ -26,6 +26,7 @@ public sealed partial class HumanoidProfileEditor
         TabContainer.SetTabTitle(Traits, Loc.GetString("humanoid-profile-editor-traits-tab"));
         TabContainer.SetTabTitle(BodyTab, Loc.GetString("humanoid-profile-editor-body-tab"));
         TabContainer.SetTabTitle(VoiceTab, Loc.GetString("humanoid-profile-editor-voice-tab"));
+        TabContainer.SetTabTitle(BackgroundTab, Loc.GetString("humanoid-profile-editor-background-tab"));
         TabContainer.SetTabTitle(ICInfoTab, Loc.GetString("humanoid-profile-editor-ic-info-tab"));
         TabContainer.SetTabTitle(OOCInfoTab, Loc.GetString("humanoid-profile-editor-ooc-info-tab"));
     }
@@ -48,6 +49,21 @@ public sealed partial class HumanoidProfileEditor
 
     private void SetupInfoEditors()
     {
+        BackgroundEditor.NameInput.OnTextChanged += args =>
+        {
+            if (Profile is null)
+                return;
+            Profile = Profile.WithBackgroundName(args.Text.Trim());
+            IsDirty = true;
+        };
+        BackgroundEditor.DescriptionInput.OnTextChanged += args =>
+        {
+            if (Profile is null)
+                return;
+            Profile = Profile.WithBackgroundDescription(Rope.Collapse(args.TextRope).Trim());
+            IsDirty = true;
+        };
+
         ICInfoEditor.PhysicalDescInput.OnTextChanged += OnPhysicalDescChanged;
         ICInfoEditor.PersonalityDescInput.OnTextChanged += OnPersonalityDescChanged;
         ICInfoEditor.ExploitableInput.OnTextChanged += OnExploitablesChanged;
@@ -79,6 +95,8 @@ public sealed partial class HumanoidProfileEditor
 
     private void UpdateCharacterInfoEditorText()
     {
+        BackgroundEditor.NameInput.Text = Profile?.BackgroundName ?? string.Empty;
+        BackgroundEditor.DescriptionInput.TextRope = new Rope.Leaf(Profile?.BackgroundDescription ?? string.Empty);
         ICInfoEditor.PhysicalDescInput.TextRope = new Rope.Leaf(Profile?.PhysicalDescription ?? "");
         ICInfoEditor.PersonalityDescInput.TextRope = new Rope.Leaf(Profile?.PersonalityDescription ?? "");
         ICInfoEditor.ExploitableInput.TextRope = new Rope.Leaf(Profile?.ExploitableInfo ?? "");

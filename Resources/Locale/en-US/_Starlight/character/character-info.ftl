@@ -25,3 +25,8 @@ character-info-alignment-crew = Crew Aligned
 character-info-alignment-free-agent = Free Agent
 character-info-faction-tsf = Trans-Solar Federation
 character-info-alignment-format = [font size=12][color={$color}]{$alignment}[/color][/font]
+
+character-background-header = Character Background
+character-background-hint = Optional roleplay information. Has no gameplay effects.
+character-background-name = Background name
+character-background-description = Background description

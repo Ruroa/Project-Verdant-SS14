@@ -14,6 +14,18 @@ public sealed partial class HumanoidCharacterProfile
 
     [DataField] public string PersonalityDescription { get; set; } = string.Empty;
 
+    public const int BackgroundNameLimit = 100;
+    public const int BackgroundDescriptionLimit = 4096;
+
+    [DataField] public string BackgroundName { get; set; } = string.Empty;
+    [DataField] public string BackgroundDescription { get; set; } = string.Empty;
+
+    public HumanoidCharacterProfile WithBackgroundName(string name)
+        => new(this) { BackgroundName = name };
+
+    public HumanoidCharacterProfile WithBackgroundDescription(string description)
+        => new(this) { BackgroundDescription = description };
+
     [DataField] public string PersonalNotes { get; set; } = string.Empty;
 
     [DataField] public string OOCNotes { get; set; } = string.Empty;

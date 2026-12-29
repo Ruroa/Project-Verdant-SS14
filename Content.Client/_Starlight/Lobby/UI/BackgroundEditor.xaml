@@ -1,0 +1,23 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:ui="clr-namespace:Content.Client._Starlight.Lobby.UI"
+              x:Class="Content.Client._Starlight.Lobby.UI.BackgroundEditor"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+    <PanelContainer StyleClasses="TraitsHeaderPanel" Margin="0 0 0 8">
+        <BoxContainer Orientation="Vertical" Margin="12 10" SeparationOverride="2">
+            <Label Text="{Loc 'character-background-header'}" StyleClasses="TraitsTitleLabel" />
+            <Label Text="{Loc 'character-background-hint'}" StyleClasses="TraitsSubtitleLabel" />
+        </BoxContainer>
+    </PanelContainer>
+    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="0 0 4 0">
+            <PanelContainer StyleClasses="TraitsEntryPanel">
+                <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="6">
+                    <Label Text="{Loc 'character-background-name'}" StyleClasses="TraitsEntryNameLabel" />
+                    <LineEdit Name="NameInput" Access="Public" HorizontalExpand="True" />
+                </BoxContainer>
+            </PanelContainer>
+            <ui:NoteField Name="Description" Title="{Loc 'character-background-description'}" />
+        </BoxContainer>
+    </ScrollContainer>
+</BoxContainer>

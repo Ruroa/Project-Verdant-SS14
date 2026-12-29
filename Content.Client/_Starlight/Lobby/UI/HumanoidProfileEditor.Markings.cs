@@ -35,7 +35,7 @@ public sealed partial class HumanoidProfileEditor
 
         TabContainer.OnTabChanged += _ =>
         {
-            PreviewPanel.Visible = !BodyTabVisible;
+            PreviewPanel.Visible = !BodyTabVisible && TabContainer.CurrentTab != BackgroundTab.GetPositionInParent();
             BodyTabVisibilityChanged?.Invoke(BodyTabVisible);
             MoveSizeRows();
             // Clothes come off while editing the body.

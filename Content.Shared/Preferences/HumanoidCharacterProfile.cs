@@ -196,6 +196,8 @@ namespace Content.Shared.Preferences
                 other.Enabled,
                 other.SpeciesLoadout) // Far Horizons
         {
+            BackgroundName = other.BackgroundName;
+            BackgroundDescription = other.BackgroundDescription;
             // Cosmatic Drift Record System-start
             CDCharacterRecords = other.CDCharacterRecords != null
                 ? new PlayerProvidedCharacterRecords(other.CDCharacterRecords)
@@ -531,6 +533,8 @@ namespace Content.Shared.Preferences
             if (!Loadouts.SequenceEqual(other.Loadouts)) return false;
             if (FlavorText != other.FlavorText) return false;
             if (PersonalityDescription != other.PersonalityDescription) return false;
+            if (BackgroundName != other.BackgroundName) return false;
+            if (BackgroundDescription != other.BackgroundDescription) return false;
             if (PersonalNotes != other.PersonalNotes) return false;
             if (OOCNotes != other.OOCNotes) return false;
             if (Secrets != other.Secrets) return false;
@@ -572,6 +576,8 @@ namespace Content.Shared.Preferences
             if (!Loadouts.SequenceEqual(other.Loadouts))  throw new DebugAssertException($"Loadouts doesn't match expected '{Loadouts}' got '{other.Loadouts}'");
             if (FlavorText != other.FlavorText) throw new DebugAssertException($"FlavorText doesn't match expected '{FlavorText}' got '{other.FlavorText}'");
             if (PersonalityDescription != other.PersonalityDescription) throw new DebugAssertException($"PersonalityDescription doesn't match expected '{PersonalityDescription}' got '{other.PersonalityDescription}'");
+            if (BackgroundName != other.BackgroundName) throw new DebugAssertException("Background names differ");
+            if (BackgroundDescription != other.BackgroundDescription) throw new DebugAssertException("Background descriptions differ");
             if (PersonalNotes != other.PersonalNotes) throw new DebugAssertException($"PersonalNotes doesn't match expected '{PersonalNotes}' got '{other.PersonalNotes}'");
             if (OOCNotes != other.OOCNotes) throw new DebugAssertException($"OOCNotes doesn't match expected '{OOCNotes}' got '{other.OOCNotes}'");
             if (Secrets != other.Secrets) throw new DebugAssertException($"Secrets doesn't match expected '{Secrets}' got '{other.Secrets}'");
@@ -734,6 +740,14 @@ namespace Content.Shared.Preferences
                          .Where(prototypeManager.HasIndex)
                          .ToList();
 
+            // Backgrounds are plain roleplay text and have no gameplay effects.
+            BackgroundName = (BackgroundName ?? string.Empty).Trim();
+            BackgroundDescription = (BackgroundDescription ?? string.Empty).Trim();
+            if (BackgroundName.Length > BackgroundNameLimit)
+                BackgroundName = BackgroundName[..BackgroundNameLimit];
+            if (BackgroundDescription.Length > BackgroundDescriptionLimit)
+                BackgroundDescription = BackgroundDescription[..BackgroundDescriptionLimit];
+
             Name = name;
             CustomSpecieName = customspeciename; // Starlight
             FlavorText = flavortext;
@@ -885,6 +899,8 @@ namespace Content.Shared.Preferences
             hashCode.Add(SiliconVoice);
             hashCode.Add(FlavorText);
             hashCode.Add(PersonalityDescription);
+            hashCode.Add(BackgroundName);
+            hashCode.Add(BackgroundDescription);
             hashCode.Add(PersonalNotes);
             hashCode.Add(OOCNotes);
             hashCode.Add(Secrets);
