@@ -1,6 +1,6 @@
 using Content.Server.Administration.Managers;
 using Content.Shared._Starlight.Character.Info;
-using Content.Shared.GameTicking;
+using Content.Shared.Preferences;
 using Content.Shared.Ghost;
 using Robust.Shared.Player;
 
@@ -13,15 +13,15 @@ public sealed partial class SLCharacterInfoSystem : SLSharedCharacterInfoSystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnCharacterSpawned);
         SubscribeNetworkEvent<RequestCharacterBackgroundEvent>(OnBackgroundRequested);
     }
 
-    private void OnCharacterSpawned(PlayerSpawnCompleteEvent ev)
+    public override void ApplyCharacterInfo(EntityUid Mob, HumanoidCharacterProfile Profile)
     {
-        var background = EnsureComp<CharacterBackgroundComponent>(ev.Mob);
-        background.Name = ev.Profile.BackgroundName;
-        background.Description = ev.Profile.BackgroundDescription;
+        base.ApplyCharacterInfo(Mob, Profile);
+        var background = EnsureComp<CharacterBackgroundComponent>(Mob);
+        background.Name = Profile.BackgroundName;
+        background.Description = Profile.BackgroundDescription;
     }
 
     private void OnBackgroundRequested(RequestCharacterBackgroundEvent msg, EntitySessionEventArgs args)

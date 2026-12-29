@@ -54,7 +54,7 @@ public abstract partial class SLSharedCharacterInfoSystem : EntitySystem
         ApplyCharacterInfo(ev.Mob, ev.Profile);
     }
 
-    public void ApplyCharacterInfo(EntityUid Mob, HumanoidCharacterProfile Profile)
+    public virtual void ApplyCharacterInfo(EntityUid Mob, HumanoidCharacterProfile Profile)
     {
         var character = Profile;
         var newMind = _mindSystem.GetMind(Mob);
