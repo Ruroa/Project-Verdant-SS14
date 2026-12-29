@@ -254,7 +254,7 @@
   id: JobIconTSFOfficer
   icon:
     sprite: *starlight-job-icon-rsi
-    state: TSFOfficer
+    state: TSF
   jobName: job-name-tsf-officer
   isCrewJob: false
   tags:
