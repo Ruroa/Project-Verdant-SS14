@@ -39,6 +39,7 @@
   effects:
     - !type:OverrideCompsEffect
       components:
+        - type: PVSawianMetabolism
         - type: Hunger
           baseDecayRate: 0.050
           starvationDamage:
