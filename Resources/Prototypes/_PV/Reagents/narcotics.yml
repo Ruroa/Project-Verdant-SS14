@@ -28,15 +28,17 @@
 
       - !type:PopupMessage
         conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Experiment ]
+        - !type:HasComponentsCondition
+          components:
+          - type: PVSawianMetabolism
         type: Local
         visualType: Medium
         messages:
         - fentanyl-effect-great
         - fentanyl-effect-happy
         - fentanyl-effect-okay
-        probability: 0.15
+        - fentanyl-effect-unstoppable
+        probability: 0.2
 
       # Everyone else receives a conventional sedating narcotic response.
       - !type:MovementSpeedModifier
