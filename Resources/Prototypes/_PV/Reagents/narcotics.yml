@@ -9,16 +9,13 @@
   color: "#00E5FF"
   metabolisms:
     Bloodstream:
+      guidebookText: reagent-fentanyl-effects
       metabolismRate: 0.25
       effects:
       # Sawian metabolism responds with a short, refreshed speed boost.
       - !type:MovementSpeedModifier
         conditions:
         - !type:SawianMetabolismCondition
-        - !type:ReagentCondition
-          reagent: Fentanyl
-          min: 16
-          inverted: true
         walkSpeedModifier: 1.10
         sprintSpeedModifier: 1.10
 
