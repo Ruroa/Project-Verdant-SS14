@@ -17,9 +17,8 @@
         - !type:HasComponentsCondition
           components:
           - type: PVSawianMetabolism
-        walkSpeedModifier: 1.40
-        sprintSpeedModifier: 1.40
-        time: 60
+        walkSpeedModifier: 1.10
+        sprintSpeedModifier: 1.10
 
       # Fentanyl applies the strongest Space Drugs/Space Mirage visual immediately.
       - !type:ModifyStatusEffect
