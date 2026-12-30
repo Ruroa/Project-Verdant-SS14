@@ -307,10 +307,19 @@ namespace Content.Shared.Chemistry.Reagent
         [DataField]
         public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>? Metabolites;
 
+        /// <summary>
+        /// Optional plain-language guidebook summary for this metabolism stage.
+        /// </summary>
+        [DataField]
+        public LocId? GuidebookText;
+
         public string EntityEffectFormat => "guidebook-reagent-effect-description";
 
         public ReagentEffectsGuideEntry MakeGuideEntry(IPrototypeManager prototype, IEntitySystemManager entSys, ILocalizationManager loc, ReagentPrototype proto)
         {
+            if (GuidebookText is { } text)
+                return new ReagentEffectsGuideEntry(MetabolismRate, [loc.GetString(text)], Metabolites);
+
             return new ReagentEffectsGuideEntry(MetabolismRate, proto.GuidebookReagentEffectsDescription(prototype, entSys, loc, Effects, MetabolismRate).ToArray(), Metabolites); // Starlught
         }
     }
