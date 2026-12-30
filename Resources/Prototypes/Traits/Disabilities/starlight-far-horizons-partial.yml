@@ -1,4 +1,4 @@
-- type: !PartialOnly trait
+- type: !PartialOnly:0 trait
   id: WheelchairBound
   blacklist:
     components:
