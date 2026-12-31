@@ -48,37 +48,6 @@
         - [Command]
   cooldownSecs: 3600
 
-# ── ERT CBURN ──────────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtCBURN
-  name: secure-terminal-ert-cburn-name
-  description: secure-terminal-ert-cburn-desc
-  announcement: secure-terminal-ert-cburn-announcement
-  announcementColor: Violet
-  activationDelaySecs: 600 # Plus travel delay of 5 minutes
-  requiresWarNotDeclared: true
-  requireReason: true
-  salaryModifiers:
-    - source: Everyone
-      change: -0.1
-  actionType: GameRule
-  gameruleId: ERTCBURNSpawn
-  oneTimeUse: true
-  requiresAlertLevel: violet
-  sortOrder: 90
-  authSchemes:
-    - id: SecurityLeadership
-      name: secure-terminal-security-leadership-name
-      groups:
-        - [Captain, HeadOfSecurity, Ntrep]
-        - [Captain, HeadOfSecurity, Ntrep]
-  rescindSchemes:
-    - id: SecurityLeadership
-      name: secure-terminal-security-leadership-name
-      groups:
-        - [Captain, HeadOfSecurity, Ntrep]
-  cooldownSecs: 3600
-
 #region Alert Levels
 
 # ── Code GAMMA ────────────────────────────────────────────────────────────────
