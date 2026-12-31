@@ -24,6 +24,7 @@ namespace Content.Shared.Communications
         public readonly TimeSpan? ShuttleCountdownEnd;
         public readonly TimeSpan? CallRecallCooldownEnd;
         public readonly bool ShuttleCallsAllowed;
+        public readonly bool CanEmergencyRequests;
         public readonly TimeSpan? LastCountdownStart;
 
         public CommunicationsConsoleInterfaceState(
@@ -38,10 +39,12 @@ namespace Content.Shared.Communications
             TimeSpan? callRecallCooldownEnd = null,
             TimeSpan? shuttleCountdownEnd = null,
             bool shuttleCallsAllowed = true,
-            TimeSpan? lastCountdownStart = null
+            TimeSpan? lastCountdownStart = null,
+            bool canEmergencyRequests = false
         )
         // Starlight edit End
         {
+            CanEmergencyRequests = canEmergencyRequests;
             CanAnnounce = canAnnounce;
             CanCall = canCall;
             ExpectedCountdownEnd = expectedCountdownEnd;
@@ -99,6 +102,11 @@ namespace Content.Shared.Communications
 
     [Serializable, NetSerializable]
     public sealed class CommunicationsConsoleRecallEmergencyShuttleMessage : BoundUserInterfaceMessage
+    {
+    }
+
+    [Serializable, NetSerializable]
+    public sealed class CommunicationsConsoleEmergencyRequestsMessage : BoundUserInterfaceMessage
     {
     }
 

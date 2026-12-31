@@ -31,7 +31,8 @@ public sealed partial class PodConsoleSystem : SharedPodConsoleSystem
             if (podConsole.LaunchTime == null || podConsole.LaunchTime > _timing.CurTime) continue;
             var grid = Transform(ent).ParentUid;
             if (!TryComp(grid, out ShuttleComponent? shuttle)) continue;
-            _emergencyShuttleSystem.LaunchEscapePod(grid, shuttle, 10f);
+            if (!_emergencyShuttleSystem.LaunchEscapePod(grid, shuttle, 10f))
+                continue;
             RemComp<PodConsoleComponent>(ent);
             RemComp<EscapePodComponent>(grid); // Avoid it getting launched again at evac
         }

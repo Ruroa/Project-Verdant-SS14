@@ -29,6 +29,7 @@ namespace Content.Client.Communications.UI
             _menu.OnBroadcast += BroadcastButtonPressed;
             _menu.OnAlertLevel += AlertLevelSelected;
             _menu.OnEmergencyLevel += EmergencyShuttleButtonPressed;
+            _menu.OnEmergencyRequests += () => SendMessage(new CommunicationsConsoleEmergencyRequestsMessage());
         }
 
         public void AlertLevelSelected(string level)
@@ -79,6 +80,7 @@ namespace Content.Client.Communications.UI
 
             if (_menu != null)
             {
+                _menu.EmergencyRequestsButton.Visible = commsState.CanEmergencyRequests;
                 _menu.CanAnnounce = commsState.CanAnnounce;
                 _menu.CanBroadcast = commsState.CanBroadcast;
                 _menu.CanCall = commsState.CanCall;

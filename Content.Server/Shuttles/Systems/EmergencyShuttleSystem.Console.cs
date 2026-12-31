@@ -197,59 +197,11 @@ public sealed partial class EmergencyShuttleSystem
         int timeDelay = 0; //starlight, used to stagger arrival times
         while (podLaunchQuery.MoveNext(out var uid, out var pod, out var shuttle))
         {
-            // Starlight edit Start: Commented out for evacuation pod planet landing
-            // var stationUid = _station.GetOwningStation(uid);
-
-            // if (!TryComp<StationCentcommComponent>(stationUid, out var centcomm) ||
-            //     Deleted(centcomm.Entity) ||
-            //     pod.LaunchTime == null ||
-            // Starlight edit End: Commented out for evacuation pod planet landing
-            if (pod.LaunchTime == null || // Starlght Edit: added ``if`` for evacuation pod planet landing
-                pod.LaunchTime > _timing.CurTime)
-            {
+            if (pod.LaunchTime == null || pod.LaunchTime > _timing.CurTime)
                 continue;
-            }
-            // Starlight edit Start: Commented out for evacuation pod planet landing
-            // // Don't dock them. If you do end up doing this then stagger launch.
-            // _shuttle.FTLToDock(uid, shuttle, centcomm.Entity.Value, hyperspaceTime: TransitTime + 1 + timeDelay++); //starlight edit, add seconds onto the transit time to ENSURE the emergency shuttle tries to find a dock first
-            // Starlight edit End: Commented out for evacuation pod planet landing
 
-            // Starlight Start: Evacuation pod planet landing
-            // if (_evacuationPlanetMap == null || _evacuationLandingZone == null)
-            //     SetupEvacuationPlanet();
-            //
-            // if (_evacuationPlanetMap == null || _evacuationLandingZone is not { } evacuationLandingZone)
-            // {
-            //     Log.Error($"Evacuation pod {ToPrettyString(uid)} failed to setup evacuation planet destination.");
-            //     continue;
-            // }
-            //
-            // var angle = _random.NextAngle();
-            // var distance = _random.NextFloat(0, PodSpreadRadius);
-            // var offset = angle.ToVec() * distance;
-            // var landingCoords = evacuationLandingZone.Offset(offset);
-            //
-            // var rotations = new[]
-            // {
-            //     Angle.Zero,
-            //     Angle.FromDegrees(90),
-            //     Angle.FromDegrees(180),
-            //     Angle.FromDegrees(270)
-            // };
-            // var podRotation = _random.Pick(rotations);
-            //
-            // _shuttle.FTLToCoordinates(
-            //     uid,
-            //     shuttle,
-            //     landingCoords,
-            //     podRotation,
-            //     startupTime: 0f,
-            //     hyperspaceTime: TransitTime + 1 + timeDelay++);
-
-            // RemCompDeferred<EscapePodComponent>(uid);
-            LaunchEscapePod(uid, shuttle, TransitTime + 1 + timeDelay); //Starlight edit: Had to move this to an outside function
+            LaunchEscapePod(uid, shuttle, TransitTime + 1 + timeDelay);
             timeDelay++;
-            // Starlight End: Evacuation pod planet landing
         }
 
         // Departed
@@ -289,72 +241,46 @@ public sealed partial class EmergencyShuttleSystem
 
     #region Starlight
 
-    public void LaunchEscapePod(EntityUid uid, ShuttleComponent shuttle, float traveltime)
+    public bool LaunchEscapePod(EntityUid uid, ShuttleComponent shuttle, float traveltime)
     {
-        // Starlight edit Start: Commented out for evacuation pod planet landing
-        // var stationUid = _station.GetOwningStation(uid);
-
-        // if (!TryComp<StationCentcommComponent>(stationUid, out var centcomm) ||
-        //     Deleted(centcomm.Entity) ||
-        //     pod.LaunchTime == null ||
-        // Starlight edit End: Commented out for evacuation pod planet landing
-
-        // Starlight edit Start: Commented out for evacuation pod planet landing
-        // // Don't dock them. If you do end up doing this then stagger launch.
-        // _shuttle.FTLToDock(uid, shuttle, centcomm.Entity.Value, hyperspaceTime: TransitTime + 1 + timeDelay++); //starlight edit, add seconds onto the transit time to ENSURE the emergency shuttle tries to find a dock first
-        // Starlight edit End: Commented out for evacuation pod planet landing
-
-        // Starlight Start: Evacuation pod planet landing
-        EnsureEvacuationPlanet(); // Starlight
-
-        if (_evacuationPlanetMap == null || _evacuationLandingZone is not { } evacuationLandingZone)
+        // Pods may be on separate grids without a station membership. Prefer their
+        // owning station, and use the shared VSC destination when there is one.
+        EntityUid? destination = null;
+        var station = _station.GetOwningStation(uid);
+        if (station is { } stationUid &&
+            TryComp<StationCentcommComponent>(stationUid, out var centcomm) &&
+            centcomm.Entity is { } stationDestination && Exists(stationDestination))
         {
-            Log.Error($"Evacuation pod {ToPrettyString(uid)} failed to setup evacuation planet destination.");
-            return;
+            destination = stationDestination;
+        }
+        else if (station == null)
+        {
+            var query = AllEntityQuery<StationCentcommComponent>();
+            while (query.MoveNext(out var candidate))
+            {
+                if (candidate.Entity is not { } target || !Exists(target))
+                    continue;
+
+                if (destination != null && destination != target)
+                {
+                    Log.Error($"Escape pod {ToPrettyString(uid)} has no unambiguous VSC destination.");
+                    return false;
+                }
+
+                destination = target;
+            }
         }
 
-        // Starlight - start
-        if (!_evacuationPlanetGenerated)
+        if (destination is not { } targetUid)
         {
-            if (!_pendingEvacuationPodLaunches.Exists(pending => pending.Uid == uid))
-                _pendingEvacuationPodLaunches.Add((uid, traveltime));
-
-            RemCompDeferred<EscapePodComponent>(uid);
-            return;
+            Log.Error($"Escape pod {ToPrettyString(uid)} has no initialized VSC destination.");
+            return false;
         }
-        // Starlight - end
 
-        // Starlight - start
-        var rotations = new[]
-        {
-            Angle.Zero,
-            Angle.FromDegrees(90),
-            Angle.FromDegrees(180),
-            Angle.FromDegrees(270)
-        };
-        var podRotation = _random.Pick(rotations);
-
-        if (GetEvacuationPodLandingCoordinates(uid, evacuationLandingZone, podRotation, out var reservation) is not { } landingCoords)
-        {
-            Log.Error($"Evacuation pod {ToPrettyString(uid)} could not find a clear landing area.");
-            RemCompDeferred<EscapePodComponent>(uid);
-            return;
-        }
-        // Starlight - end
-
-        if (!_shuttle.FTLToCoordinates(
-            uid,
-            shuttle,
-            landingCoords,
-            podRotation,
-            startupTime: _shuttle.DefaultStartupTime, // Starlight
-            hyperspaceTime: traveltime))
-        {
-            _evacuationPodLandingReservations.Remove((reservation.Position, reservation.Radius));
-            _shuttle.ReleaseLandingArea(reservation.LandingArea);
-        }
-        // Starlight End: Evacuation pod planet landing
+        _shuttle.FTLToDock(uid, shuttle, targetUid,
+            startupTime: _shuttle.DefaultStartupTime, hyperspaceTime: traveltime);
         RemCompDeferred<EscapePodComponent>(uid);
+        return true;
     }
     #endregion
 
@@ -442,11 +368,7 @@ public sealed partial class EmergencyShuttleSystem
         // Round to nearest 10
         TransitTime = MathF.Round(TransitTime / 10f) * 10f;
 
-        // Starlight Start: Evacuation pod planet landing
-        // Clear round-local evacuation planet state so stale map entity IDs are not reused next round.
-        _evacuationPlanetMap = null;
-        _evacuationLandingZone = null;
-        // Starlight End
+
     }
 
     private void UpdateAllEmergencyConsoles()

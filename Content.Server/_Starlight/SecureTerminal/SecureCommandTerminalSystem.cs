@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.AlertLevel;
+using Content.Server.Communications;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
@@ -287,6 +288,25 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
         }
     }
 
+    private bool CanUseTerminal(EntityUid uid, SecureCommandTerminalConsoleComponent comp, EntityUid actor)
+    {
+        if (!comp.Enabled || !actor.IsValid())
+            return false;
+
+        // Departmental and special-purpose comms consoles must not expose
+        // command requests, including through direct BUI messages.
+        if (TryComp<CommunicationsConsoleComponent>(uid, out var comms))
+        {
+            if (!comms.CanShuttle)
+                return false;
+
+            if (_access.GetMainAccessReader(uid, out var reader) && !_access.IsAllowed(actor, uid, reader.Value.Comp))
+                return false;
+        }
+
+        return true;
+    }
+
     private void OnUiOpened(EntityUid uid, SecureCommandTerminalConsoleComponent comp, BoundUIOpenedEvent ev)
     {
         if (!comp.Enabled)
@@ -300,9 +320,8 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
 
     private void OnRequest(EntityUid uid, SecureCommandTerminalConsoleComponent comp, SecureTerminalRequestMessage msg)
     {
-        if (!comp.Enabled) return;
         var actor = msg.Actor;
-        if (!actor.IsValid()) return;
+        if (!CanUseTerminal(uid, comp, actor)) return;
 
         if (!_protos.TryIndex<SecureCommandTerminalRequestPrototype>(msg.RequestId, out var proto))
             return;
@@ -476,7 +495,7 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
     private void OnAuthorize(EntityUid uid, SecureCommandTerminalConsoleComponent comp, SecureTerminalAuthorizeMessage msg)
     {
         var actor = msg.Actor;
-        if (!actor.IsValid()) return;
+        if (!CanUseTerminal(uid, comp, actor)) return;
 
         if (!_protos.TryIndex<SecureCommandTerminalRequestPrototype>(msg.RequestId, out var proto))
             return;
@@ -499,7 +518,8 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
             _roundStatistics.RecordSecureTerminalAuthorization(msg.RequestId, proto.ActionType, true);
             _autolog.LogToDiscord($"authorized secure terminal proposal: {msg.RequestId}", ToPrettyString(actor));
         }
-        if (!comp.Admin && proposal.UsedTerminals.Contains(uid))
+        // Command consoles support multiple distinct signers at the same console.
+        if (!comp.Admin && !HasComp<CommunicationsConsoleComponent>(uid) && proposal.UsedTerminals.Contains(uid))
         {
             _popup.PopupCursor(Loc.GetString("secure-terminal-already-activated"), actor, PopupType.Medium);
             return;
@@ -524,7 +544,7 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
     private void OnDeny(EntityUid uid, SecureCommandTerminalConsoleComponent comp, SecureTerminalDenyMessage msg)
     {
         var actor = msg.Actor;
-        if (!actor.IsValid()) return;
+        if (!CanUseTerminal(uid, comp, actor)) return;
 
         var stationUid = _stations.GetOwningStation(uid);
         if (stationUid == null) return;
@@ -589,10 +609,10 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
         CancelProposal(stationUid.Value, stationComp, msg.RequestId, deniedProposal, uid, actor, comp.Admin);
     }
 
-    private void OnRecall(EntityUid uid, SecureCommandTerminalConsoleComponent _, SecureTerminalRecallMessage msg)
+    private void OnRecall(EntityUid uid, SecureCommandTerminalConsoleComponent comp, SecureTerminalRecallMessage msg)
     {
         var actor = msg.Actor;
-        if (!actor.IsValid()) return;
+        if (!CanUseTerminal(uid, comp, actor)) return;
 
         var stationUid = _stations.GetOwningStation(uid);
         if (stationUid == null) return;

@@ -851,6 +851,7 @@
       state: generic_panel_open
   - type: AccessReader
     access: [[ "Command" ]]
+  - type: SecureCommandTerminalConsole
   - type: CommunicationsConsole
     title: comms-console-announcement-title-command # Starlight
     sound: /Audio/_Starlight/Announcements/announce2.ogg #Starlight
@@ -861,6 +862,8 @@
     key: enum.CommunicationsConsoleUiKey.Key
   - type: UserInterface
     interfaces:
+      enum.SecureCommandTerminalUiKey.Key:
+        type: SecureCommandTerminalBui
       enum.CommunicationsConsoleUiKey.Key:
         type: CommunicationsConsoleBoundUserInterface
       enum.WiresUiKey.Key:

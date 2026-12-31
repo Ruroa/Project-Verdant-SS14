@@ -58,6 +58,10 @@
             <BoxContainer Orientation="Vertical"
                 SeparationOverride="6">
 
+                <Button Name="EmergencyRequestsButton"
+                    Access="Public"
+                    Text="{Loc 'comms-console-emergency-requests'}"
+                    Visible="False"/>
                 <RichTextLabel Name="CountdownLabel"/>
 
                 <Button Name="EmergencyShuttleButton"

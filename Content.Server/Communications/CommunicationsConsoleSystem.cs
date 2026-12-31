@@ -10,6 +10,8 @@ using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared._Starlight.Speech;
+using Content.Shared._Starlight.SecureTerminal;
+using Content.Server._Starlight.SecureTerminal;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
@@ -60,6 +62,7 @@ namespace Content.Server.Communications
             SubscribeLocalEvent<AlertLevelDelayFinishedEvent>(_ => OnGenericBroadcastEvent());
 
             // Messages from the BUI
+            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleEmergencyRequestsMessage>(OnEmergencyRequests);
             SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleSelectAlertLevelMessage>(OnSelectAlertLevelMessage);
             SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleAnnounceMessage>(OnAnnounceMessage);
             SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleBroadcastMessage>(OnBroadcastMessage);
@@ -208,9 +211,27 @@ namespace Content.Server.Communications
                 callRecallCooldownEnd: recallEndTime,
                 shuttleCountdownEnd: _roundEndSystem.ExpectedCountdownEnd,
                 shuttleCallsAllowed: _roundEndSystem.GetShuttleCallsEnabled(),
-                lastCountdownStart: _roundEndSystem.LastCountdownStart
+                lastCountdownStart: _roundEndSystem.LastCountdownStart,
+                canEmergencyRequests: CanOpenEmergencyRequests(uid, comp, stationUid)
             // Starlight edit End
             ));
+        }
+
+        private bool CanOpenEmergencyRequests(EntityUid uid, CommunicationsConsoleComponent comp, EntityUid? station)
+        {
+            return comp.CanShuttle && station is { } stationUid &&
+                HasComp<SecureCommandTerminalConsoleComponent>(uid) &&
+                HasComp<SecureCommandTerminalStationComponent>(stationUid);
+        }
+
+        private void OnEmergencyRequests(EntityUid uid, CommunicationsConsoleComponent comp,
+            CommunicationsConsoleEmergencyRequestsMessage message)
+        {
+            if (!CanOpenEmergencyRequests(uid, comp, _stationSystem.GetOwningStation(uid)) ||
+                !CanUse(message.Actor, uid))
+                return;
+
+            _uiSystem.TryOpenUi(uid, SecureCommandTerminalUiKey.Key, message.Actor);
         }
 
         private static bool CanAnnounce(CommunicationsConsoleComponent comp)
