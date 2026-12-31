@@ -49,10 +49,10 @@ public sealed partial class SecureCommandTerminalRequestPrototype : IPrototype
     public int ActivationDelaySecs = 600;
 
     /// <summary>
-    /// Credits charged from the requester once it is fully approved and the countdown begins.
+    /// Optional credits charged to the requester. Requests are free by default.
     /// </summary>
     [DataField]
-    public int Fee = 5000;
+    public int Fee = 0;
 
     /// <summary>
     /// Additional salary changes for salary sources after this request activates.

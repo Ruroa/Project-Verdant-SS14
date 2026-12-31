@@ -1,6 +1,5 @@
 # Secure Command Terminal – Request Prototypes
 # Accessible from all Command-level Comms Consoles.
-# All fees drawn from each authorizer's account when the countdown begins.
 
 #region ERT
 
@@ -14,7 +13,6 @@
   announcementColor: "#ff4444"
   activationDelaySecs: 2700 # Plus travel delay of 5 minutes; total 50 minutes.
   requiresWarDeclared: true
-  fee: 8000
   salaryModifiers:
     - source: Everyone
       change: -0.1
@@ -50,213 +48,6 @@
         - [Command]
   cooldownSecs: 3600
 
-# ── ERT Security ─────────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtSecurity
-  name: secure-terminal-ert-security-name
-  description: secure-terminal-ert-security-desc
-  announcement: secure-terminal-ert-security-announcement
-  announcementColor: "#ff4444"
-  activationDelaySecs: 300
-  requiresWarNotDeclared: true
-  requireReason: true
-  requiresAdminApproval: true
-  fee: 5000
-  salaryModifiers:
-    - source: Everyone
-      change: -0.05
-  actionType: GameRule
-  gameruleId: ERTSecSpawn
-  oneTimeUse: true
-  sortOrder: 40
-  authSchemes:
-    - id: SecurityLeadership
-      name: secure-terminal-security-leadership-name
-      groups:
-        - [Captain, Ntrep, HeadOfSecurity]
-        - [Captain, Ntrep, HeadOfSecurity]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
-    - id: SecurityLeadership
-      name: secure-terminal-security-leadership-name
-      groups:
-        - [Captain, HeadOfSecurity, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-  cooldownSecs: 3600
-
-# ── ERT Engineering ───────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtEngineering
-  name: secure-terminal-ert-engineering-name
-  description: secure-terminal-ert-engineering-desc
-  announcement: secure-terminal-ert-engineering-announcement
-  announcementColor: "#ffaa33"
-  activationDelaySecs: 300
-  requireReason: true
-  fee: 5000
-  salaryModifiers:
-    - source: Everyone
-      change: -0.05
-  actionType: GameRule
-  gameruleId: ERTEngiSpawn
-  oneTimeUse: true
-  sortOrder: 50
-  authSchemes:
-    - id: EngineeringLeadership
-      name: secure-terminal-engineering-leadership-name
-      groups:
-        - [Captain, Ntrep, ChiefEngineer]
-        - [Captain, Ntrep, ChiefEngineer]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
-    - id: EngineeringLeadership
-      name: secure-terminal-engineering-leadership-name
-      groups:
-        - [Captain, ChiefEngineer, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-  cooldownSecs: 3600
-
-# ── ERT Medical ───────────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtMedical
-  name: secure-terminal-ert-medical-name
-  description: secure-terminal-ert-medical-desc
-  announcement: secure-terminal-ert-medical-announcement
-  announcementColor: "#33ff66"
-  activationDelaySecs: 300
-  requireReason: true
-  fee: 5000
-  salaryModifiers:
-    - source: Everyone
-      change: -0.05
-  actionType: GameRule
-  gameruleId: ERTMedSpawn
-  oneTimeUse: true
-  sortOrder: 60
-  authSchemes:
-    - id: MedicalLeadership
-      name: secure-terminal-medical-leadership-name
-      groups:
-        - [Captain, Ntrep, ChiefMedicalOfficer]
-        - [Captain, Ntrep, ChiefMedicalOfficer]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
-    - id: MedicalLeadership
-      name: secure-terminal-medical-leadership-name
-      groups:
-        - [Captain, ChiefMedicalOfficer, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-  cooldownSecs: 3600
-
-# ── ERT Janitorial ────────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtJanitorial
-  name: secure-terminal-ert-janitorial-name
-  description: secure-terminal-ert-janitorial-desc
-  announcement: secure-terminal-ert-janitorial-announcement
-  announcementColor: "#aaffaa"
-  activationDelaySecs: 300
-  requireReason: true
-  fee: 5000
-  salaryModifiers:
-    - source: Everyone
-      change: -0.05
-  actionType: GameRule
-  gameruleId: ERTJaniSpawn
-  oneTimeUse: true
-  sortOrder: 70
-  authSchemes:
-    - id: CivilianLeadership
-      name: secure-terminal-civilian-leadership-name
-      groups:
-        - [Captain, Ntrep, HeadOfPersonnel]
-        - [Captain, Ntrep, HeadOfPersonnel]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
-    - id: CivilianLeadership
-      name: secure-terminal-civilian-leadership-name
-      groups:
-        - [Captain, HeadOfPersonnel, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-  cooldownSecs: 3600
-
-# ── ERT Chaplain ──────────────────────────────────────────────────────────────
-- type: secureTerminalRequest
-  id: ErtChaplain
-  name: secure-terminal-ert-chaplain-name
-  description: secure-terminal-ert-chaplain-desc
-  announcement: secure-terminal-ert-chaplain-announcement
-  announcementColor: "#ddddff"
-  activationDelaySecs: 300
-  requireReason: true
-  fee: 5000
-  salaryModifiers:
-    - source: Everyone
-      change: -0.05
-  actionType: GameRule
-  gameruleId: ERTChaplainSpawn
-  oneTimeUse: true
-  sortOrder: 80
-  authSchemes:
-    - id: CaptainAndNtrep
-      name: secure-terminal-captain-and-ntrep-name
-      groups:
-        - [Captain, Ntrep]
-        - [Captain, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
-    - id: CaptainOrNtrep
-      name: secure-terminal-captain-or-ntrep-name
-      groups:
-        - [Captain, Ntrep]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-  cooldownSecs: 3600
-
 # ── ERT CBURN ──────────────────────────────────────────────────────────────
 - type: secureTerminalRequest
   id: ErtCBURN
@@ -267,7 +58,6 @@
   activationDelaySecs: 600 # Plus travel delay of 5 minutes
   requiresWarNotDeclared: true
   requireReason: true
-  fee: 8000
   salaryModifiers:
     - source: Everyone
       change: -0.1
@@ -277,29 +67,16 @@
   requiresAlertLevel: violet
   sortOrder: 90
   authSchemes:
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
-  rescindSchemes:
     - id: SecurityLeadership
       name: secure-terminal-security-leadership-name
       groups:
         - [Captain, HeadOfSecurity, Ntrep]
         - [Captain, HeadOfSecurity, Ntrep]
-    - id: Security
-      name: secure-terminal-security-name
+  rescindSchemes:
+    - id: SecurityLeadership
+      name: secure-terminal-security-leadership-name
       groups:
-        - [HeadOfSecurity]
-        - [Command]
-    - id: Command
-      name: secure-terminal-command-name
-      groups:
-        - [Command]
-        - [Command]
-        - [Command]
+        - [Captain, HeadOfSecurity, Ntrep]
   cooldownSecs: 3600
 
 #region Alert Levels
@@ -314,7 +91,6 @@
   activationDelaySecs: 5
   requireReason: true
   requiresAdminApproval: true
-  fee: 2500
   salaryModifiers:
     - source: Everyone
       change: -0.1
@@ -343,7 +119,6 @@
   announcement: secure-terminal-code-psi-announcement
   announcementColor: "#2288ff"
   activationDelaySecs: 5
-  fee: 2500
   salaryModifiers:
     - source: Everyone
       change: -0.1
@@ -372,7 +147,6 @@
   announcementColor: Violet
   proposalAnnouncement: false
   activationDelaySecs: 5
-  fee: 0
   actionType: AlertLevel
   alertLevel: violet
   sortOrder: 25
@@ -400,7 +174,6 @@
   announcementColor: "#66ff99"
   proposalAnnouncement: false
   activationDelaySecs: 5
-  fee: 0
   actionType: AlertLevel
   alertLevel: green
   requiresAlertLevel: gamma
@@ -429,7 +202,6 @@
   announcementColor: Violet
   proposalAnnouncement: false
   activationDelaySecs: 5
-  fee: 0
   actionType: AlertLevel
   alertLevel: green
   requiresAlertLevel: violet
@@ -457,7 +229,6 @@
   announcementColor: "#66ff99"
   proposalAnnouncement: false
   activationDelaySecs: 5
-  fee: 0
   actionType: AlertLevel
   alertLevel: green
   requiresAlertLevel: psi
@@ -487,7 +258,6 @@
   announcementColor: "#ff66cc"
   activationDelaySecs: 60
   requiresWarNotDeclared: true
-  fee: 5000
   salaryModifiers:
     - source: Everyone
       change: -0.08
@@ -520,7 +290,6 @@
   announcementColor: "#2288ff"
   activationDelaySecs: 60
   requiresWarNotDeclared: true
-  fee: 5000
   salaryModifiers:
     - source: Everyone
       change: -0.08
@@ -552,7 +321,6 @@
   announcement: secure-terminal-med-pod-announcement
   announcementColor: "#33ff66"
   activationDelaySecs: 120
-  fee: 5000
   salaryModifiers:
     - source: Everyone
       change: -0.05
@@ -585,7 +353,6 @@
   announcement: secure-terminal-emergency-maintenance-announcement
   proposalAnnouncement: false
   activationDelaySecs: 0
-  fee: 0
   actionType: AirlockAccess
   accessEnabled: true
   allowedAccesses:
@@ -609,7 +376,6 @@
   announcement: secure-terminal-end-emergency-maintenance-announcement
   proposalAnnouncement: false
   activationDelaySecs: 0
-  fee: 0
   actionType: AirlockAccess
   accessEnabled: false
   allowedAccesses:
@@ -631,7 +397,6 @@
   announcement: secure-terminal-emergency-station-announcement
   proposalAnnouncement: false
   activationDelaySecs: 0
-  fee: 0
   actionType: AirlockAccess
   accessEnabled: true
   sortOrder: 120
@@ -652,7 +417,6 @@
   announcement: secure-terminal-end-emergency-station-announcement
   proposalAnnouncement: false
   activationDelaySecs: 0
-  fee: 0
   actionType: AirlockAccess
   accessEnabled: false
   sortOrder: 121
@@ -673,7 +437,6 @@
   announcement: secure-terminal-itg-salvage-team-announcement
   announcementColor: "#ff4444"
   activationDelaySecs: 60
-  fee: 5000
   salaryModifiers:
     - source: Interstellar Trade Guild
       change: 0.1
@@ -706,7 +469,6 @@
   announcement: secure-terminal-dismiss-itg-salvage-team-announcement
   announcementColor: "#ff4444"
   activationDelaySecs: 0
-  fee: 0
   actionType: Announcement
   sortOrder: 201
   authSchemes:
@@ -729,7 +491,6 @@
   announcement: secure-terminal-unlock-escape-pods-announcement
   announcementColor: Red
   activationDelaySecs: 90
-  fee: 2500
   salaryModifiers:
     - source: Everyone
       change: -0.05
@@ -753,7 +514,6 @@
   requiresAdminApproval: true
   bypassIfNoAdmin: false
   activationDelaySecs: 30
-  fee: 10000
   salaryModifiers:
     - source: Everyone
       change: -1
