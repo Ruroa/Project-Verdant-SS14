@@ -1,24 +1,39 @@
-<!--
-If you think something like: "But this means [insert item here] can be approved by [this person or without Central Command]", to that I say: change the item's level, not this SOP.
-If a Syndicate item is level three and therefore can be approved by the HoS, and that's bad in your eyes, don't change the level three SOP here, change the item.
-
-Please really think before changing this SOP if it is actually needed, or if it can be resolved by just changing the items.
--->
 <Document>
-# Equipment, Weapons and Combat Gear Permits Guide
+# Equipment Permit SOP
+## §1. General Rules
+1. Permits are privileges granted by authorized personnel.
+2. Permit approval may be denied when there is no legitimate reason for possession.
+3. Permits must be carried by the authorized individual.
+4. Invalid or incomplete permits may be rejected.
 
-[italic]Permit approval is a privilege, not a right. No one is obligated to sign, and permits are void if not kept on your person.[/italic]
+## §2. Approval Process
+Permits should be reviewed in the following order.
 
-## Approval Process
+1. Department of origin.
+2. Relevant department or organization leader.
+3. Captain, where required.
+4. VSC, where required.
 
-- [bold]Order of Approval:[/bold] Seek stamps in the following order: Item Origin, [color=#fce742]Relevant Leader[/color], [color=#fcdf03]Captain[/color], [color=#86d420]Central Command[/color].
-- [bold]Relevant Leader:[/bold] The officially recognized highest-ranking person on station for a department or corporation listed on an item's approved list, such as the department head or interim department head.
-- [bold]Item Origin:[/bold] If an item physically originates from a specific department or corporation, approval must come from that department's [color=#fce742]Relevant Leader[/color]. Items without a origin (such as items found in maintenance) can be approved by any [color=#fce742]Relevant Leader[/color].
-- [bold]NT-CC Items:[/bold] Any item approved for at least one NT-CC department must have a stamp from at least one of their [color=#fce742]Relevant Leaders[/color] (in addition to its origin, if applicable). Items not approved for any NT-CC department only need a [color=#fce742]Relevant Leader[/color] stamp from the Affiliated Corporation, barring weapons and enemy organizations which still need the below additional approval.
-- [bold]Enemy Organizations:[/bold] Since there are no officially recognized [color=#fce742]Relevant Leaders[/color] for enemy organizations, use the Enemy Organizations column in the table below to determine the [color=#fce742]Relevant Leader[/color] for said item.
-- [bold]Weapons & Combat Gear:[/bold] These items follow equipment permits but require additional Security approval per the table below. Further the [color=#ff6666]Warden[/color] may authorize [color=#ff4242]Security[/color] Combat Gear or Weapons where listed in the table without the [color=#ff4242]Head of Security[/color], acting as the [color=#fce742]Relevant Leader[/color].
+## §3. Relevant Leaders
+A Relevant Leader is the recognized head or acting head of the department or organization responsible for the equipment.
 
-  <Table Columns="5">
+- VTS equipment — Relevant VTS Head of Staff.
+- TSF equipment — Authorized TSF representative.
+- ITG equipment — Authorized ITG representative.
+- Unknown origin — Relevant department authority, where applicable.
+
+## §4. External Organizations
+1. Equipment belonging to an affiliated organization requires approval from its authorized representative.
+2. Additional VTS approval may be required for possession aboard an installation.
+3. Exceptional cases requiring sector-level authorization must be referred to VSC.
+
+## §5. Security Oversight
+1. Security must verify that permits are valid.
+2. The Warden and Head of Security must follow applicable departmental authorization policies.
+3. Disputes regarding permits should be referred to the Head of Security or Captain.
+4. Permit enforcement must comply with Galactic Law.
+
+<Table Columns="5">
     <ColorBox>
       <Box Margin="2">
         [bold]Tier[/bold]
@@ -26,7 +41,7 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox>
       <Box Margin="2">
-        [bold]NT-CC Consortium[/bold]
+        [bold]VTS / NanoTrasen / VSC[/bold]
       </Box>
     </ColorBox>
     <ColorBox>
@@ -41,7 +56,7 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox>
       <Box Margin="2">
-        [bold]Weapons & Combat Gear[/bold]
+        [bold]Weapons &amp; Combat Gear[/bold]
       </Box>
     </ColorBox>
     <ColorBox>
@@ -136,7 +151,7 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Captain and Central Command
+        Captain and VSC
       </Box>
     </ColorBox>
     <ColorBox Color="#6e2d2d">
@@ -151,17 +166,17 @@ Please really think before changing this SOP if it is actually needed, or if it 
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Central Command
+        Relevant Leader and VSC
       </Box>
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Relevant Leader and Central Command
+        Relevant Leader and VSC
       </Box>
     </ColorBox>
     <ColorBox Color="#2d5234">
       <Box HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="2">
-        Captain and Central Command
+        Captain and VSC
       </Box>
     </ColorBox>
     <ColorBox Color="#725225">
@@ -170,5 +185,4 @@ Please really think before changing this SOP if it is actually needed, or if it 
       </Box>
     </ColorBox>
   </Table>
-
 </Document>

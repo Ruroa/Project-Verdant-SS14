@@ -2,34 +2,29 @@
 # Alert Levels
 
 ## Code Gamma
+[bold]Called by[/bold] — Any two of the Captain, Head of Security or NTR, or any three Command members, with VSC approval.
 
-[bold]Called by: Any two of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any three[/bold] [color=#fcdf03]Command[/color] members, with [color=#86d420]Central Command[/color] approval.
+[bold]Conditions[/bold] — An existential threat puts the installation at risk of being lost. The situation exceeds what Security can reasonably manage under Code Red.
 
-[bold]Conditions:[/bold] An existential threat poses a risk of losing the station that security cannot handle on Red Alert, such as a revolution or a war.
+[bold]Ended when[/bold] — The threat has been resolved or sufficiently contained. Code Gamma must remain active for at least 10 minutes.
 
-Please be sure to submit with clear reasoning in your request.
-
-[bold]Ended when:[/bold] The existential threat has been resolved or sufficiently contained. Code Gamma must be active for at least 10 minutes before it may be ended.
-
-[bold]Ended by: Any two of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any three[/bold] [color=#fcdf03]Command[/color] members.
+[bold]Ended by[/bold] — Any two of the Captain, Head of Security or NTR, or any three Command members.
 
 ## Code Violet
+[bold]Called by[/bold] — Any two Command members or the Captain.
 
-[bold]Called by: Any two of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], [color=#57b8f0]Chief Medical Officer[/color], [color=#cd7ccd]Research Director[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any three[/bold] [color=#fcdf03]Command[/color] members.
+[bold]Conditions[/bold] — A contagious disease has infected a significant portion of the installation’s personnel.
 
-[bold]Conditions:[/bold] A confirmed biological or viral outbreak poses a station-wide threat and warrants elevated containment measures across all departments.
+[bold]Ended when[/bold] — The outbreak has been contained and the threat has passed. Code Violet must remain active for at least 10 minutes.
 
-[bold]Ended when:[/bold] The outbreak has been fully contained and the threat to the crew has passed. Code Violet must be active for at least 10 minutes before it may be ended.
-
-[bold]Ended by: Any one of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], [color=#57b8f0]Chief Medical Officer[/color], [color=#cd7ccd]Research Director[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any two[/bold] [color=#fcdf03]Command[/color] members.
+[bold]Ended by[/bold] — The Captain, Head of Security, Chief Medical Officer, Research Director or NTR, or any two Command members.
 
 ## Code Psi
+[bold]Called by[/bold] — Any two of the Captain, Head of Security, Research Director or NTR, or any three Command members.
 
-[bold]Called by: Any two of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], [color=#cd7ccd]Research Director[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any three[/bold] [color=#fcdf03]Command[/color] members.
+[bold]Conditions[/bold] — A major hostile silicon threat has overwhelmed the installation’s ability to respond.
 
-[bold]Conditions:[/bold] An overwhelming hostile silicon threat is present on the station.
+[bold]Ended when[/bold] — The threat has been resolved. Code Psi must remain active for at least 10 minutes.
 
-[bold]Ended when:[/bold] The threat has been neutralized. Code Psi must be active for at least 10 minutes before it may be ended.
-
-[bold]Ended by: Any two of:[/bold] [color=#fcdf03]Captain[/color], [color=#ff4242]Head of Security[/color], [color=#cd7ccd]Research Director[/color], or [color=#2253b5]NanoTrasen Representative[/color] [bold]OR any three[/bold] [color=#fcdf03]Command[/color] members.
+[bold]Ended by[/bold] — Any two of the Captain, Head of Security, Research Director or NTR, or any three Command members.
 </Document>

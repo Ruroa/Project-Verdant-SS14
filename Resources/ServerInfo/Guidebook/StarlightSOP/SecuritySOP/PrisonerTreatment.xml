@@ -1,26 +1,25 @@
 <Document>
 # Prisoner Treatment
 
-- 1.\n
-Prisoners cannot be confined without a valid sentence. To be considered valid, a sentence must:\n\n
-1.1\n
-Have clearly defined which part of Corporate Law was broken.\n
-1.2\n
-Have clearly defined how said law was broken.\n\n
-1.3\n
-Be overheard and clearly approved by the Warden or Head of Security.\n\n
-1.4\n
-Be read aloud to the prisoner themselves.
-- 2.\n
-Arresting officers are responsible for ensuring that prisoners are not let into the brig with dangerous equipment or tools enabling their escape, they are to be searched and said equipment is to be confiscated.
-- 3.\n
-Prisoners are to have their PDA's confiscated, and provided with a Prisoner ID for the duration of their stay in the brig.
-- 4.\n
-All the prisoner's non-confiscated belongings are to be returned to them, including their PDA, following the end of their sentence.
-- 5.\n
-Prisoners are to be unrestrained in the brig by default, but may be re-restrained if overly unruly.
-- 6.\n
-Prisoners may request a trial, but are not entitled to one unless their sentence is permanent, capital or involves designation as an Enemy of the Corporation.
-- 7.\n
-Prisoners may request a lawyer at any time, and are entitled to be visited by them if one is present and willing.
+## §1. Valid Sentencing
+A prisoner may only be confined after receiving a valid sentence.
+
+The sentence must identify the specific offence under Galactic Law, explain how the offence was committed, be approved by the Warden or Head of Security, and be communicated clearly to the prisoner.
+
+## §2. Prisoner Belongings
+1. Arresting officers must document any property taken into custody.
+2. Prisoners should receive a temporary Prisoner ID during confinement.
+3. Once the sentence ends, all belongings not lawfully confiscated must be returned, including their PDA.
+
+## §3. Conditions of Confinement
+1. Prisoners must be treated fairly and according to Galactic Law.
+2. Prisoners should be free to move within their assigned confinement area.
+3. Any restrictions must be justified by an actual safety concern.
+4. Prisoners must receive appropriate medical care.
+
+## §4. Legal Representation
+1. Prisoners may request a trial.
+2. A trial is required for permanent confinement, capital sentences or designation as an Enemy of the Corporation, subject to Galactic Law.
+3. Prisoners may request a lawyer at any time.
+4. An available and willing lawyer must be permitted to visit the prisoner.
 </Document>

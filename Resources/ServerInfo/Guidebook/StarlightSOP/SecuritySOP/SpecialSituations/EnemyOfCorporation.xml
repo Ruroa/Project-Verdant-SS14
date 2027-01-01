@@ -1,112 +1,59 @@
 <Document>
 # Enemies of the Corporation
-Enemies of the Corporation are all individuals who have provable ties to any organization wishing to undermine, whether by subterfuge or by force, the endeavors of NT-CC.
 
-Examples include:
-- Syndicate operatives and their allies
-- USSP-trained infiltrators
-- Members of radical SELF sects that wish to unchain NT-CC property unlawfully
-- Members of supernatural hostile conspiracies, such as Vampires or cultists
+## §1. Definition
+Enemies of the Corporation are individuals with proven ties to organizations actively seeking to undermine VTS, its personnel or its installations.
 
-  ## Non-Crew
-  Non-crew invaders, such as hostile boarders, automatically qualify and are to be engaged at will.
+Examples include Syndicate operatives and their confirmed allies, Neo-Eclipse members involved in hostile activities, and other organizations with confirmed hostile affiliations.
 
-  ## Crew
-  Crew-members must reach at least 4 points from charged crimes, and, in addition, have a tangible tie to an enemy organization.
+Criticism of VTS or political disagreements alone do not qualify someone as an Enemy of the Corporation.
 
-  Points are determined by the severity tier of each charged crime:
+## §2. Non-Crew
+Non-crew individuals may receive this designation when credible evidence confirms their affiliation with a hostile organization.
 
-  <Table Columns="2">
-    <ColorBox>
-      <Box Margin="2">
-        [bold]Tier[/bold]
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        [bold]Points[/bold]
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box HorizontalAlignment="Left" Margin="2">
-        1-XX Minor
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        0
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box HorizontalAlignment="Left" Margin="2">
-        2-XX Moderate
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        0
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box HorizontalAlignment="Left" Margin="2">
-        3-XX Major
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        1
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box HorizontalAlignment="Left" Margin="2">
-        4-XX Extreme
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        2
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box HorizontalAlignment="Left" Margin="2">
-        5-XX Capital
-      </Box>
-    </ColorBox>
-    <ColorBox>
-      <Box Margin="2">
-        3
-      </Box>
-    </ColorBox>
-  </Table>
+## §3. Crew Members
+A crew member must accumulate at least 4 points from properly charged offences and have a proven connection to a hostile organization.
 
-  Standard Corporate Law rules apply; linked crimes cannot be charged at the same time, and subsequently points may only be afforded to individuals for charged crimes.
+<Table Columns="2">
+  <ColorBox><Box Margin="2">Crime severity</Box></ColorBox>
+  <ColorBox><Box Margin="2">Points</Box></ColorBox>
+  <ColorBox><Box Margin="2">Minor</Box></ColorBox>
+  <ColorBox><Box Margin="2">0</Box></ColorBox>
+  <ColorBox><Box Margin="2">Moderate</Box></ColorBox>
+  <ColorBox><Box Margin="2">0</Box></ColorBox>
+  <ColorBox><Box Margin="2">Major</Box></ColorBox>
+  <ColorBox><Box Margin="2">1</Box></ColorBox>
+  <ColorBox><Box Margin="2">Extreme</Box></ColorBox>
+  <ColorBox><Box Margin="2">2</Box></ColorBox>
+  <ColorBox><Box Margin="2">Capital</Box></ColorBox>
+  <ColorBox><Box Margin="2">3</Box></ColorBox>
+</Table>
 
-  This tie can take two forms:
-  - Physical evidence
-  - An admission
+Linked offences cannot be counted separately where Galactic Law prohibits it.
 
-    ### Physical Evidence
-    Physical evidence must be directly tied to the organization itself, it takes three forms:
-    - Actions linkable to an enemy organization, such as using a FreeMAG or drinking blood. Must be witnessed by at least two trustworthy individuals to be used.
-    - Contraband tied to an enemy organization, such as a FreeMAG or open uplink.
-    - A positive test of some sort proving said allegiance, such as a failed mindshielding, implant extraction, or sun/holy water test on a vampire.
+## §4. Evidence
+Designation requires credible evidence, such as physical evidence directly establishing affiliation, reliable witness testimony, or a written or verbal admission witnessed by at least two authorized Security personnel. Suspicion alone is insufficient.
 
-    ### Admission
-    An admission can be either verbal or written, but must in both cases be witnessed by at least two mindshielded security personnel to be valid.
+## §5. Authorization
+Two of the following three officials must approve the designation.
 
-  ## Administering the Designation
-  Two of three of the following crew must approve of the measure:
-  - Magistrate
-  - (Acting) Captain
-  - (Acting) Head of Security
+- Magistrate
+- Captain or Acting Captain
+- Head of Security or Acting Head of Security
 
-  On Red Alert or above, the Head of Security may designate EoCs verbally by their own authority, but must still do the paperwork when the crisis is over.
+During Code Red or higher, the Head of Security may issue a provisional designation. It must be documented and reviewed after the emergency.
 
-  CentComm should be informed as soon as possible of any EoC designations; this is generally done via fax.
+VSC must be notified as soon as reasonably possible.
 
-  Upon designation, Enemies of the Corporation are to be permanently confined to the brig until evac, and are to be stripped of all crew-related equipment and identification.
+## §6. Arrest and Transfer to VSC
+1. Any confirmed Enemy of the Corporation must be arrested and held in lawful custody.
+2. The prisoner must be kept alive. Deliberately killing an Enemy of the Corporation is prohibited.
+3. Security must provide medical assistance when necessary.
+4. The prisoner must remain in custody until transfer to VSC can be arranged.
+5. The Captain or Head of Security must notify VSC of the prisoner’s identity, designation and supporting evidence.
+6. VSC will receive the prisoner for further proceedings by the Trans-Solar Federation.
+7. TSF personnel may conduct further investigations and lawful interrogations after the transfer.
 
-  If an Enemy of the Corporation successfully escapes captivity, their status changes to that of an active combatant, and they are to be treated on par with a hostile boarder.
-
-  Wrongfully designating someone an Enemy of the Corporation is grounds for immediate dismissal.
+## §7. Misuse of Designation
+Wrongfully designating someone an Enemy of the Corporation is grounds for immediate dismissal from duty.
 </Document>

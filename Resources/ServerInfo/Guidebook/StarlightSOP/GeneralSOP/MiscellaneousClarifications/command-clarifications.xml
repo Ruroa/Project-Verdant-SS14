@@ -1,12 +1,9 @@
 <Document>
 # Command Clarifications
-1. Head of Personnel is considered second in line of succession for station Captain, but has equal rank to every other head of staff.
 
-2. Head of Personnel may hire/fire staff with the relevant department head's permission.
-
-3. Head of Personnel may not give orders to, or assign workers from any department other than service.
-
-4. Warden is considered second in command of security, however is not command staff.
-
-5. Assistant command falls under the Head of Personnel, but are not considered service department.
+1. The Head of Personnel is second in the line of succession for Captain while holding equal rank to other Heads of Staff.
+2. The Head of Personnel may hire or dismiss personnel with permission from the relevant Head of Staff.
+3. The Head of Personnel may directly assign workers and issue departmental orders within Service.
+4. The Warden is second in command of Security but does not hold Command status.
+5. The Head of Personnel oversees unassigned assistants. Assistants are not considered members of Service.
 </Document>

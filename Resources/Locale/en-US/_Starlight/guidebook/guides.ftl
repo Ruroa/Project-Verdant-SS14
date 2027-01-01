@@ -48,7 +48,7 @@ guide-entry-sl-code-violet = Code Violet
 
 guide-entry-sl-emergency-sops = Emergency
 guide-entry-sl-emergency-response-teams = Emergency Response Teams
-guide-entry-sl-emergency-shuttle = The Emergency Shuttle
+guide-entry-sl-emergency-shuttle = Emergency Evacuation
 
 guide-entry-sl-miscellaneous-clarifications = Miscellaneous Clarifications
 guide-entry-sl-line-of-succesion = Line of Succesion
@@ -69,12 +69,12 @@ guide-entry-sl-non-crew-policies = Non-crew Policies
 guide-entry-sl-docking-and-visitors = Docking and Visitors
 guide-entry-sl-vessels = Vessels
 
-guide-entry-sl-nanotrasen-staff-handling-policies = Staff Handling Policies
+guide-entry-sl-nanotrasen-staff-handling-policies = VTS Staff Handling Policies
 guide-entry-sl-hiring-transfer-policies = Hiring / Transfer
 guide-entry-sl-firing-demotion-policies = Firing / Demotion
 guide-entry-sl-cause-for-demotion = Causes for Demotion and Dismissal
 guide-entry-sl-vote-of-no-confidence = Vote Of No Confidence
-guide-entry-sl-money-accounts-and-space-credits = Money Accounts and Space Credits
+guide-entry-sl-money-accounts-and-space-credits = Money Accounts and Credits
 
 guide-entry-sl-security-sop-intro = Security
 guide-entry-sl-security-sop-cadet = Cadet
@@ -110,7 +110,7 @@ guide-entry-sl-engineering-supermatter-stability = Stability
 guide-entry-sl-engineering-supermatter-structural-recovery = Structural Recovery
 guide-entry-sl-engineering-supermatter-delamination = Delamination
 guide-entry-sl-engineering-supermatter-advanced-handling = Advanced Supermatter Handling
-guide-entry-sl-engineering-sop-station-damage = Station Damage
+guide-entry-sl-engineering-sop-station-damage = Installation Damage
 guide-entry-sl-engineering-sop-staff-intro = Staff Procedures
 guide-entry-sl-engineering-sop-chief-engineer = Chief Engineer
 guide-entry-sl-engineering-sop-station-engineer = Station Engineer
@@ -215,7 +215,7 @@ guide-entry-roleplay-03 = Losing Is Fun
 guide-entry-roleplay-04 = Acting With Mechanics
 
 # Corporate Law
-guide-entry-corporate-law = Corporate Law
+guide-entry-corporate-law = Galactic Law
 guide-entry-treatment-of-prisoners = Treatment of Prisoners
 guide-entry-search-and-seizure = Search and Seizure
 guide-entry-permits = Permits

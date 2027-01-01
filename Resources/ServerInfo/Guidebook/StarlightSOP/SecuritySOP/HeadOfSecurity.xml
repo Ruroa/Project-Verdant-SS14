@@ -1,66 +1,32 @@
 <Document>
-# Head of Security
+# Head of Security SOP
 
-<GuideEntityEmbed Entity="ToyFigurineHeadOfSecurity" Caption="Head of Security"/>
+## §1. Responsibilities
+The Head of Security (HoS) leads the Security Department and serves as a member of Command.
 
-### §1\n
-Standard [color=#00a933]Code Green[/color] equipment is:
+The HoS must follow both Command and Security SOPs. Where procedures overlap, Security SOP takes precedence for departmental matters.
 
-<Box>
-	<GuideEntityEmbed Entity="WeaponSubMachineGunWt550"/>
-	or
-	<GuideEntityEmbed Entity="WeaponSubMachineGunEnergy"/>
-</Box>
-<Box>
-	<GuideEntityEmbed Entity="Stunbaton"/>
-</Box>
-<Box>
-	<GuideEntityEmbed Entity="HoloprojectorSecurity"/>
-	<GuideEntityEmbed Entity="FlashlightSeclite"/>
-	<GuideEntityEmbed Entity="RadioHandheldSecurity"/>
-</Box>
-<Box>
-	<GuideEntityEmbed Entity="CombatKnife"/>
-	in
-	<GuideEntityEmbed Entity="ClothingShoesBootsJack"/>
-</Box>
-<Box>
-	<GuideEntityEmbed Entity="GrenadeFlashBang"/>
-	<GuideEntityEmbed Entity="TearGasGrenade"/>
-</Box>
-<Box>
-	<GuideEntityEmbed Entity="Handcuffs"/>
-	<GuideEntityEmbed Entity="Zipties"/>
-</Box>
+## §2. Department Leadership
+1. Ensure Security personnel comply with Galactic Law and departmental SOPs.
+2. Coordinate Security operations, particularly during emergencies.
+3. Stay informed about threats to the installation.
+4. Inform personnel about the reasons for elevated alert levels when appropriate.
+5. Address staffing shortages by reassigning existing Security personnel, recruiting qualified personnel, then temporarily performing vacant duties themselves.
 
-- 2.\n
-The Head of Security is subject to both Security and Command SOP. If overlapping, Security SOP takes precedence.
-- 3.\n
-The Head of Security is first and foremost the leader of the Security Department.\n\n
-3.1\n
-They are responsible for the proper adherence to SOP and Corporate Law of their entire department.\n\n
-3.2\n
-They are responsible for the coordination of their department, particularly during times of crisis.\n\n
-3.3\n
-They are responsible for staying informed on matters of station safety, and must be able and willing to inform the crew as to the reasons for elevated threat levels.\n\n
-3.4\n
-They are responsible for covering staff shortages in their department, using the following methods in order of preference:\n\n
-3.4.1\n
-Re-assignment of existing security members.\n\n
-3.4.2\n
-Recruitment of new security members.\n\n
-3.4.3\n
-Performing the duties of missing subordinates on their own.
-- 4.\n
-The Head of Security may not engage in regular Security Officer activities if these prevent them from properly upholding §3.
-- 5.\n
-The Head of Security must not have any disabilities or ailments, such as muteness, that overly prohibit them from upholding §3.
-- 6.\n
-The Head of Security should refrain from combat operations unless tactically necessary, instead ensuring the strategic cohesion of their department as per §3.
-- 7.\n
-The Head of Security is cleared to confine sentenced criminals in the Brig for up to 30 minutes.\n\n
-7.1\n
-The Head of Security is furthermore allowed to overrule the sentences of other members of Security as long as the sentence hasn't already been handed out to the detainee.
-7.2\n
-Sentences that would exceed 30 minutes may be made permanent at the Head of Security's discretion, but should be reserved for extreme cases and repeat offenders.
+## §3. Command Responsibilities
+1. The HoS must prioritize departmental leadership and coordination.
+2. Routine Security duties should be delegated when performing them would interfere with Command responsibilities.
+3. The HoS should remain available to Command and maintain reliable communication with Security personnel.
+4. During emergencies, the HoS should coordinate Security’s response with the Captain and other Heads of Staff.
+
+## §4. Sentencing Authority
+1. The HoS may authorize confinement sentences of up to 30 minutes under Galactic Law.
+2. The HoS may review and override a Security officer’s proposed sentence before it has been formally issued.
+3. Permanent confinement may be authorized for exceptional cases involving serious or repeated offences, where permitted by Galactic Law.
+4. Sentences must be properly documented in Criminal Records.
+
+## §5. Accountability
+1. The HoS is responsible for ensuring the department treats personnel and prisoners fairly.
+2. Misconduct within Security must be addressed through the appropriate disciplinary procedures.
+3. The HoS remains subject to Galactic Law and Command oversight.
 </Document>

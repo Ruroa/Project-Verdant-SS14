@@ -1,38 +1,18 @@
 <Document>
 # Captain
 
-<GuideEntityEmbed Entity="ToyFigurineCaptain" Caption="Captain"/>
-
-1. The Captain is not to perform normal Security duties. The captain is authorized to engage criminals in active crimes they have witnessed. The Captain may also assist if security staff is low.
-
-2. Unless on [color=#ff0000]Code Red[/color], the Captain is not to procure armory weapons, unless directly authorized by the Head of Security. Additionally, the Captain may not requisition arms from science or cargo for themselves unless there is a direct threat to station or crew.
-
-3. The Captain should make all reasonable accommodations to appoint a new head of staff should a position become vacant. The new head of staff should be a member of the department if possible.
-
-4. The Captain should work with the Head of Security to ensure that corporate law is being applied properly.
-
-5. The Captain is to remain on station at all times, unless otherwise authorized by Central Command, or leaving with the crew on the evacuation shuttle.
-
-6. The Nuclear Authentication Disk must remain with the Captain at all times. The Captain may also assign this duty to the Head of Security or Blueshield Officer.
-
-7. Central Command contact should be the last resort for the Captain when dealing with head of staff disagreements.
-
-8. The Antique Laser Gun is to stay in its case, unless there is an immediate threat on the station or it is [color=#2a6099]Code Blue[/color] or higher.
-
-9. The Captain is not permitted to wear their hardsuit unless there's an active environmental danger or a threat on their life.
-
-10. While the Captain may choose to alter SOPs in various circumstances, any attempt to fully disregard SOP is to be considered sufficient evidence for contract termination.
-
-11. You may, as Captain, fire a head of staff with reasonable justification.
-
-This list is not comprehensive, but may include:
-- Incompetency.
-- Criminal activity.
-- Industrial negligence.
-
-12. The Captain may not fire any NanoTrasen Personnel (Blueshield Officer, Magistrate, NanoTrasen Representative or the Internal Affairs Agents) without permission from Central Command, unless they are actively detrimental to the station and its crew.
-
-13. The Captain may not hire any staff to a NanoTrasen Personnel position (see above).
-
-14. During emergency situations the Captain should refer to the Special Situations subsection of the Security SOP, if applicable.
+## General Responsibilities
+1. [bold]Security duties[/bold] — The Captain should allow Security to handle routine law enforcement. The Captain may assist during emergencies or severe understaffing.
+2. [bold]Restricted equipment[/bold] — The Captain must follow equipment authorization procedures and applicable alert-level restrictions.
+3. [bold]Department leadership[/bold] — The Captain should appoint a replacement when a Head of Staff position becomes vacant. Preference should be given to qualified members of that department.
+4. [bold]Galactic Law[/bold] — The Captain must work with the Head of Security to ensure Galactic Law is properly upheld.
+5. [bold]Installation presence[/bold] — The Captain must remain aboard the installation unless VSC authorizes their departure or they evacuate with personnel.
+6. [bold]Restricted property[/bold] — The Captain is responsible for ensuring restricted Command property remains secure.
+7. [bold]Disagreements within Command[/bold] — The Captain should attempt to resolve disagreements with Heads of Staff internally before contacting VSC.
+8. [bold]Environmental protection[/bold] — The Captain should wear specialized protective equipment when environmental hazards or emergencies justify it.
+9. [bold]SOP discretion[/bold] — The Captain may adapt procedures when circumstances require it. Deliberately disregarding all SOPs without justification may result in dismissal.
+10. [bold]Dismissal of Heads of Staff[/bold] — The Captain may dismiss a Head of Staff for reasonable grounds, including serious incompetence, criminal activity, industrial negligence or deliberate neglect of duties.
+11. [bold]External representatives[/bold] — The Captain may not dismiss VSC officials or independently appointed external representatives without authorization from their governing organization. Immediate threats to personnel may justify temporary removal from duty pending review.
+12. [bold]External appointments[/bold] — The Captain may not independently appoint personnel to positions controlled by VSC or the TSF.
+13. [bold]Emergency situations[/bold] — During emergencies, the Captain should consult the relevant Emergency and Security SOPs.
 </Document>

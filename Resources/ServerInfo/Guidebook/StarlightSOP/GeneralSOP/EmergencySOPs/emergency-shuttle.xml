@@ -1,13 +1,9 @@
 <Document>
-#Emergency Response Teams
+# Emergency Evacuation
 
-1. The Emergency Shuttle is not to be called concurrently with an Emergency Response Team. Pick one or the other.
-
-2. In the event of hostile biohazard lifeforms appearing on the station (such as deadly viruses, or Terror Spiders), Central Command is to be notified by red phone or fax before the Emergency Shuttle is called. Failure to do so may lead to the shuttle being recalled in order to enforce quarantine. CC may deny emergency shuttle requests to handle the biohazard.
-
-3. In the event that the Emergency Shuttle is called, all personnel are to assemble at the emergency shuttle docking area at 5 minutes before arrival.
-
-4. Forcing an early departure of the Emergency Shuttle is not permitted.
-
-5. All personnel in critical condition are to be given emergency aid ASAP.
+1. Command should choose between requesting an Emergency Response Team and calling emergency evacuation.
+2. During a major biological outbreak, notify VSC before requesting evacuation. VSC may deny or delay evacuation to enforce quarantine.
+3. When evacuation is called, personnel should gather at the designated evacuation docking area five minutes before shuttle arrival.
+4. Forcing an early departure is prohibited.
+5. Personnel in critical condition should receive emergency medical assistance as soon as possible.
 </Document>

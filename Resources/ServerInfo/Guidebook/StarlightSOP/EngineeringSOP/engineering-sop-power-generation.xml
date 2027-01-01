@@ -1,13 +1,8 @@
 <Document>
 # Power Generation
 
-<GuideEntityEmbed Entity="PortableGeneratorSuperPacman" Caption="A portable generator"/>
-
-1. Non-atmospheric engineering personnel must set up the AME and/or attach the solar network before moving to other power sources. Failure to do so will be considered grounds for immediate dismissal.
-
-2. The tesla ball, singularity and supermatter crystal may not be started without explicit permission from the Chief Engineer.
-
-3. The supermatter crystal's chamber must incorporate an emergency venting system to reduce the pressure in the chamber to 0 kpa in the event of a potential delamination.
-
-4. Atmospheric personnel may start the TEG and/or supermatter crystal after both the distribution and waste air lines are completed.
+1. Engineering personnel outside Atmospheric Operations must establish the AME, solar network or both before beginning work on other power sources. Failure to do so without justification is grounds for immediate dismissal.
+2. The Tesla generator, singularity generator, supermatter crystal and ZPM may only be started with explicit permission from the Chief Engineer.
+3. The supermatter chamber must have an emergency venting system capable of reducing chamber pressure to 0 kPa in the event of a potential delamination.
+4. Atmospheric personnel may start the TEG or supermatter crystal once both the distribution and waste air lines are complete.
 </Document>

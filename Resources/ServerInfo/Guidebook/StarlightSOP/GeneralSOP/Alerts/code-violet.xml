@@ -1,53 +1,38 @@
 <Document>
-    # Code Violet
+# Code Violet
 
-    ## Called by:
+## Called by
+Any two Command members or the Captain.
 
-    Any two Command members, or Captain.
+## Conditions
+Code Violet is declared when a contagious disease has infected a significant portion of the installation’s personnel.
 
-    ## Conditions:
+Personnel who suspect they are infected should immediately contact Medical and follow quarantine instructions.
 
-    A Viral Pathogen has infected a significant portion of the crew. In the event of a Viral Outbreak, all infected personnel are to direct themselves to Medbay immediately.
+## Security
+- Secure Medical and assist with quarantine.
+- If Medical cannot be secured, establish a controlled area near the evacuation shuttle arrival point.
 
-    ## Security:
+## Secure Areas
+- Access permits remain required unless necessary for assigned duties.
+- Secure areas include Medical, Security, EVA Storage, Technical Storage, the Gravity Generator, Engineering beyond its lobby, the Vault and Command-access areas.
+- Command may authorize securing or reopening these areas.
+- Non-Command personnel should only enter secure areas when required for their duties.
 
-    1. Medbay should be secured ASAP. Quarantine of infected is top priority.
+## Medical
+- Coordinate treatment and the search for a cure.
+- Control access to Medical to protect staff and uninfected personnel.
+- Isolate potentially infected individuals.
+- Coordinate with Chemistry and Science as needed.
+- Distribute available treatments to affected personnel.
 
-    2. Should securing medbay not be possible, the evacuation shuttle arrival area should be secured.
+## General Personnel
+- Shelter in a safe area and avoid potentially infected individuals.
+- Report suspected infection to Medical.
+- Follow Medical’s instructions regarding treatment and quarantine.
+- Resume normal duties once the outbreak has been resolved.
 
-
-    ## Secure Areas:
-
-    1. Secure areas require an access permit, unless required by a staff job.
-
-    2. Secure areas: Medical department, Security department, EVA Storage, Tech Storage, Gravity Generator, All Engineering areas beyond the lobby, Vault, and areas requiring command access.
-
-    3. There are no restrictions on bolting Secure Areas. Secure Areas may be left bolted or unbolted at the discretion of Command personnel.
-
-    4. Secure areas are not to be entered by non-command, unless required by their job.
-
-
-    ## Medical:
-
-    1. Chemistry is to immediately begin researching the cure to the infection.
-
-    2. Medical entrances should be locked down to prevent further infection of medical personnel. Crew should be let into medical in a controlled manner.
-
-    3. Any potentially infected personnel should be isolated.
-
-    4. Any pacified infected personnel should be brought to chemistry to aid in cure production.
-
-    5. A cure should be distributed to the crew once available.
-
-    ## General Crew:
-
-    1. Personnel should self-quarantine to avoid infection. Shelter in a safe area and avoid those who are potentially infected.
-
-    2. If you believe you are infected, calmly wait for the distribution of the cure at medbay.
-
-    3. Once the threat has passed, work may resume.
-
-    ## Command:
-
-    Should the station threat become too high to handle, emergency shuttle should be called.
+## Command
+- Coordinate the installation’s response.
+- If the outbreak becomes unmanageable, request emergency evacuation.
 </Document>
