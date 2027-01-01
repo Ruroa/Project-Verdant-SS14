@@ -320,12 +320,10 @@
   children:
   - security-sop-cadet
   - security-sop-securityofficer
-  - security-sop-dutyofficer
   - security-sop-detective
   - security-sop-brigmedic
   - security-sop-k9
   - security-sop-warden
-  - security-sop-gunnerysergeant
   - security-sop-headofsecurity
   - security-sop-prisonertreatment
   - security-sop-parole
@@ -346,11 +344,6 @@
   text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/SecurityOfficer.xml"
   priority: 2
 
-- type: guideEntry
-  id: security-sop-dutyofficer
-  name: guide-entry-sl-security-sop-dutyofficer
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/DutyOfficer.xml"
-  priority: 3
 
 - type: guideEntry
   id: security-sop-detective
@@ -371,11 +364,6 @@
   text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/Warden.xml"
   priority: 6
 
-- type: guideEntry
-  id: security-sop-gunnerysergeant
-  name: guide-entry-sl-security-sop-gunnerysergeant
-  text: "/ServerInfo/Guidebook/StarlightSOP/SecuritySOP/GunnerySergeant.xml"
-  priority: 7
 
 - type: guideEntry
   id: security-sop-headofsecurity
