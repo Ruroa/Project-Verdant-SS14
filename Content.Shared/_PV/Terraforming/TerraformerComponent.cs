@@ -19,7 +19,7 @@ public sealed partial class TerraformerComponent : Component
     public float PowerCharge = 0f;
 
     [DataField]
-    public float MaxPowerCharge = 30f;
+    public float MaxPowerCharge = 60f;
 
     [DataField]
     public float Fuel = 0f;

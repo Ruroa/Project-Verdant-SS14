@@ -58,7 +58,7 @@
 
   - type: Terraformer
     active: true
-    maxPowerCharge: 30
+    maxPowerCharge: 60
     fuel: 0
     maxFuel: 100
     fuelPerSecond: 1
@@ -185,7 +185,7 @@
 
   - type: Terraformer
     active: true
-    maxPowerCharge: 60
+    maxPowerCharge: 120
     fuel: 0
     maxFuel: 135
     fuelPerSecond: 1
@@ -312,7 +312,7 @@
 
   - type: Terraformer
     active: true
-    maxPowerCharge: 120
+    maxPowerCharge: 240
     fuel: 0
     maxFuel: 160
     fuelPerSecond: 0.5
