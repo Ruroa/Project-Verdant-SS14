@@ -2,7 +2,7 @@
 # Criminal Statuses
 
 <GuideEntityEmbed Entity="ComputerCriminalRecordsDesktop" Caption="Criminal Statuses"/>
-The Criminal Records system on-board all NT-CC stations allows for the profiling of individual crewmembers into categories, visible next to the crewmember if one is wearing security glasses.
+The Criminal Records system on-board all VTS/VSC stations allows for the profiling of individual crewmembers into categories, visible next to the crewmember if one is wearing security glasses.
 
 All Criminal Statuses should be accompanied by a description as to why the status has been applied. This is to be done in the Criminal Records system. The exception to this is Discharged, which is self-explanatory.
 

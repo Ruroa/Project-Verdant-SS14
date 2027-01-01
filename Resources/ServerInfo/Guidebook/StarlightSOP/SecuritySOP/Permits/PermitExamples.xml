@@ -36,7 +36,7 @@
         <GuideEntityEmbed Entity="ClothingHeadHatBeretSalvageMercGreen" Caption="" Margin="4"/>
         <Box Margin="4" Orientation="Vertical" HorizontalAlignment="Stretch">
           [bold]Green Scrapper Beret[/bold]
-          - As an item not approved for any NT-CC department, you only need the [color=#963dca]Salvage Lead[/color]'s stamp.
+          - As an item not approved for any VTS/VSC department, you only need the [color=#963dca]Salvage Lead[/color]'s stamp.
         </Box>
       </Box>
     </ColorBox>
@@ -63,7 +63,7 @@
         <GuideEntityEmbed Entity="ClothingOuterHardsuitSyndie" Caption="" Margin="4"/>
         <Box Margin="4" Orientation="Vertical" HorizontalAlignment="Stretch">
           [bold]Blood-Red Hardsuit[/bold] [color=#ff4242]This entry is restricted to crew with Secure Knowledge.[/color]
-          - As Tier 4 Rival Corporation combat gear, you need stamps from the [color=#ff4242]Head of Security[/color], the [color=#fcdf03]Captain[/color], and [color=#86d420]Central Command[/color].
+          - As Tier 4 Rival Corporation combat gear, you need stamps from the [color=#ff4242]Head of Security[/color], the [color=#fcdf03]Captain[/color], and [color=#86d420]VSC[/color].
         </Box>
       </Box>
     </ColorBox>

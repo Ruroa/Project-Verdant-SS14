@@ -50,11 +50,11 @@
 
   ## Rules and Limits
 
-  - Central Command cannot be targeted, and shells that land there do not explode.
+  - VSC cannot be targeted, and shells that land there do not explode.
   - If the target moves before the shell lands, the explosion follows it, as long as the target still exists.
 
   ## Station Goal
 
-  When command picks the Bluespace Artillery goal, Central Command sets up a small test range on its own map. Ships cannot fly there, but it appears in the target list under [color=#a4885c]Test ranges[/color].
+  When command picks the Bluespace Artillery goal, VSC sets up a small test range on its own map. Ships cannot fly there, but it appears in the target list under [color=#a4885c]Test ranges[/color].
   Destroy it with one shot to complete the goal.
 </Document>

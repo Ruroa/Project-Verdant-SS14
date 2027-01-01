@@ -1,14 +1,14 @@
 <Document>
   # Combination Locks
 
-  There are three things that use Combination Locks. Nuclear Fission Devices, the Secure Briefcase, and the Wall Safe. While Nukes have pre-set codes that can usually only be obtained by faxing Central Command, the Safe and Briefcase can be set by their users to secure items like paperwork.
+  There are three things that use Combination Locks. Nuclear Fission Devices, the Secure Briefcase, and the Wall Safe. While Nukes have pre-set codes that can usually only be obtained by faxing VSC, the Safe and Briefcase can be set by their users to secure items like paperwork.
 
   <Box>
     <GuideEntityEmbed Entity="BriefcaseSecure" Caption=""/>
 	<GuideEntityEmbed Entity="WallSafe" Caption=""/>
   </Box>
 
-  The Secure Briefcase can be found in the NanoTrasen Representative's locker. It is recommended you use this briefcase to secure especially sensitive documents, such as Classified Documents, or communications from Central Command.
+  The Secure Briefcase can be found in the NanoTrasen Representative's locker. It is recommended you use this briefcase to secure especially sensitive documents, such as Classified Documents, or communications from VSC.
 
   The Wall Safe can sometimes be found on stations inside secure areas, but is uncommon.
 

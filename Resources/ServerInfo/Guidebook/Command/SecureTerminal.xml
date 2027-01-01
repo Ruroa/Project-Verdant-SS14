@@ -39,16 +39,16 @@ There is [bold]no time limit[/bold] for gathering co-authorizations. However, ac
 - If the [bold]requester closes their window[/bold], the pending proposal is immediately cancelled and any held fee is refunded.
 - If a [bold]co-authorizer closes their window[/bold] before all authorizations are collected, their authorization is revoked. If all authorizations are lost, the proposal cancels.
 
-Once all required co-authorizations are collected, the requester and authorizers can safely close their terminal windows. The proposal will then begin its countdown (or await Central Command approval if required), activating automatically when the timer runs out.
+Once all required co-authorizations are collected, the requester and authorizers can safely close their terminal windows. The proposal will then begin its countdown (or await VSC approval if required), activating automatically when the timer runs out.
 
 ## A Few Things Worth Knowing
 
 - [bold]Canceling a proposal[/bold]: While any proposal is still gathering authorizations (pending), any Command member can cancel it from a console. Once all authorizations are gathered and the activation countdown begins, non-ERT requests cannot be cancelled.
 - [bold]Rescinding an ERT dispatch[/bold]: Emergency Response Teams have an en-route transit countdown (5 to 30 minutes). During this arrival countdown, Command can [bold]rescind[/bold] the dispatch from a console if the threat is neutralized or contained before the team arrives. Rescinding requires satisfying that team's specific rescind scheme (such as designated Heads of Staff or multiple Command members). Those voting to rescind must also keep their terminal windows open until the threshold is satisfied.
-- Some requests require [bold]Central Command[/bold] approval before they activate, regardless of how many command staff have authorized. If no Central Command members are available, certain requests will bypass this and proceed automatically.
+- Some requests require [bold]VSC[/bold] approval before they activate, regardless of how many command staff have authorized. If no VSC members are available, certain requests will bypass this and proceed automatically.
 - Armories and pods can be [bold]recalled[/bold] if they block evac or are no longer needed, once a short cooldown has elapsed.
 - If both consoles are destroyed or otherwise unavailable, the Captain's locker contains a [bold]Communications Computer Board[/bold] that can be used to build a replacement.
-- If the terminal cannot be used at all, a [bold]fax[/bold] to Central Command is the next best option. As a last resort, the [bold]red phone[/bold] in the Captain's office provides a direct line, though this should only be used if nothing else is available.
+- If the terminal cannot be used at all, a [bold]fax[/bold] to VSC is the next best option. As a last resort, the [bold]red phone[/bold] in the Captain's office provides a direct line, though this should only be used if nothing else is available.
 
 
 </Document>

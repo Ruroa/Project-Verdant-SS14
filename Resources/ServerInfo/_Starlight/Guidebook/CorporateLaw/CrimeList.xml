@@ -153,7 +153,7 @@ To cause a public disturbance. This is the catch-all for excessive obnoxious beh
 
 ### Impersonation and Fraud
 
-To pretend to be someone you are not, or attempt to commit fraud in any fashion. Impersonation may be elevated to a Moderate crime if the perpetrator is impersonating Security, or a Major crime if they are impersonating Command or Central Command.
+To pretend to be someone you are not, or attempt to commit fraud in any fashion. Impersonation may be elevated to a Moderate crime if the perpetrator is impersonating Security, or a Major crime if they are impersonating Command or VSC.
 
 ## Moderate Crimes
 
@@ -217,7 +217,7 @@ To steal something with the threat of violence using anything that can be consid
 
 ### Sedition
 
-To incite rebellion against the authority of the station including but not limited to Command, Security, Central Command, or Nanotrasen.
+To incite rebellion against the authority of the station including but not limited to Command, Security, VSC, or VTS.
 
 ### Perjury
 
@@ -289,7 +289,7 @@ To kill a sentient humanoid with malicious intent. If the victim must be revived
 
 ### Treason
 
-To willfully betray allegiances to NanoTrasen. This includes collaborating with terrorists, and especially applies to members of Command attempting to illegally forsake their duties to the detriment of the station and NanoTrasen.
+To willfully betray allegiances to VTS. This includes collaborating with terrorists, and especially applies to members of Command attempting to illegally forsake their duties to the detriment of the station and VTS.
 
 ### Cannibalism
 
@@ -297,11 +297,11 @@ To consume any part of a sentient humanoid. Consumption of vital components shou
 
 ## Capital Crimes
 
-Those who commit a capital crime should be detained in perma with confirmation from the Captain. If a capital criminal escapes they are to be executed and transported to CC in a body bag at the end of shift. Emergency executions may be enacted by Captain or the Head of Security with at least 3 other Command as witnesses, but must be reported directly to Central Command afterwards for review.
+Those who commit a capital crime should be detained in perma with confirmation from the Captain. If a capital criminal escapes they are to be executed and transported to VSC in a body bag at the end of shift. Emergency executions may be enacted by Captain or the Head of Security with at least 3 other Command as witnesses, but must be reported directly to VSC afterwards for review.
 
 ### Refusal of Mental Shielding
 
-To refuse to comply with a reasonable Mind Shielding procedure. Applies if the suspect is excessively uncooperative or the implant fails to function due to the mental state of the prisoner being too far gone. [bold]If the implant fails, execution is heavily recommended and may be approved by the Captain or Central Command. See Implantation for more.[/bold]
+To refuse to comply with a reasonable Mind Shielding procedure. Applies if the suspect is excessively uncooperative or the implant fails to function due to the mental state of the prisoner being too far gone. [bold]If the implant fails, execution is heavily recommended and may be approved by the Captain or VSC. See Implantation for more.[/bold]
 
 ### Terrorism
 
@@ -309,7 +309,7 @@ To engage in malicious destructive actions which threaten to destroy or successf
 
 ### Unlawful Execution
 
-To unlawfully execute an individual without authorization or outside of Standard Operating Procedure. This law is distinct from murder, and applies primarily to Security, Command, and Central Command forces such as Emergency Response Teams.
+To unlawfully execute an individual without authorization or outside of Standard Operating Procedure. This law is distinct from murder, and applies primarily to Security, Command, and VSC forces such as Emergency Response Teams.
 
 ### Prevention of Revival
 
@@ -321,5 +321,5 @@ To kill three or more sentient humanoids with malicious intent. Only applies whe
 
 ### Enemy of Corporation
 
-To act as or knowingly aid a known enemy of the station and NT-CC. Only applies beyond a shadow of doubt.
+To act as or knowingly aid a known enemy of the station and VTS/VSC. Only applies beyond a shadow of doubt.
 </Document>

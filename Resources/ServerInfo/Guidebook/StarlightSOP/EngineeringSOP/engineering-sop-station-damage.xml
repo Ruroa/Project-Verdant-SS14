@@ -1,5 +1,5 @@
 <Document>
-# Station Damage
+# Installation Damage
 
 <GuideEntityEmbed Entity="MeteorLarge" Caption="A big scary meteor!"/>
 
@@ -7,7 +7,7 @@
 
 2. Should repairs be required with no appropriate personnel around, engineering personnel may hack doors to repair the area. These doors must be returned to their original condition once repairs are complete.
 
-3. Should no station damage be present, Engineers may take on solo projects, reconstructions or shuttle building.
+3. Should no installation damage be present, Engineers may take on solo projects, reconstructions or shuttle building.
 
-4. Security should be contacted to establish a perimeter around especially damaged areas of the station.
+4. Security should be contacted to establish a perimeter around especially damaged areas of the installation.
 </Document>
