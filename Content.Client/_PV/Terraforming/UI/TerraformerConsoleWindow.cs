@@ -136,6 +136,7 @@ public sealed partial class TerraformerConsoleWindow : DefaultWindow
             {
                 Text =
                     $"Fuel: {entry.Fuel:0}/{entry.MaxFuel:0}\n" +
+                    $"Power reserve: {entry.PowerCharge:0}/{entry.MaxPowerCharge:0} s\n" +
                     $"Tiles converted: {entry.TilesTerraformed}\n" +
                     $"Terraform radius: {entry.Radius:0.#}\n" +
                     $"Barrier radius: {entry.BarrierRadius:0.#}\n" +
@@ -153,6 +154,7 @@ public sealed partial class TerraformerConsoleWindow : DefaultWindow
             TerraformerConsoleStatus.Inactive => Color.Red,
             TerraformerConsoleStatus.Empty => Color.Yellow,
             TerraformerConsoleStatus.Working => Color.LimeGreen,
+            TerraformerConsoleStatus.OnReserve => Color.Orange,
             _ => Color.Gray,
         };
     }
@@ -164,6 +166,7 @@ public sealed partial class TerraformerConsoleWindow : DefaultWindow
             TerraformerConsoleStatus.Inactive => "Inactive",
             TerraformerConsoleStatus.Empty => "Empty",
             TerraformerConsoleStatus.Working => "Working",
+            TerraformerConsoleStatus.OnReserve => "On reserve power",
             _ => "Unknown",
         };
     }

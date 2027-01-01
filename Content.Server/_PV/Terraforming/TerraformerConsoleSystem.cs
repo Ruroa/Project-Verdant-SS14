@@ -119,6 +119,8 @@ public sealed partial class TerraformerConsoleSystem : EntitySystem
                 status,
                 terraformer.Fuel,
                 terraformer.MaxFuel,
+                terraformer.PowerCharge,
+                terraformer.MaxPowerCharge,
                 terraformer.Radius,
                 GetBarrierRadius(terraformer),
                 terraformer.TilesTerraformed,
@@ -132,13 +134,13 @@ public sealed partial class TerraformerConsoleSystem : EntitySystem
 
     private TerraformerConsoleStatus GetStatus(TerraformerComponent terraformer, bool powered)
     {
-        if (!terraformer.Active || !powered)
+        if (!terraformer.Active || (!powered && terraformer.PowerCharge <= 0f))
             return TerraformerConsoleStatus.Inactive;
 
         if (terraformer.Fuel <= 0)
             return TerraformerConsoleStatus.Empty;
 
-        return TerraformerConsoleStatus.Working;
+        return powered ? TerraformerConsoleStatus.Working : TerraformerConsoleStatus.OnReserve;
     }
 
     private TerraformerAtmosphereSummary BuildAtmosphereSummary(

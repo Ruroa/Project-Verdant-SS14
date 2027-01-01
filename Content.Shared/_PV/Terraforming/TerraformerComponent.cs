@@ -2,6 +2,7 @@ using Content.Shared.Atmos;
 using Content.Shared.Stacks;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._PV.Terraforming;
 
@@ -10,6 +11,15 @@ public sealed partial class TerraformerComponent : Component
 {
     [DataField]
     public float Radius = 5f;
+
+    /// <summary>
+    /// Stored power measured in seconds of operation without APC power.
+    /// </summary>
+    [DataField]
+    public float PowerCharge = 0f;
+
+    [DataField]
+    public float MaxPowerCharge = 30f;
 
     [DataField]
     public float Fuel = 0f;
@@ -163,4 +173,10 @@ public sealed partial class TerraformerComponent : Component
     {
         "FloorGrass"
     };
+}
+
+[Serializable, NetSerializable]
+public enum TerraformerVisuals : byte
+{
+    Powered,
 }

@@ -58,6 +58,7 @@
 
   - type: Terraformer
     active: true
+    maxPowerCharge: 30
     fuel: 0
     maxFuel: 100
     fuelPerSecond: 1
@@ -109,14 +110,12 @@
 
   - type: GenericVisualizer
     visuals:
-      enum.PowerDeviceVisuals.Powered:
+      enum.TerraformerVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
 
   - type: WiresPanel
-
-  - type: LitOnPowered
 
   - type: PointLight
     color: "#4aff70"
@@ -186,6 +185,7 @@
 
   - type: Terraformer
     active: true
+    maxPowerCharge: 60
     fuel: 0
     maxFuel: 135
     fuelPerSecond: 1
@@ -237,14 +237,12 @@
 
   - type: GenericVisualizer
     visuals:
-      enum.PowerDeviceVisuals.Powered:
+      enum.TerraformerVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
 
   - type: WiresPanel
-
-  - type: LitOnPowered
 
   - type: PointLight
     color: "#4aff70"
@@ -314,6 +312,7 @@
 
   - type: Terraformer
     active: true
+    maxPowerCharge: 120
     fuel: 0
     maxFuel: 160
     fuelPerSecond: 0.5
@@ -365,14 +364,12 @@
 
   - type: GenericVisualizer
     visuals:
-      enum.PowerDeviceVisuals.Powered:
+      enum.TerraformerVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
 
   - type: WiresPanel
-
-  - type: LitOnPowered
 
   - type: PointLight
     color: "#4aff70"

@@ -20,6 +20,7 @@ public enum TerraformerConsoleStatus : byte
     Inactive,
     Empty,
     Working,
+    OnReserve,
 }
 
 [Serializable, NetSerializable]
@@ -60,6 +61,8 @@ public sealed class TerraformerConsoleEntry
     public readonly TerraformerConsoleStatus Status;
     public readonly float Fuel;
     public readonly float MaxFuel;
+    public readonly float PowerCharge;
+    public readonly float MaxPowerCharge;
     public readonly float Radius;
     public readonly float BarrierRadius;
     public readonly int TilesTerraformed;
@@ -73,6 +76,8 @@ public sealed class TerraformerConsoleEntry
         TerraformerConsoleStatus status,
         float fuel,
         float maxFuel,
+        float powerCharge,
+        float maxPowerCharge,
         float radius,
         float barrierRadius,
         int tilesTerraformed,
@@ -85,6 +90,8 @@ public sealed class TerraformerConsoleEntry
         Status = status;
         Fuel = fuel;
         MaxFuel = maxFuel;
+        PowerCharge = powerCharge;
+        MaxPowerCharge = maxPowerCharge;
         Radius = radius;
         BarrierRadius = barrierRadius;
         TilesTerraformed = tilesTerraformed;

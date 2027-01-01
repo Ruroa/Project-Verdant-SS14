@@ -17,6 +17,8 @@ namespace Content.Server._PV.Terraforming;
 public sealed partial class TerraformerSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPointLightSystem _lights = default!;
     [Dependency] private ITileDefinitionManager _tileDefinition = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedStackSystem _stack = default!;
@@ -94,7 +96,22 @@ public sealed partial class TerraformerSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out var terraformer, out var xform))
         {
-            var poweredAndActive = terraformer.Active && IsPowered(uid);
+            var externalPower = IsPowered(uid);
+            var oldCharge = terraformer.PowerCharge;
+            terraformer.PowerCharge = Math.Clamp(
+                oldCharge + (externalPower ? frameTime : -frameTime),
+                0f,
+                MathF.Max(0f, terraformer.MaxPowerCharge));
+
+            if (terraformer.PowerCharge != oldCharge)
+                Dirty(uid, terraformer);
+
+            var hasPower = externalPower || terraformer.PowerCharge > 0f;
+            _appearance.SetData(uid, TerraformerVisuals.Powered, hasPower);
+            if (_lights.TryGetLight(uid, out var light))
+                _lights.SetEnabled(uid, hasPower, light);
+
+            var poweredAndActive = terraformer.Active && hasPower;
 
             if (!poweredAndActive)
             {
@@ -490,7 +507,7 @@ public sealed partial class TerraformerSystem : EntitySystem
             if (!terraformer.Active)
                 continue;
 
-            if (!IsPowered(uid))
+            if (!IsPowered(uid) && terraformer.PowerCharge <= 0f)
                 continue;
 
             if (!terraformer.CreateBarriers)
