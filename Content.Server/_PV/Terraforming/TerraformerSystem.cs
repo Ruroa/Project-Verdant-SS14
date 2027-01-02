@@ -4,6 +4,7 @@ using Content.Server.Research.Systems;
 using Content.Shared._PV.Terraforming;
 using Content.Shared.Atmos;
 using Content.Shared.Interaction;
+using Content.Shared.Examine;
 using Content.Shared.Maps;
 using Content.Shared.Popups;
 using Content.Shared.Research.Components;
@@ -33,8 +34,18 @@ public sealed partial class TerraformerSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<TerraformerComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<TerraformerComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<TerraformerComponent, ComponentShutdown>(OnTerraformerShutdown);
+    }
+
+    private void OnExamined(EntityUid uid, TerraformerComponent comp, ExaminedEvent args)
+    {
+        var seconds = (int) MathF.Ceiling(MathF.Max(0f, comp.PowerCharge));
+        var message = IsPowered(uid)
+            ? "pv-terraformer-examine-reserve"
+            : "pv-terraformer-examine-remaining";
+        args.PushMarkup(Loc.GetString(message, ("seconds", seconds)));
     }
 
     private void OnTerraformerShutdown(EntityUid uid, TerraformerComponent comp, ComponentShutdown args)

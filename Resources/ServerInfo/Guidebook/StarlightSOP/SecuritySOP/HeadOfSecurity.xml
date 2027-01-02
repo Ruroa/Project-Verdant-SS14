@@ -1,6 +1,11 @@
 <Document>
 # Head of Security SOP
 
+## Standard Code Green Equipment
+<GuideEntityEmbed Entity="HoloprojectorSecurity"/>
+<GuideEntityEmbed Entity="FlashlightSeclite"/>
+<GuideEntityEmbed Entity="RadioHandheldSecurity"/>
+
 ## §1. Responsibilities
 The Head of Security (HoS) leads the Security Department and serves as a member of Command.
 
