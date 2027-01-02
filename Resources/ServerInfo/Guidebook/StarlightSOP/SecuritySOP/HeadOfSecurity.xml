@@ -5,12 +5,30 @@
 Standard [color=#00a933]Code Green[/color] equipment is:
 
 <Box>
-    <GuideEntityEmbed Entity="HoloprojectorSecurity"/>
-    <GuideEntityEmbed Entity="FlashlightSeclite"/>
-    <GuideEntityEmbed Entity="RadioHandheldSecurity"/>
+	<GuideEntityEmbed Entity="WeaponSubMachineGunWt550"/>
+	or
+	<GuideEntityEmbed Entity="WeaponSubMachineGunEnergy"/>
 </Box>
 <Box>
-    <GuideEntityEmbed Entity="ClothingShoesBootsJack"/>
+	<GuideEntityEmbed Entity="Stunbaton"/>
+</Box>
+<Box>
+	<GuideEntityEmbed Entity="HoloprojectorSecurity"/>
+	<GuideEntityEmbed Entity="FlashlightSeclite"/>
+	<GuideEntityEmbed Entity="RadioHandheldSecurity"/>
+</Box>
+<Box>
+	<GuideEntityEmbed Entity="CombatKnife"/>
+	in
+	<GuideEntityEmbed Entity="ClothingShoesBootsJack"/>
+</Box>
+<Box>
+	<GuideEntityEmbed Entity="GrenadeFlashBang"/>
+	<GuideEntityEmbed Entity="TearGasGrenade"/>
+</Box>
+<Box>
+	<GuideEntityEmbed Entity="Handcuffs"/>
+	<GuideEntityEmbed Entity="Zipties"/>
 </Box>
 
 ## §1. Responsibilities
