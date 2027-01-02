@@ -2,9 +2,16 @@
 # Warden SOP
 
 ## Standard Code Green Equipment
-<GuideEntityEmbed Entity="HoloprojectorSecurity"/>
-<GuideEntityEmbed Entity="FlashlightSeclite"/>
-<GuideEntityEmbed Entity="RadioHandheldSecurity"/>
+Standard [color=#00a933]Code Green[/color] equipment is:
+
+<Box>
+    <GuideEntityEmbed Entity="HoloprojectorSecurity"/>
+    <GuideEntityEmbed Entity="FlashlightSeclite"/>
+    <GuideEntityEmbed Entity="RadioHandheldSecurity"/>
+</Box>
+<Box>
+    <GuideEntityEmbed Entity="ClothingShoesBootsJack"/>
+</Box>
 
 ## §1. Responsibilities
 The Warden oversees the brig, prisoner welfare, criminal records and Security’s restricted equipment storage.
